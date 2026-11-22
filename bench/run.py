@@ -86,11 +86,21 @@ def skill_body(command: str) -> str:
     return body.replace("$ARGUMENTS", "the subject below")
 
 
+# Length-matched baseline (`--length-matched`): the plain ask is told to be about as long as the command's answers
+# were in the first public run (median words: hostile-critique 1,471, moonshot 1,848, wow-boost 760), so a win
+# cannot come from length alone. The command answers are reused unchanged from that run.
+LENGTH_MATCHED = False
+LENGTH_WORDS = {"hostile-critique": 1500, "moonshot": 1850, "wow-boost": 750}
+
+
 def arm_prompt(command: str, arm: str, task: str) -> str:
     if arm == "cmd":
         return skill_body(command) + "\n\n---\n\n" + task
     plain = PLAIN[command]
-    return task if plain is None else plain + "\n\n" + task
+    text = task if plain is None else plain + "\n\n" + task
+    if LENGTH_MATCHED:
+        text += (f"\n\nBe thorough and detailed: aim for about {LENGTH_WORDS[command]} words.")
+    return text
 
 
 def subjects(command: str) -> list[Path]:
@@ -264,10 +274,23 @@ def summary(out: Path) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("what", choices=["run", "summary"])
-    ap.add_argument("--out", default=str(HERE / "results"))
+    ap.add_argument("--out", default=None)
+    ap.add_argument("--length-matched", action="store_true",
+                    help="plain ask told to match the command's length; reuses the command answers of bench/results")
     a = ap.parse_args()
-    out = Path(a.out)
+    global LENGTH_MATCHED
+    LENGTH_MATCHED = a.length_matched
+    out = Path(a.out or (HERE / ("results-length-matched" if a.length_matched else "results")))
     if a.what == "run":
+        if a.length_matched:
+            for c in COMMANDS:
+                for s in subjects(c):
+                    for r in range(1, REPS + 1):
+                        src = HERE / "results" / c / s.name / f"cmd-r{r}.json"
+                        dst = out / c / s.name / f"cmd-r{r}.json"
+                        if src.exists() and not dst.exists():
+                            dst.parent.mkdir(parents=True, exist_ok=True)
+                            shutil.copyfile(src, dst)
         run(out)
     print(summary(out))
 
