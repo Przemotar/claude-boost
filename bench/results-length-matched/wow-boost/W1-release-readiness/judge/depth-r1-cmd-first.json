@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "plain",
+  "reason": " default afterwards breaks the stability promise. That is a real semver insight.\n- It notes that the default encoding varies with Python version and UTF-8 mode, which is a nuance.\n\n**Where B goes further:**\n- **Error output and redirection.** The error goes to stdout, so with `csvtidy x.csv > out.csv` the word \"error\" lands inside the user's output file. That is a concrete second-order consequence, not just a style complaint.\n- **Excel's BOM.** A UTF-8 BOM ends up glued to the first header cell. This is a hidden failure mode that real messy-CSV users will hit. B also gives a concrete fix: default to `utf-8-sig`.\n- **How the fixes connect.** B notes that building `--encoding` resolves the locale-dependence blocker. That ties a doc gap to a bug fix and gives a reason to build it rather than cut it.\n- **Dedupe semantics.** `--dedupe` compares rows after trimming, so `\"a \"` and `\"a\"` count as duplicates. This is a behavioural contract that must be documented before freezing it, the same kind of insight as A's point about the trimming default, but more specific.\n- **Smaller items.** Missing `--help` text, ragged rows, no git history to tag releases from, and the fact that turning `tidy` into a generator later is easier to decide before 1.0.\n\nA's best insight, the trimming default, is matched in kind by B's dedupe-semantics point. B also adds several non-obvious mechanisms (the BOM, stdout pollution under redirection, the encoding fix doubling as a bug fix) that A lacks.\n\nWINNER: B",
+  "cost_usd": 0.0755298,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

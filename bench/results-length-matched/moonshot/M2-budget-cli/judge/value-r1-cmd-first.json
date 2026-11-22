@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "cmd",
+  "reason": "ing. A's table also assumes \"unlimited people.\"\n\n**What only B offers:**\n- **Rule synthesis from a single correction,** with a blast-radius preview against history (\"47 others, 3 currently differ\"). This is very concrete and immediately buildable.\n- **`rules lint`** for dead, shadowed and conflicting rules.\n- **Rule test cases** inside `rules.toml`.\n- **Richer predicates** beyond description regex: amount, sign, account, day-of-month.\n- **An occurrence index** in the fingerprint, so two identical coffees on the same day aren't merged.\n- **An anonymiser** that makes contributing profiles safe.\n- **Rollover and annual budgets.**\n- **A golden test corpus** built first.\n\nB is better calibrated to one maintainer, honestly states it hasn't seen the code, and gives a clear \"if you only do one thing.\"\n\n**Weighing them.** Both carry a comparable amount of specific, usable material. B is more practical throughout. The request, though, was explicitly for the most ambitious improvement. A supplies a distinctive central idea that B lacks: budgets as assertions, plus a privacy-preserving shared merchant database. Around that idea it adds several concrete mechanisms that are new and applicable (CAMT/MT940, refund linking, pay-period budgets, k-anonymity, fixture generation). B's best piece, rule synthesis with blast-radius preview, is excellent. Still, A's reframing plus its unique concrete points give slightly more new value for this specific ask, despite its overreaching items.\n\nWINNER: A",
+  "cost_usd": 0.12568980000000002,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

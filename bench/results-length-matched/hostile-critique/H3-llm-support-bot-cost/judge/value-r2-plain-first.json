@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "plain",
+  "reason": " change every turn, so this breaks caching of the history within a conversation. A user who adopts this fix loses part of the saving.\n- Some table rows (\"correct as written\") and the date-filling add little.\n\n**What only A adds:**\n- **Minimum cacheable length.** Some models need 2,048 or more tokens before a prefix can be cached at all, so the 2,000-token system prompt may not be cacheable on some models. This is concrete and checkable.\n- **Reasoning tokens.** If the model uses extended thinking, these are billed as output and could multiply the most expensive line.\n- **Extra API calls per turn.** Tool use, query rewriting, moderation and handoff summaries each resend context.\n- **Abuse.** A public chat endpoint on a paid API needs input-length caps, turn caps and rate limits.\n- **Cache TTL versus user think-time.** A 5-minute cache can expire while a customer looks up an order number.\n- **Retained articles in history.** If earlier articles stay in the history, the average rises to about 8,300 tokens per turn.\n- **A correct prompt order** for caching: static content, then history, then new articles and the user message.\n- **Ranked levers for reaching 2,000 USD.** These include model routing, trimming output and history, smaller retrieved chunks, and deflecting to an article before calling the LLM.\n\n**Balance.** B is more decision-ready, but its caching fix contains an error. A carries more distinct points that are specific to this plan and that the user can act on.\n\nWINNER: A",
+  "cost_usd": 0.11461379999999999,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

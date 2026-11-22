@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "plain",
+  "reason": ", the public API is undefined, and the packaging metadata is incomplete.\n\nBeyond that shared core, B adds several specific points the user can act on:\n- **Error output corrupts redirected files.** Because the error goes to stdout, `csvtidy x.csv > out.csv` puts the message into the user's output file.\n- **Excel BOM.** A UTF-8 BOM from Excel gets glued onto the first header cell. B suggests a concrete fix: read with `utf-8-sig` by default and write with `utf-8`.\n- **Exact exceptions to catch:** `OSError`, `UnicodeDecodeError` and `csv.Error`.\n- **Concrete version fix:** use `importlib.metadata.version` as the single source, plus argparse's `action=\"version\"` for `--version`.\n- **Clear recommendation on the missing flags:** build `--encoding`, because it also fixes the encoding issue, and cut `--json`.\n- **Behaviour worth documenting:** `--dedupe` compares rows after trimming, so `\"a \"` and `\"a\"` count as duplicates.\n- **Missing help text:** no argument has `help=`, so `--help` is nearly useless.\n- **Release plan:** a staged 0.9.1 → 0.10.0 → 1.0.0 path.\n\nA's one real advantage is calibration. It labels the Windows newline issue as a hypothesis and lays out confidence levels explicitly. However, that newline behaviour is well documented in Python's `csv` docs, so B stating it as fact costs little. A also opens with \"Measured\" and refers to a report file it couldn't write, which nobody asked for and adds nothing.\n\nBoth answers correctly note there is no git repository.\n\nWINNER: B",
+  "cost_usd": 0.07674979999999999,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

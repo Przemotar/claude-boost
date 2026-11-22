@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "plain",
+  "reason": "d, and flag caching on device. B also names the tension between emailing before approval and emailing after it, though A touches on that too.\n\nA's deepest points go past what a competent reader would find alone:\n- **Fail-safe direction of the flag.** Defaulting `subs_v1` to ON means a failed or slow remote-config fetch sends users down the risky path. A kill switch should fail toward the safe state. A pairs this with a second-order catch: hiding the subscription behind a flag can trigger a rejection under Apple's guideline 2.3.1 (hidden features the reviewer can't reach), so you need to plan what the reviewer sees.\n- **Limits of the flag.** Turning the flag off does nothing for people who already subscribed if receipt validation or server notifications break. The entitlement backend needs its own monitoring and runbook. The flag also never reaches 2.x users.\n- **A whole missed option.** If 3.0 isn't approved in time, run Black Friday as a discount on the existing Pro unlock. A store price change needs no new binary. This reframes the risk: the sale doesn't depend on the subscription launch at all.\n- **Email segments.** Pro owners should be excluded from the offer. Deep links to a paywall that 2.x doesn't have will fail. Gmail and Yahoo bulk-sender rules apply.\n\nB is rigorous and well organised, but it mostly tightens the obvious issues. A finds the hidden mechanisms (fail direction, what the flag can't reach, review visibility) and a different category of fallback.\n\nWINNER: A",
+  "cost_usd": 0.1063858,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

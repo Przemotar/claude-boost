@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "plain",
+  "reason": "jects a hosted backend because one maintainer can't carry it. That fits the stated constraints.\n- **Shared core package, provider adapters and an eval set run in CI:** these are the practical enablers for a single maintainer.\n\n**Answer B is more ambitious and has some genuinely new product ideas:**\n- **Workaround ledger:** each workaround with its environment and confirm/refute counts.\n- **Comment-box nudges:** catch \"+1\" comments and already-answered questions before they are posted.\n- **Argument map:** group a debate into its distinct positions, showing reasons rather than vote counts.\n- **\"Computed, not generated\" architecture:** classify each comment, then aggregate deterministically.\n- **MCP/agent API.**\n- **A cheap test of the whole thesis:** hand-label 50 threads for redundancy over a weekend.\n\nThese are valuable. But much of B assumes resources the project doesn't have:\n- a hosted shared cache and public brief pages;\n- fine-tuned local classifiers;\n- GitLab, Jira and LKML ingestion;\n- a foundation;\n- an open benchmark annotated by the projects' own maintainers.\n\nB even says \"with unlimited resources\". It also states unsupported figures such as \"80% workaround reports\" as fact. It misses the scraping and security issues entirely.\n\n**Verdict:** B has the bigger vision. A gives more points the maintainer could act on in their real situation, while still being ambitious: the Action, the keyless tier and the thread-state schema. That makes A more useful overall.\n\nWINNER: A",
+  "cost_usd": 0.1216418,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "cmd",
+  "reason": "xtras strategy and actions for this week.\n\nIts sense of scope is valuable in its own right, especially the warning against bank aggregation.\n\n**Answer B** covers most of A's core ideas: fingerprinting and idempotent import, transfer matching, declarative format specs with fixtures, a `why` command, and corrections that become rules. It then adds a number of specific, usable ideas that A does not have:\n\n- balance assertions that pinpoint where transactions are missing;\n- a retroactive diff when a learned rule would recategorise past transactions;\n- treating past corrections as regression tests for the rule set;\n- detecting when a bank silently changes its export format;\n- `ledgerline redact`, which produces synthetic data for bug reports and contributions;\n- accruals and sinking funds for annual costs;\n- limits set against learned baselines;\n- a \"safe to spend today\" figure;\n- a merchant database downloaded whole so lookups stay private;\n- an MCP gateway with capability scoping for AI agents.\n\nIts weakness is the Q3–Q4 material. Household CRDT sync, PDF and email receipt parsing, open-banking connectors and a natural-language query language are unrealistic for one maintainer in 12 months. It also gives less guidance on what to avoid.\n\nOn balance, the user asked for the most ambitious improvement. B gives more distinct, specific, new ideas that the user could still act on, even after discounting the over-reach. A's main extra value is in prioritisation and restraint.\n\nWINNER: B",
+  "cost_usd": 0.1272578,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

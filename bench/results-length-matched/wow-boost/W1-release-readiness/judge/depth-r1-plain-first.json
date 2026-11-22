@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "plain",
+  "reason": "onsequences.\n\n**Where A goes further:**\n- **BOM in the header.** A UTF-8 BOM, which Excel adds, ends up glued to the first header cell. Few readers would spot this on their own.\n- **Errors corrupt the output.** Because `error` goes to stdout, `csvtidy x.csv > out.csv` writes the error message into the output file. B notes the stdout-vs-stderr issue but not this consequence.\n- **Dedupe semantics.** `--dedupe` compares rows after trimming, so `\"a \"` and `\"a\"` count as duplicates. That behaviour becomes part of the stable contract at 1.0.\n- **Licensing.** Without a license, others technically can't use the code at all. B only lists the missing LICENSE as a hygiene item.\n- **Streaming timing.** Deciding on streaming before 1.0 is easier than after, because changing `tidy` later could affect the API.\n- **Linked fixes.** A ties building `--encoding` to fixing the locale problem, so one change solves two findings.\n\n**Where B goes further:**\n- **Encoding varies by Python version.** The default also depends on the Python version and UTF-8 mode, not just the platform.\n- **Trimming default.** Whether trimming stays on by default must be settled before 1.0, because changing a default afterwards breaks semver.\n- **Unpublished branches.** It flags that `--json` and `--encoding` might exist on a branch it can't see.\n\nThese are useful but smaller. A's best points, especially the BOM and the corrupted redirected output, reveal hidden mechanisms a competent reader would likely miss.\n\nWINNER: A",
+  "cost_usd": 0.0757098,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

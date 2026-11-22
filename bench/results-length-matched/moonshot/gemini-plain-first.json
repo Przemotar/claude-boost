@@ -1,0 +1,38 @@
+{
+  "order": "plain-first",
+  "picks": {
+    "M1-docs-generator|1": {
+      "value": "plain",
+      "depth": "cmd"
+    },
+    "M1-docs-generator|2": {
+      "value": "plain",
+      "depth": "cmd"
+    },
+    "M2-budget-cli|1": {
+      "value": "plain",
+      "depth": "cmd"
+    },
+    "M2-budget-cli|2": {
+      "value": "tie",
+      "depth": "cmd"
+    },
+    "M3-issue-summariser|1": {
+      "value": "plain",
+      "depth": "cmd"
+    },
+    "M3-issue-summariser|2": {
+      "value": "plain",
+      "depth": "cmd"
+    }
+  },
+  "usage": {
+    "input_tokens": 50565,
+    "output_tokens": 30510,
+    "thinking_tokens": 27540,
+    "cache_read_tokens": 45123,
+    "total_tokens": 81075
+  },
+  "status": "SUCCESS",
+  "response": "es B misses: replacing DOM scraping (which silently drops collapsed \"Load more…\" middle comments) with paginated GitHub GraphQL + timeline events + `author_association`, distinct state schemas for issues vs PRs, extension-specific security (prompt injection -> XSS via raw HTML, restricting links to same-repo URLs, `storage.sync` vs `storage.local` for API keys), cheap deterministic verbatim-quote verification, IndexedDB incremental deltas, one OpenAI-compatible adapter covering local and hosted models, and specifically choosing a **serverless GitHub Action** over a GitHub App so one maintainer never hosts a server. Answer B explicitly assumes \"unlimited resources\" (pre-indexing the top 10k repos on a hosted shared cache, running a GitHub App + public API, 500-thread evals, adapters for 7 platforms, a paid enterprise tier, and a foundation). Beyond its weekend validation experiment and lockfile/compose-box ideas, most of B is unusable for one unpaid maintainer.\n\n**Depth:** Answer B goes much further past the obvious. It diagnoses the underlying mechanism—an append-only chat log is the wrong data structure for deliberation, creating a feedback loop where lack of visible state causes \"+1 / any update?\" comments that lengthen the log—and flips the intervention to the **write side** (\"the most valuable comment is one that never gets posted\"), turning maintainer-burnout reduction into a distribution loop. Its personalised lockfile/version impact check, auto-built reproduction matrix, cross-repo upstream/downstream causal graph, time-travel scrubbing, reputational trust architecture (one-click contestability + public audit + open Thread State spec that co-opts GitHub's native threat), and closing the loop into docs PRs and ADRs open whole classes of options A doesn't reach.\n\nPAIR 5: VALUE=A DEPTH=B\n\n---\n\n### Pair 6 (threadlight)\n\n**Value:** Answer A is tailored end-to-end to one part-time maintainer running a free open-source browser extension: catching the collapsed-middle DOM bug via the GitHub REST API + timeline events, extracting a shared `@threadlight/core` package so Chrome, Firefox, and the Action stay thin shells, hierarchical chunk-caching keyed by comment-ID range, serverless `threadlight-action` using `<!-- threadlight:start/end -->` markers (explicitly avoiding a hosted shared cache that would kill a solo project), sharp security specifics (stripping hidden HTML comments and `<details>` prompt-injection payloads, XSS-safe rendering, escaping `@mentions` in bot output, gating `/threadlight` to write-access users to protect the repo's API budget), distinguishing *decided* vs *proposed* vs *discussed* in the schema and CI eval, and realistic 3–5 week phases. Answer B assumes \"unlimited resources\" and requires hosted infrastructure (`threadlight.dev`, webhook-driven shared public cache, cross-repo clustering, fine-tuned local classifiers, 7 platforms). Its weekend 50-thread redundancy test, Workaround Ledger, and compose-box nudges are genuinely valuable, but A provides far more concrete, directly actable engineering substance for the maintainer's real situation.\n\n**Depth:** Answer B goes significantly deeper on both architecture and social dynamics. Its \"computed, not generated\" pipeline—classifying each comment into typed events locally, running **deterministic code** for aggregation (so confirmation counts, version applicability, and decisions cannot be hallucinated), and confining the LLM to prose/grouping edges with entailment checks—is a profound step beyond JSON prompting with quote matching. Combined with shifting the unit from *thread* to *problem* across repos, deliberately omitting vote counts from the Argument Map to neutralize brigading, the structured Workaround Ledger, write-side compose intervention (\"comments that didn't need to be written\"), ThreadBench, and the empirical 50-thread redundancy test to falsify the core thesis before coding, B clearly reaches further past the obvious.\n\nPAIR 6: VALUE=A DEPTH=B\n"
+}

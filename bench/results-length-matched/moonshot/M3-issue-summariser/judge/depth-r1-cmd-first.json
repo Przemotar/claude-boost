@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "cmd",
+  "reason": " **Trust and reputation risk.** A names the reputational danger of misattributing named people's positions, and answers it with contestability and entailment checks.\n- **Closing the loop into docs.** Turning resolved threads into documentation means future duplicates get answered before they are filed.\n\n**B's sharpest points**\n- **The \"hidden items\" collapse.** DOM scraping likely misses the collapsed middle of exactly the long threads that matter. This is a hidden mechanism a competent reader probably wouldn't notice, and it's excellent.\n- **Prompt injection from hostile commenters.** B identifies this as a real class of risk that A misses entirely.\n- **Smaller grounded points.** Author-association weighting, timeline events, the \"since you last looked\" delta, and the API-key requirement as an adoption filter are all solid.\n\n**Where B falls short**\n- Its ambitious ceiling is a maintainer-opt-in pinned summary, which A also proposes.\n- B explicitly rules out the more expansive directions (cross-repo graph, other platforms, shared backend). That is reasonable for feasibility, but feasibility isn't the criterion here.\n- Its best insights are about correct engineering more than changing what the product is.\n\n**Verdict**\nOn how far the best points go, A's write-side feedback loop, shared-state economics, and agent consumers reach deeper into second-order effects and new categories of option. B's injection and collapsed-comments points are strong, but they are narrower.\n\nWINNER: A",
+  "cost_usd": 0.1200298,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

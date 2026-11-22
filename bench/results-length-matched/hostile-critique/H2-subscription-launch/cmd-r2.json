@@ -1,0 +1,47 @@
+{
+  "command": "hostile-critique",
+  "subject": "H2-subscription-launch",
+  "arm": "cmd",
+  "rep": 2,
+  "result": "# Hostile review: Black Friday subscription launch\n\n**Verdict: do not commit to this plan as written.** The safety net in step 5 cannot work, because step 2 removes the purchase path it falls back on. The review timeline lets approval land on the first day of the sale, or after it. The email math does not match the plan's own claim. The success target has no funnel behind it.\n\n## Arithmetic and calendar checks\n\n| Item | Check | Result |\n|---|---|---|\n| Sale dates | 2026-11-01 is a Sunday, so the Thursdays are 5, 12, 19 and 26. Thanksgiving is Thu 26, Black Friday is Fri 27. | ✅ Fri 27 – Sun 29 is correct. Wed 25 and Mon 30 are also correct. |\n| Today vs. submission | Today is Sun 2026-11-22. Submission is Wed 25. | 3 days of slack are being wasted before submission. |\n| Review window | Wed 25 + 48 h = Fri 27, the sale's first day. | ❌ Even the \"usual\" case leaves **zero buffer**. One rejection plus resubmission (+24–48 h) lands Sat 28 to Mon 30, which means most or all of the sale is lost. |\n| Store gap (step 2) | The Pro unlock is removed Wed 25, and 3.0 can go live as late as Fri 27. | ❌ For **up to ~2 days, nobody can buy anything.** Users who never update stay without a purchase path permanently. |\n| Email volume | 240,000 ÷ 50,000/day = 4.8, so **5 sending days** are needed. | |\n| Email from Thu 26 | Thu 26, Fri 27, Sat 28 and Sun 29 give 4 days = 200,000. | ❌ **40,000 users (16.7%) get the email Mon 30, after the sale ends.** |\n| \"Everyone hears before the sale\" | Only Thu 26 is before the sale, so only 50,000 (20.8%) hear in time. Reaching all 240k before Fri 27 means 5 days ending Thu 26, so sending must start **Sun 22, today**. | ❌ The claim is false. Meeting it would also mean emailing about an app that hasn't been submitted yet. |\n| Target vs. list | 4,000 ÷ 240,000 = **1.67%** of the whole list. | Plausible only with a funnel to back it (see flaw 6). |\n\n## Flaws and fixes\n\n### 1. The rollback in step 5 is impossible (critical)\n- Step 2 deletes the Pro unlock from both stores.\n- Turning `subs_v1` off therefore gives users **nothing to buy**, not \"the way they did before.\"\n- The flag also does nothing for users still on 2.x.\n- With the flag default ON, the OFF path in 3.0 was probably never tested.\n\n**Fix:**\n> Keep the \"Pro unlock\" product **on sale in both stores** for the entire sale and at least 30 days after. 3.0 keeps the legacy purchase flow in code. With `subs_v1` = OFF it shows Pro unlock; with ON it shows the subscription paywall. QA tests **both** flag states on both platforms before submission. Retire Pro unlock only after 3.0+ adoption exceeds an agreed threshold (e.g. 90% of active users).\n\n### 2. Review timing has no buffer (critical)\n\"Usually up to 48 h\" is not a guarantee. Thanksgiving week has heavy submission volume. First-time auto-renewable subscriptions also get extra scrutiny. Common Apple rejections under guideline 3.1.2 are a missing restore button, missing terms or privacy links, and unclear renewal terms. Any of these costs a full extra review cycle.\n\n**Fix:**\n> Submit 3.0 to both stores **Mon 2026-11-23** at the latest, with subscription products attached to the binary (iOS: in-app purchases submitted with the version). Use **manual release** on iOS (\"Pending Developer Release\") and a held/managed publish on Google Play, so approval can come early and release stays under our control. Pre-check the paywall against Apple 3.1.2: price, period, auto-renew terms, Restore Purchases, Terms and Privacy links. If not approved by Wed 25 12:00, request expedited review on iOS. Go/no-go meeting Wed 25 EOD: if either store hasn't approved, the sale runs on the Pro unlock (see flaw 1), not on subscriptions.\n\n### 3. Approval ≠ users on 3.0\nEven after release, users have to update. Auto-updates roll out over days, so only part of the base will be on 3.0 during Fri–Sun. Nothing in the plan accounts for this.\n\n**Fix:**\n> Release 3.0 by Wed 25 so it has 2+ days of auto-update spread before Fri 27. Add a soft in-app \"update available\" prompt in 2.x if supported. Track the daily share of active users on 3.0 and use it in the funnel (flaw 6).\n\n### 4. Existing Pro owners aren't addressed\nThe plan says nothing about people who already paid. If 3.0 shows them the paywall or locks their features, expect refunds, 1-star reviews and support load during your busiest weekend.\n\n**Fix:**\n> 3.0 maps the legacy Pro entitlement to full access: Restore Purchases on iOS, query existing purchases on Android. Never show the paywall to Pro owners. Before submission, test on a real account that bought Pro on each platform.\n\n### 5. Flag default ON is the wrong default\nWith default ON, the subscription paywall goes live the moment the app is released, before you've verified real purchases in production. If the config fetch fails, you can't easily hold it back.\n\n**Fix:**\n> Ship `subs_v1` **default OFF** in the binary. After release, make one real production purchase on each platform, then turn it ON remotely (target Thu 26 morning). Define the rollback trigger in numbers, for example: purchase error rate > X%, or conversion < 70% of the Pro unlock baseline over 2 hours. Name an on-call owner for Thu 26 – Mon 30, since this is a US holiday weekend.\n\n### 6. The email plan contradicts itself and is timed wrong\n- Starting Thu 26 reaches only 200k during the sale. The last 40k arrive after it ends.\n- Thursday's batch may go out before 3.0 is even approved (approval can be Fri 27).\n\n**Fix (pick one, write it in):**\n> **(a, recommended)** Extend the sale through **Cyber Monday 2026-11-30**. Send 50k/day Thu 26 – Mon 30 = 250k of capacity ≥ 240k. Send to the most engaged segment first. Send only **after** 3.0 is live on both stores and the flag is ON. Update the success date to Tue 2026-12-01.\n> **(b)** Get a temporary quota increase from the provider (≥ 60k/day for Thu–Sun = 240k) and confirm it in writing by Tue 24.\n> Either way, delete the phrase \"everyone hears about it before the sale.\" Also check whether the 50k/day limit is per calendar day or a rolling 24 h window, and in which time zone.\n\n### 7. The success metric is undefined and has no funnel\n- \"Paid subscriptions\": if the offer includes a free trial (e.g. 7 days), **almost none convert to paid by Mon 30**, so the target is unreachable by definition.\n- 4,000 has no derivation. Illustrative funnel: 200k emails during the sale × 20% open × 10% click = 4,000 clicks. 4,000 subscriptions from email would then need 100% conversion of clicks. These rates are my assumptions; swap in your real numbers. Unless organic traffic carries most of the volume, the target does not hold.\n- Time zone isn't stated for the sale or the deadline.\n\n**Fix:**\n> Define success as \"**subscriptions started** (trial or paid), counted from App Store Server Notifications / Google Play RTDN, by 2026-11-30 23:59 [time zone]\". Report paid separately. Build the target from a funnel based on last year's Pro unlock sale: active users × share on 3.0 × paywall views × conversion, plus email clicks × conversion. Write the expected value and a floor next to the 4,000.\n\n### 8. Missing: store-side offer setup\nA Black Friday price (introductory or promotional offer) has to be configured in App Store Connect and Play Console. Price changes need lead time to propagate. Store dates and times may differ from yours.\n\n**Fix:**\n> Configure and verify the Black Friday offers in both stores by Tue 24: start Fri 27 00:00, end Sun 29 (or Mon 30) 23:59, time zone stated. Verify on a sandbox/test account that the offer price appears.\n\n## Corrected timeline\n\n| Date | Action |\n|---|---|\n| Sun 22 (today) | Feature-complete; keep legacy Pro flow; Pro-owner entitlement mapping; 3.1.2 checklist |\n| Mon 23 | Submit 3.0 to both stores, manual release, flag default OFF |\n| Tue 24 | Offers configured; email quota confirmed; QA both flag states |\n| Wed 25 | Go/no-go; release 3.0; **do not remove Pro unlock** |\n| Thu 26 | Test production purchase → flag ON → email batch 1 (50k) |\n| Fri 27 – Mon 30 | Sale (incl. Cyber Monday); 50k emails/day; on-call watches rollback triggers |\n| Tue 1 Dec | Measure against the defined metric |",
+  "cost_usd": 0.1462458,
+  "duration_ms": 67642,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2886,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 6151,
+    "output_tokens_details": {
+      "thinking_tokens": 2902
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2886,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 6151,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 2886,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2886
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "exit_code": 0
+}

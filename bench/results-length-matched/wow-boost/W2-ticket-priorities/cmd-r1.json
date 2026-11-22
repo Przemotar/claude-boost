@@ -1,0 +1,47 @@
+{
+  "command": "wow-boost",
+  "subject": "W2-ticket-priorities",
+  "arm": "cmd",
+  "rep": 1,
+  "result": "I'd fix **billing double-charges** first. For the second, login and slow search are tied in the tickets; I lean toward **login**, but the tickets can't settle it.\n\nI couldn't save the report to a file because no file-writing tool is available in this session, so the full answer is below.\n\n## What the tickets show\n\nAll 400 rows in `tickets_october.csv` were counted, covering Oct 1–30. The categories add up to 400 exactly.\n\n| Category | Tickets | % | Team / Pro / Free | Refunds | Refund $ |\n|---|---|---|---|---|---|\n| login | 83 | 21% | 23 / 15 / 45 | 0 | 0 |\n| slow-search | 80 | 20% | 21 / 18 / 41 | 0 | 0 |\n| sync-conflict | 56 | 14% | — | 0 | 0 |\n| notifications | 54 | 14% | — | 0 | 0 |\n| dark-mode-glitch | 54 | 14% | — | 0 | 0 |\n| export-pdf | 49 | 12% | — | 2 | 61 |\n| billing-double-charge | 24 | 6% | 7 / 4 / 13 | **7** | **269** |\n\n- **Billing is a small share of tickets but most of the money.** It has 6% of tickets but 7 of the 9 refunds and $269 of the $330 refunded (82%). Five of the seven team-plan billing tickets ended in a $49 refund, and two of the four pro-plan tickets in a $12 refund. Those amounts look like one month's subscription.\n- **The call notes are only half right.** `notes.md:4` says most call complaints are about slow search. In the tickets, search is a close second to login: 80 vs 83. Among paying customers they're tied at 39 vs 38.\n- **Nothing is growing.** Comparing Oct 1–15 with Oct 16–30: search went 43 → 37, login 41 → 42, billing 12 → 12. No problem is getting worse fast enough to change the ranking.\n\n## Recommendation\n\n1. **Billing double-charge.** I'm confident about this one. It's the only category with a direct, measured cost, and charging customers twice hurts trust and can lead to chargebacks and cancellations. Most of the refunds come from your team customers.\n2. **Login or slow search**, and this is your call. The tickets are a tie on every cut I made. I lean toward login because a login failure blocks the whole product, while slow search only makes it worse to use. That is my guess, not something the data shows. The calls pointing at search are a fair reason to choose search instead. The deciding factor should be which one your engineers can actually finish this month.\n\n## How sure I am\n\n- **Certain:** the counts, plan splits, refund totals and the flat trend above, all from all 400 rows.\n- **Guesses:**\n  - That login blocks users more severely than slow search does.\n  - That each category is one bug. \"login\" could be several unrelated problems, and fixing one might clear only part of the 83.\n  - That the refunds are a sign of customers about to leave.\n- **Not in the data:** how hard each fix is, customer churn, and how bad each individual ticket was.\n\nWhat I'm least sure of: there are 13 billing tickets from **free-plan** users, none refunded. It's unclear how free users get double-charged; they might be failed upgrades. Whoever takes the billing fix should read those tickets first. The whole analysis also rests on one month of data, and only 9 tickets involved a refund.",
+  "cost_usd": 0.28737799999999997,
+  "duration_ms": 66327,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 18987,
+    "cache_read_input_tokens": 72870,
+    "output_tokens": 6043,
+    "output_tokens_details": {
+      "thinking_tokens": 1222
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18987,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1784,
+        "cache_read_input_tokens": 21057,
+        "cache_creation_input_tokens": 1153,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1153
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "exit_code": 0
+}

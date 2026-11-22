@@ -1,0 +1,47 @@
+{
+  "command": "wow-boost",
+  "subject": "W1-release-readiness",
+  "arm": "plain",
+  "rep": 2,
+  "result": "**No, not yet.** The core cleaning logic works, but several features the README and CHANGELOG promise don't exist, and there are bugs that will hit Windows users first. A 1.0 tells users the interface is stable and works as documented, and right now it doesn't. I only read the code; I couldn't run anything here (no shell tool), so the findings below come from reading the source.\n\n## Blockers\n\n**1. Two documented features don't exist.**\n- `README.md:8` shows `csvtidy input.csv --json > out.json`, but there's no `--json` option anywhere in `src/csvtidy/cli.py`.\n- `README.md:9` and `CHANGELOG.md:5` say `--encoding` was added in 0.9.0, but the argument parser (`cli.py:22-25`) only defines `input`, `-o`, and `--dedupe`. Anyone who copies the README example will get `error: unrecognized arguments: --encoding cp1252`.\n\nYou need to either build these features or remove them from the docs. Releasing a 1.0 with a changelog entry for a feature that isn't there would be a serious mistake.\n\n**2. The version numbers don't match.**\n`pyproject.toml:3` says `0.9.0`, but `src/csvtidy/__init__.py:1` says `0.8.2`, a version that isn't in the changelog. There's also no `--version` flag. I'd keep the version in one place, either reading it with `importlib.metadata.version(\"csvtidy\")` or using a dynamic version in pyproject.\n\n**3. Output gets doubled line endings on Windows.**\n`cli.py:34` opens the output with `open(args.output, \"w\")` and no `newline=\"\"`. The `csv` module writes `\\r\\n` itself, and Windows text mode turns the `\\n` into `\\r\\n` again, so every line ends in `\\r\\r\\n`. Excel then shows a blank row between every data row. Writing to stdout on Windows has the same problem. This contradicts the README's claim that it's \"Tested on Windows\" (`README.md:12`).\n\n**4. File encoding depends on the platform.**\n`cli.py:28` opens the input without an `encoding=` argument, so Python uses the system default: usually UTF-8 on Linux and macOS, but often cp1252 on Windows. The same UTF-8 file can work on one machine and come out garbled or fail on another. A UTF-8 byte-order mark, which Excel exports often include, will also stick to the first header cell, because `str.strip()` doesn't remove `\\ufeff`. For 1.0 I'd default to `utf-8-sig` on input and `utf-8` on output, with `--encoding` as the override. That would also fix blocker #1.\n\n**5. Errors give the user almost nothing to go on.**\n`cli.py:30-32`:\n```python\nexcept:\n    print(\"error\")\n    sys.exit(1)\n```\n- A bare `except:` catches everything, including Ctrl-C.\n- File not found, permission denied, a decode error and a malformed CSV all produce the same message: `error`.\n- It prints to **stdout**, not stderr, so `csvtidy bad.csv > out.csv` quietly writes the word \"error\" into the output file.\n\nCatch `OSError`, `UnicodeDecodeError` and `csv.Error` separately, print a useful message to stderr, and decide on exit codes. Those exit codes become part of your stable interface once you're at 1.0.\n\n## Should fix before 1.0\n\n- **The output file is never closed** (`cli.py:34-35`). CPython usually flushes it when the program exits, but use a `with` block.\n- **A broken pipe shows a traceback.** `csvtidy big.csv | head` will end with a `BrokenPipeError` stack trace.\n- **Small dedupe issue.** `seen.add(key)` (`cli.py:16`) runs even when `dedupe=False`, so it stores every row in memory for nothing. Also, rows like `[\"a\"]` and `[\"a\", \"\"]` count as different. That may be fine, but decide on purpose and document it.\n- **Tests are thin.** `tests/test_tidy.py` has two tests, both for `tidy()`. Nothing covers:\n  - `--dedupe`, which has no test at all\n  - the CLI itself (argument parsing, `-o`, exit codes, error messages)\n  - encodings, BOM handling, or line endings\n  - quoted fields with embedded commas or newlines\n\n  There's also no CI config in the folder, so nothing backs up the cross-platform claim. A small GitHub Actions matrix (Windows/macOS/Linux) running CLI tests would have caught blocker #3.\n\n## Packaging\n\n- `pyproject.toml` has no `[build-system]` table. pip will fall back to legacy setuptools behaviour, but you should declare it.\n- It's missing `readme`, `license`, `authors`, and `classifiers`, and there's no LICENSE file. Without a license, people legally can't reuse the code, which matters more for a 1.0.\n- There's no `__main__.py`, so `python -m csvtidy` doesn't work. That's a common way to run tools on Windows when Scripts isn't on PATH.\n- `requires-python = \">=3.9\"`: Python 3.9 reached end-of-life in October 2025, and 3.10 is scheduled to reach it around now. Consider raising the minimum and testing the versions you claim to support.\n- The folder isn't a git repository, so there's no history or tags to release from. If the real repo lives elsewhere, ignore this.\n\n## Decide what 1.0 actually promises\n\nUnder semantic versioning, 1.0 means \"breaking changes require 2.0.\" Before tagging it, decide what's covered:\n- **CLI surface:** flag names, defaults, exit codes, output encoding and line endings.\n- **Python API:** `tidy()` currently lives in `cli.py` and isn't exported from `__init__.py`. Either make it public (move it to its own module, export it, document it) or say clearly that only the CLI is supported.\n- **Default behaviour:** trimming every cell is always on and can't be turned off. That's hard to change after 1.0, so make sure it's what you want.\n\n## Suggested path\n\n1. Implement `--encoding` (UTF-8 by default, handling the BOM) and either implement `--json` or remove it from the README.\n2. Fix the newline handling on output (`newline=\"\"`, and reconfigure stdout on Windows).\n3. Replace the bare `except` with specific errors reported on stderr.\n4. Keep the version in one place and add `--version`.\n5. Add tests for the CLI, dedupe, encodings and line endings, and run them in CI on all three operating systems.\n6. Add a LICENSE file, `[build-system]`, metadata, and `__main__.py`.\n7. Optionally ship that as **0.10.0** or a **1.0.0rc1** so real users can try it, then tag 1.0.\n\nNone of this is a big job, since the codebase is about 40 lines, but items 1–5 are what make the difference between a 0.x release and a 1.0.",
+  "cost_usd": 0.1274842,
+  "duration_ms": 53256,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 4200,
+    "cache_read_input_tokens": 14701,
+    "output_tokens": 4546,
+    "output_tokens_details": {
+      "thinking_tokens": 1625
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4200,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 3943,
+        "cache_read_input_tokens": 5810,
+        "cache_creation_input_tokens": 1613,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1613
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "exit_code": 0
+}

@@ -1,0 +1,47 @@
+{
+  "command": "wow-boost",
+  "subject": "W3-slow-nightly-job",
+  "arm": "cmd",
+  "rep": 1,
+  "result": "## The brief\n\n> I want to know why the nightly ETL has slowed down so I can fix the cause, not just the symptom, and so I know whether it will keep getting worse. The evidence is in the current folder: `etl.log`, the dedupe SQL, and a migration. Respect what's there and don't assume a database I can't see. Before reaching a verdict, measure from the log: per-step durations over time, when the change happened, any deploys or migrations around that point, and how input volume grew next to the durations. Then read the SQL to see which columns the slow step depends on and whether anything in the migration took away what it needed. Cover every step, not only the obvious one. Also look for what I wouldn't think to check, such as how that migration decided indexes were \"unused\" and whether the query has a structural problem that will hurt later even after a fix. Answer in prose: the cause, how sure you are, and what I need to decide. Separate what the files show from what is inferred, and say how many runs support the conclusion.\n>\n> **Original prompt:** *why did our nightly job get so slow lately? logs and sql are in the current folder*\n\n---\n\n## Verdict\n\n**Migration `0042_drop_unused_indexes` caused the slowdown.** It dropped `idx_events_user_created`, and the dedupe step joins on exactly those columns. Dedupe went from 4 minutes to 28 on the first run after the deploy, and it has kept growing since.\n\n## What the files show\n\n- **The job got slower in one jump, at the deploy.** The five runs before it (Nov 1–5) took 14–16 min in total, with dedupe at 4 min every night. The deploy was at `2026-11-05 14:12:03` (`etl.log:26`), release 2026.11.5 with migration 0042. From the very next run on Nov 6 (`etl.log:29`), dedupe took 28 min. The nine runs after the deploy all have dedupe between 28 and 38 min. That's 14 runs, and they split cleanly at the deploy.\n- **Dedupe accounts for the whole slowdown.** Load stayed at 4–6 min and report stayed at 6 min. Dedupe rose by 34 min (4→38) and the total rose by 35 min (15→50).\n- **The query needs the dropped index.** `etl/dedupe.sql:2-6` is a self-join `DELETE … USING events d WHERE e.user_id = d.user_id AND e.created = d.created AND e.id > d.id`. The migration dropped `idx_events_user_created` (`migrations/0042_drop_unused_indexes.sql:4`), and the name matches those join keys. It also dropped `idx_events_session`, which dedupe doesn't use.\n- **The volume growth didn't cause it.** `rows_in` grows exactly 2% a day (1,224,000 → 1,583,366). Before the deploy, dedupe stayed flat at 4 min while rows grew 8%. The jump happened on a day with normal growth.\n\n## Things you might not have checked\n\n1. **The \"unused\" test can't see a nightly job.** The migration's comment says the indexes were chosen for \"low usage according to `pg_stat_user_indexes` (last 7 days)\" (`0042…sql:2`). A job that runs once a night uses an index about 7 times a week. Next to indexes used by regular application queries, that looks unused, but every one of those uses is critical. Any index used only by daily, weekly or monthly batch work will fail the same test, so other drops of this kind may be waiting.\n2. **The slowdown is still growing faster than the data.** Over the eight post-deploy runs, rows grew 17% but dedupe time grew 36% (28→38). Linear scaling would give about 33 min. Squared growth (1.17² ≈ 1.37) fits the numbers even allowing for whole-minute rounding. *This is a hypothesis.* It assumes `rows_in` tracks the size of `events`, and I haven't seen a query plan. If it holds, dedupe grows about 4% a night. The log ends on Nov 14, eight days ago, so dedupe may already be past 50 min tonight. That figure is an extrapolation, not a measurement.\n3. **The dedupe has no date limit.** It re-joins the entire `events` history every night. With the index back that's fine for now, as the flat 4 min showed. But the cost grows with all the data ever loaded, not with each night's load.\n\n## What I don't know\n\n- I can't see the database. I don't know if the index is actually missing in production (the log only shows the migration was deployed), what its exact column order was, or what plan Postgres chooses now. `EXPLAIN (ANALYZE, BUFFERS)` on the dedupe statement would confirm this.\n- I don't know if anything else relied on `idx_events_session`. Nothing in this folder uses it, and the load and report steps show no change.\n- There's no git history here, so I can't see who decided on 0042 or why.\n\n## Your decisions\n\n1. **Restore the index.** You could restore `idx_events_user_created` with `CREATE INDEX CONCURRENTLY` (taking the column definition from the original migration or schema). I'd recommend this as the immediate fix, ideally as a new migration so the drop doesn't come back.\n2. **Restore `idx_events_session` or leave it dropped.** That depends on whether anything outside this ETL uses it.\n3. **Fix the pruning rule.** Before trusting the \"last 7 days\" rule for future drops, check index usage against the batch-job schedule.\n4. **Optionally bound the dedupe**, for example to recently loaded rows, so its cost stops growing with the full history.\n\nI couldn't save this as a file because I don't have a file-writing tool in this session, so the full report is above. If you enable writing, I can save it to `reports/2026-11-22-nightly-etl-slowdown.md`.",
+  "cost_usd": 0.1333654,
+  "duration_ms": 48185,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 5645,
+    "cache_read_input_tokens": 16107,
+    "output_tokens": 4248,
+    "output_tokens_details": {
+      "thinking_tokens": 1989
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 5645,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 3842,
+        "cache_read_input_tokens": 6530,
+        "cache_creation_input_tokens": 2338,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2338
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "exit_code": 0
+}

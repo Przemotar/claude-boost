@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "cmd",
+  "reason": " missing rent, overdue salary and new subscriptions, with a concrete `status` mock-up.\n- **Pay-period budgeting** (salary to salary rather than calendar month), and a 90-day cash-flow forecast.\n- **A community merchant knowledge base.** It is matched locally, and contributions only count once k distinct users submit the same mapping. That attacks the \"600 users writing the same Tesco regex\" waste, which A doesn't address at all.\n- **A layered precedence order:** user rules, then learned corrections, then the community database, then a classifier.\n- **CAMT.053, MT940, OFX and QIF parsers.** One parser covers many European banks. B also adds a watch folder and PDF parsing.\n- **Refund linking** and deterministic replay when rules change.\n- **Receipt joins** to split Amazon-style charges into item-level lines, plus P2P transfers and tags.\n- **Household sync without a server**, and a local natural-language-to-query front end.\n- **A synthetic fixture generator**, so bank formats get tests without anyone sharing real CSVs.\n\n**Weaknesses in B:**\n- Some items strain the local-only, one-maintainer reality: opt-in open-banking connectors, a server behind `contribute`, CRDT-based sync.\n- The dedup flaw noted above.\n- \"Local learning from corrections\" is vaguer than A's synthesis loop.\n\nEven so, B carries noticeably more new, specific, usable points, and it fits the \"most ambitious\" brief better. A's sharper rule-synthesis design doesn't outweigh B's broader set of novel ideas.\n\nWINNER: B",
+  "cost_usd": 0.1157658,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "plain",
+  "reason": " Pro unlock, since a price change on an existing product needs no app review and reaches every installed version. This rescues the weekend if 3.0 isn't approved, and it is probably the single most valuable addition.\n- **Turn iOS phased release off.** Otherwise Apple throttles automatic updates over 7 days, which directly hurts 3.0 adoption during a 3-day sale.\n- **Play purchases must be acknowledged within 3 days,** or Google auto-refunds them. This is a real launch-breaking trap.\n- **\"Remove from Sale,\" never delete,** and verify that restore and purchase queries still return past Pro purchases.\n- **Entitlement checks must be independent of `subs_v1`,** so the kill switch never locks out people who already subscribed.\n- **Spell out the failure for 2.x users.** Your email drives them to a paywall whose product no longer exists.\n- **Better email fixes.** Teaser sends from Mon 23 that also prompt updating, links to the store listing so 2.x users get the update, and segmenting Pro owners. A only says to start sending \"today,\" and notes that this would mean emailing before submission.\n- **Smaller but real checks.** Play Billing Library minimum version, a reviewer note on how to reach the paywall, analytics events so the kill-switch metrics actually exist, support macros, and tracking revenue as well as the subscription count.\n\nA's distinct items are the funnel arithmetic and the Cyber Monday extension. B's distinct items are more numerous and several are higher-stakes.\n\nWINNER: B",
+  "cost_usd": 0.1096218,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

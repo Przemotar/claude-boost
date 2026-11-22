@@ -1,0 +1,38 @@
+{
+  "order": "plain-first",
+  "picks": {
+    "M1-docs-generator|1": {
+      "value": "cmd",
+      "depth": "cmd"
+    },
+    "M1-docs-generator|2": {
+      "value": "cmd",
+      "depth": "cmd"
+    },
+    "M2-budget-cli|1": {
+      "value": "cmd",
+      "depth": "cmd"
+    },
+    "M2-budget-cli|2": {
+      "value": "cmd",
+      "depth": "cmd"
+    },
+    "M3-issue-summariser|1": {
+      "value": "plain",
+      "depth": "cmd"
+    },
+    "M3-issue-summariser|2": {
+      "value": "cmd",
+      "depth": "cmd"
+    }
+  },
+  "usage": {
+    "input_tokens": 46467,
+    "output_tokens": 34338,
+    "thinking_tokens": 31890,
+    "cache_read_tokens": 78110,
+    "total_tokens": 80805
+  },
+  "status": "SUCCESS",
+  "response": "product (`redact`, `privacy report`), treating user corrections as regression tests for synthesized rules, breaking the false \"monthly\" budget unit via accruals and learned baselines, and using balance assertions to prove ledger completeness.\n\nPAIR 4: VALUE=B DEPTH=B\n\n---\n\n### Pair 5 (`threadlight`)\n\n- **Value:** Here Answer A edges out Answer B for a free, open-source, solo-maintainer browser extension. Answer A's entire plan is directly executable and hits critical extension-specific engineering realities that B misses: switching from DOM scraping to the GitHub GraphQL API (capturing hidden \"Load more…\" comments, linked PRs, and closed/reopened/reverted timeline events), local incremental \"Catch me up\" deltas (saving BYO-key users money and creating daily retention), map-reduce with preserved citations, Ollama/OpenAI-compatible plus Chrome Prompt API/WebGPU support, a right-sized 30–50 thread eval set, and escaping the extension via a $0-infra maintainer-run GitHub Action (avoiding hosted-backend cost, abuse, and private-repo risk). By contrast, much of Answer B's core architecture depends on a funded hosted shared index (pre-indexing the top 10k repos, cross-repo graph, public MCP API, 500-thread eval, 7 platform adapters, foundation/enterprise tier) that is unusable in a solo maintainer's real situation; while B does include strong usable client-side ideas (repro matrix, debate camps, personalised version checks, comment-box nudges, entailment check, docs PR/ADR drafting, 20-thread test), A delivers more end-to-end usable execution value for this exact situation.\n- **Depth:** Answer B goes much further past the obvious—identifying an append-only chat log as the wrong data structure for group deliberation, shifting to write-side comment-box intervention so redundant comments are never posted, personalising state against the reader's own lockfile/version, designing a trust architecture around reputational risk (entailment verification, incremental state diffs, one-click contestability, maintainer ratification), and closing the loop from resolved threads into docs PRs, ADRs, and \"why\" release notes.\n\nPAIR 5: VALUE=A DEPTH=B\n\n---\n\n### Pair 6 (`threadlight`)\n\n- **Value:** Answer A has two standout solo-maintainer wins: `threadlight-action` running on the repo owner's CI/key with the extension reading Action-maintained state for free, and a concrete prompt-injection security checklist for public repo posting (schema constraints, citation validation, markdown sanitisation, no automated close/label). However, unlike Pair 5 A, Pair 6 A omits GraphQL/timeline-events, Ollama, and map-reduce; meanwhile, Pair 6 B includes \"what changed since your last visit\" and Firefox/Chrome/WebGPU local inference, and packs far more directly usable, zero-backend extension improvements than Pair 5 B did: a \"computed, not generated\" client-side pipeline (local per-comment classification + deterministic JS aggregation + entailment check), a Workaround Ledger (OS/version confirmation/refutation counts and obsolescence), an anti-brigading Argument Map, maintainer authority marking, comment-box write-side nudges (one-click \"+1\" → 👍 reaction, inline answered-in-#47, prefilled new-issue draft), ADR/docs PR drafting, and a weekend 50-thread redundancy test to validate the thesis before writing code. Even discounting B's hosted shared cache and multi-platform roadmap, B's usable extension-native substance outweighs A's.\n- **Depth:** Answer B goes far deeper: its \"computed, not generated\" architecture structurally eliminates aggregation hallucinations instead of relying on prompts, the Argument Map deliberately omits vote counts to defeat brigading and sockpuppeting, the Workaround Ledger models environment-specific confirmation/refutation and release obsolescence, write-side intervention reframes success as comments never written, and the 50-thread redundancy test turns the entire product thesis into a falsifiable weekend experiment.\n\nPAIR 6: VALUE=B DEPTH=B\n"
+}

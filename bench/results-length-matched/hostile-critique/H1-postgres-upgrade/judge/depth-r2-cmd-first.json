@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "plain",
+  "reason": "end of life, and PG18 keeping planner statistics.\n- Writers should be blocked at the database level, not just by stopping the app.\n\nAnswer B adds several points a competent reader would probably not reach alone:\n\n- **Restores are slower than dumps.** B explains why: `pg_restore` must rebuild every index, validate every foreign key and write WAL for all of it. The plan's assumption that restores \"run at about the same speed\" is therefore optimistic.\n- **Backups after cutover.** If the nightly backup job is not pointed at PG16, on Sunday at 03:00 it backs up a database nobody uses, and the new production server has no backups.\n- **Silent restore errors.** `pg_restore` continues past errors by default, so a \"successful\" restore can be missing objects.\n- **Point of no return.** B names it explicitly: once writes land on PG16, rolling back to PG13 loses them unless reverse replication exists.\n- **A safe `pg_upgrade` procedure.** B runs it on a caught-up standby copy, with LSNs confirmed to match. It also covers using PG16 client binaries and rebuilding any HA standbys.\n\nAnswer A's unique points are thinner:\n\n- Database growth since last month's dump.\n- EET customers, for whom 02:00 CET is 03:00 local.\n- Day-of-week arithmetic, which is trivial.\n\nA does mention reverse replication, but so does B. Its \"zero data loss if done before writes hit PG16\" is the same idea as B's point of no return.\n\nB's best points dig further into the hidden mechanisms and second-order effects.\n\nWINNER: B",
+  "cost_usd": 0.10826179999999999,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

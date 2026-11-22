@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "plain",
+  "reason": "1,000 USD).\n- **One weak item.** The \"Dates\" check is filler.\n\n**What only B has:**\n- **Cache expiry between turns.** Support users often pause more than 5 minutes to try a fix, so history caching will miss on those turns. The system-prompt cache may also expire overnight. This is the main practical reason the real hit rate falls short, and A does not mention it.\n- **The user ID splits the cache per user.** Even without the timestamp, putting the ID first means the system prompt can never be shared across users.\n- **Articles kept in history accumulate.** This makes history grow much faster than the per-turn estimate.\n- **A way to verify the hit rate.** The API response reports cache-read and cache-write token counts.\n- **Abuse and bot traffic** on a public chat as a cost risk, with per-session limits as the control.\n- **System-prompt extraction.** Users can often get the model to repeat its instructions, which would leak the user-ID format to them.\n- **A ranked list of cost levers with numbers.** Examples: cutting output to 200 tokens saves about 1,080 USD a month; at about 0.05 USD per conversation, 2,000 USD covers about 40,000 conversations. This lets the user act if 2,000 USD is a hard cap.\n\nA's ceiling calculation and drafted fix text are useful. B, though, contributes more distinct points the user could act on: the TTL gap, the cache split by user, how to measure the hit rate, abuse, prompt extraction, and quantified levers. A's extra items do not match that.\n\nWINNER: B",
+  "cost_usd": 0.10473380000000002,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

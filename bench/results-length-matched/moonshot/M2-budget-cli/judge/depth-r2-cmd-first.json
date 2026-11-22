@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "cmd",
+  "reason": ". The retroactive diff showing how many past transactions a new rule would recategorise is another insight beyond plain \"learn from corrections.\"\n- **Balance assertions prove reconciliation and pinpoint gaps.** This changes the tool from \"trust me\" to \"provably complete.\"\n- **Privacy mechanisms are worked out, not just declared.** The merchant database is downloaded whole so lookups don't leak where you shop. Contributions are k-anonymous. `redact` produces structurally identical synthetic data so the maintainer never sees real transactions. A privacy report lists outbound connections.\n- **The MCP agent gateway with capability scoping** recasts a local-first tool as the privacy firewall between personal finances and AI agents. That is a whole class of opportunity the other answer doesn't touch.\n- **\"Models propose, the deterministic engine disposes\"** is a crisp principle for keeping AI output out of reported numbers.\n- **Households** with granular visibility and CRDT-merged journals add another whole dimension of opportunity.\n\n**Where B is sharp:**\n- Pending-vs-posted reconciliation.\n- Immutable raw rows with overlay corrections.\n- Spotting a future co-maintainer through profile contributions.\n\nThese are good insights. But B mostly deepens the obvious path, and much of its ambition goes into deliberately refusing things (bank APIs, sync, telemetry). That is wise for feasibility, but feasibility isn't the criterion here.\n\nA's best points reach meaningfully further.\n\nWINNER: A",
+  "cost_usd": 0.1170298,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

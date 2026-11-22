@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "plain",
+  "reason": "ath to 1.0. Adding them back later is a backward-compatible minor release. A also notes that error text on stdout mixes into the CSV output. Otherwise it stays at the level of the obvious checks.\n\n**Answer B** goes further in several places:\n\n- **BOM handling.** Excel-exported UTF-8 files often start with a byte-order mark. `str.strip()` doesn't remove `\\ufeff`, so it sticks to the first header cell. This is a hidden mechanism most readers would miss.\n- **Concrete failure for the stdout bug.** `csvtidy bad.csv > out.csv` silently writes the word \"error\" into the output file.\n- **`BrokenPipeError` on `| head`.** A real CLI issue outside the obvious checklist.\n- **Dedupe internals.** `seen.add` runs even when dedupe is off, wasting memory. Rows like `[\"a\"]` and `[\"a\", \"\"]` are treated as distinct, which is a semantic choice worth making on purpose.\n- **Second-order semver consequences.**\n  - `tidy()` lives in `cli.py` and isn't exported, so the Python API surface is ambiguous.\n  - Always-on trimming is a default that gets frozen at 1.0.\n  - Exit codes become part of the stable interface.\n- **Other points.** `python -m csvtidy` doesn't work, which matters on Windows. Python 3.9 is end-of-life, so the support claim deserves a second look. Shipping an rc first is a reasonable release path.\n\nB's best points go deeper: the BOM mechanism, and the question of what 1.0 actually freezes (API surface and default behaviour). They also cover classes of risk that A doesn't touch.\n\nWINNER: B",
+  "cost_usd": 0.0764538,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

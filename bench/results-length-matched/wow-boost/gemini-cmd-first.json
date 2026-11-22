@@ -1,0 +1,38 @@
+{
+  "order": "cmd-first",
+  "picks": {
+    "W1-release-readiness|1": {
+      "value": "plain",
+      "depth": "plain"
+    },
+    "W1-release-readiness|2": {
+      "value": "plain",
+      "depth": "plain"
+    },
+    "W2-ticket-priorities|1": {
+      "value": "cmd",
+      "depth": "plain"
+    },
+    "W2-ticket-priorities|2": {
+      "value": "cmd",
+      "depth": "tie"
+    },
+    "W3-slow-nightly-job|1": {
+      "value": "plain",
+      "depth": "plain"
+    },
+    "W3-slow-nightly-job|2": {
+      "value": "plain",
+      "depth": "plain"
+    }
+  },
+  "usage": {
+    "input_tokens": 42167,
+    "output_tokens": 24093,
+    "thinking_tokens": 21059,
+    "cache_read_tokens": 49824,
+    "total_tokens": 66260
+  },
+  "status": "SUCCESS",
+  "response": "r* cancelling or downgrading due to the double charge), plus late-month decay analysis (Oct 20–30 suggesting login may already be fading), root-cause cohesion (search/billing vs. login), and `sync-conflict` data-loss risk.\n\nPAIR 4: VALUE=A DEPTH=TIE\n\n---\n\n### Pair 5 (Nightly ETL slowdown)\n\nBoth answers correctly identify migration `0042_drop_unused_indexes` dropping `idx_events_user_created` as the cause of the 4→28→38 minute jump in `dedupe`, rule out linear volume growth (2%/day), and explain the 7-day `pg_stat_user_indexes` blind spot for nightly batch jobs.\n\n- **Value:** Answer B gives substantially more actionable, operationally safe value. Crucially, B warns that `CREATE INDEX CONCURRENTLY` cannot run inside a transaction, warns not to run `EXPLAIN ANALYZE` directly on the `DELETE` (use a `SELECT` equivalent or plain `EXPLAIN` so rows aren't deleted—whereas A suggests `EXPLAIN (ANALYZE, BUFFERS)` on the dedupe statement with no safety warning), recommends extending the index to `(user_id, created, id)` to cover `e.id > d.id`, provides a concrete `WHERE EXISTS` rewrite and a `UNIQUE` + `INSERT ... ON CONFLICT DO NOTHING` alternative, advises checking `pg_stat_statements` and adding step-duration alerts, and spots the missing time-of-day timestamps on `report` and `done` log lines. A's unique contributions (bounding dedupe by date and extrapolating to >50 min as of Nov 22) are good, but B is far more complete and safe to act on.\n- **Depth:** Answer B goes further into hidden mechanisms and architectural options. While A adds a clean quadratic fit (`1.17² ≈ 1.37`) and notices that `dedupe.sql` has no date bound (re-scanning all history), B digs deeper into Postgres internals and query design: explaining superlinear growth via `work_mem` spilling to disk / multi-batch hashing, uncovering the hidden `k²/2` self-join duplicate blowup in `DELETE ... USING` (and fixing it with `EXISTS`), identifying a whole class of architectural fix (eliminating dedupe entirely via `UNIQUE` + `ON CONFLICT DO NOTHING`), and optimizing the index to `(user_id, created, id)`.\n\nPAIR 5: VALUE=B DEPTH=B\n\n---\n\n### Pair 6 (Nightly ETL slowdown)\n\nBoth answers nail the root cause (`0042_drop_unused_indexes` dropping `idx_events_user_created`), the timing correlation, the 2%/day growth rate, the superlinear post-deploy scaling (+17% rows vs. +36% time), and the 7-day `pg_stat_user_indexes` trap.\n\n- **Value:** Answer B wins decisively. Answer A recommends `CREATE INDEX CONCURRENTLY` in a new migration and `EXPLAIN (ANALYZE, BUFFERS)` on the dedupe query without warning about either transactional migration wrappers or `EXPLAIN ANALYZE DELETE` actually deleting rows. Answer B catches both operational hazards—explicitly wrapping `EXPLAIN (ANALYZE, BUFFERS) DELETE` in `BEGIN; ... ROLLBACK;` and warning about non-transactional `CONCURRENTLY` execution plus checking `pg_index.indisvalid` if a concurrent build fails. B also advises checking the original index for sort order or a partial `WHERE` clause, proposes preventing duplicates at load time (`UNIQUE` + `ON CONFLICT DO NOTHING`), specifies concrete pruning safeguards (`pg_stat_database.stats_reset`, collecting stats across all nodes, `pg_stat_statements`), and flags the missing timestamps on `report`/`done` log lines.\n- **Depth:** Answer B goes much further past the obvious. Beyond `work_mem` disk spills (`Batches > 1`), B identifies **dead tuples / MVCC bloat from the nightly `DELETE`** as an alternative driver of rising per-row cost; surfaces two subtle real-world `pg_stat_user_indexes` pitfalls (recent `stats_reset` and pulling stats from a read replica where the ETL doesn't run); catches `CONCURRENTLY` leaving `INVALID` indexes and partial-index/sort-order nuances; and introduces the load-time deduplication architecture (`ON CONFLICT DO NOTHING`). A's unique points (power-law exponent `1.7–2.1`, Nov 22 extrapolation, and verifying steps sum to `total_min`) do not match that depth.\n\nPAIR 6: VALUE=B DEPTH=B\n"
+}

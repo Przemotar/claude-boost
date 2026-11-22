@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "cmd",
+  "reason": "ing new mechanisms.\n\n**Answer B** names the hidden premise: docs are prose written *about* the software, kept separately. It then inverts it with the compiler framing, where the build fails when docs are wrong. From that it draws several second-order mechanisms A never reaches:\n- **Drift detection in both directions.** Facts can be pulled from source (`{{ const ... }}`), and literal claims like \"30 seconds\" are detected and flagged when they diverge from the code.\n- **A reverse index from code symbols to doc paragraphs.** Drift surfaces on the *code* PR, with suggested patches. This changes doc maintenance from archaeology to code review.\n- **LLM rewording gated by the verifier,** so the model cannot introduce new lies.\n- **Doc coverage as a measurable metric,** plus a trust badge that works as a growth loop.\n- **One graph rendered to many targets:** docs embedded in the binary and matched to the installed version, man pages, IDE hovers, and agent answers with provenance.\n- **Doc-first \"pending binding\" mode,** which turns docs into a lightweight spec tool.\n- **A migration importer whose failure report is itself marketing.**\n- **Honest calibration** that only 20–40% of claims are bindable.\n\nA's best points are a solid, well-scoped version of the obvious \"docs that are tested\" idea. B's best points reach the less obvious mechanisms: reverse indexing, literal-claim detection, verifier-gated AI and doc coverage. They also open whole new classes of output and workflow.\n\nWINNER: B",
+  "cost_usd": 0.1093818,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

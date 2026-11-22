@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "plain",
+  "reason": ".\n\n**What only B adds:**\n- **The call/ticket gap explained.** Users who can't log in may never reach a support call. That selection effect is why login is missing from the call impressions, and it is the most non-obvious point in either answer.\n- **Refunds understate the cost of billing.** The refund column misses chargebacks, payment processor fees, and customers who cancel quietly without asking for money back.\n- **A likely cause for double charges.** It names webhook retries without duplicate protection or a payment button that can be clicked twice, and suggests time-boxing the investigation so billing can ship as a hotfix.\n- **Two sharper readings of the data.** The free-plan billing tickets may mean free users are actually being charged. Sync conflicts carry a data-loss risk that their ticket count doesn't show.\n- **A reason search can wait.** It will still be there next month, while billing keeps losing money.\n\n**B's errors:**\n- It says all 7 team-plan double charges were refunded at $49, which would total $343. That doesn't fit the $269 billing refund total.\n- It says 9 of 11 paying customers with a double charge asked for a refund. The 9 is the refund count across all categories, not just billing.\n- A's figures are internally consistent.\n\nThese errors hurt B's accuracy, but the question is depth of insight. B's best points, especially the selection effect, the hidden costs of billing, and the likely double-charge cause, reach further than anything A offers.\n\nWINNER: B",
+  "cost_usd": 0.10147779999999999,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "plain",
+  "reason": "features risk a Guideline 2.3.1 rejection. A does not raise this at all.\n- **The flag can't fix failures that aren't in the client.** If receipt validation or the server notifications break, paying subscribers lose access whatever the flag says. So the safety plan needs an entitlement-backend runbook, not just a toggle. This is a second-order limit on step 5 that goes beyond \"the old product is gone.\"\n- **There is no hotfix window.** Any 3.0.1 needs another review, which would land after the sale. This turns \"zero buffer\" into \"any bug means you have no sale.\"\n- **A fallback that needs no new binary.** If 3.0 isn't approved, discount the existing Pro unlock with a scheduled store price change and launch subscriptions in December. A never offers this option. It means the weekend can still bring revenue even if the plan's core assumption fails.\n- **Email mechanisms.** Existing Pro owners shouldn't get \"subscribe now.\" Deep links to a paywall that 2.x doesn't have will fail. Emails sent after the sale damage trust. The bulk-sender rules for Gmail and Yahoo affect deliverability. Thanksgiving is a poor day for the first email.\n- **Funnel modelling for the 4,000 target.** B ties the target to partial 3.0 adoption and typical open and click rates, instead of only noting that there is no baseline.\n\nA's strongest points are matched by B, and B's strongest points (fail-safe flag direction, backend failures outside the flag's reach, the no-binary fallback) are absent from A.\n\nWINNER: B",
+  "cost_usd": 0.1088858,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

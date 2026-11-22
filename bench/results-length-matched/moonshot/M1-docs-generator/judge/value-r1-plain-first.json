@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "plain",
+  "reason": "y default.\n  - Flaky tests kill adoption, so normalization and clear diffs come first.\n  - Links between versions should be checked, with redirects generated when pages move.\n- **A plan sized for two maintainers.**\n  - Each phase ships something useful on its own.\n  - Recruit 3–5 design-partner projects before the big release.\n  - Extensions run as separate programs talking JSON, so outside code stays out of the repo.\n  - A public non-goals page, and funding ideas tied to the roadmap.\n- **Honesty.** It says up front that it is working only from the description.\n\n**What B adds:**\n- More far-reaching ideas: running the CLI in the browser via WASI, storing versions as data with generated migration guides, tracking stale translations by hashing source paragraphs, an LSP for editors, conditional content by OS or version, and a report of zero-result searches.\n- These are genuinely new and ambitious. But its roadmap assumes unlimited resources and a team of about five plus a developer advocate. That cannot be used by two spare-time maintainers.\n- Some ideas, such as in-browser semantic search and WASI terminals, are expensive for this team.\n- Its \"only do one thing\" closing is useful, but A's phase 1 covers the same ground.\n\nB is broader and more visionary. A turns the shared thesis into something this team could actually ship, with more concrete mechanisms and safeguards they would use. Since the test is what they would act on in their real situation, A gives more value.\n\nWINNER: A",
+  "cost_usd": 0.11718579999999999,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

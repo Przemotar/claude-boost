@@ -1,0 +1,47 @@
+{
+  "command": "wow-boost",
+  "subject": "W2-ticket-priorities",
+  "arm": "plain",
+  "rep": 2,
+  "result": "I've counted all 400 October tickets. My recommendation for the two fixes is **(1) the billing double-charge bug** and **(2) slow search**. Login is a very close alternative for the second slot.\n\n## What the tickets show\n\n| Category | Tickets | Share | Paid (Pro/Team) | Refunds | Refund $ | Oct 20–30 share |\n|---|---|---|---|---|---|---|\n| login | 83 | 21% | 38 | 0 | $0 | 25% |\n| slow-search | 80 | 20% | 39 | 0 | $0 | 34% |\n| sync-conflict | 56 | 14% | 28 | 0 | $0 | — |\n| notifications | 54 | 14% | 25 | 0 | $0 | — |\n| dark-mode-glitch | 54 | 14% | 25 | 0 | $0 | — |\n| export-pdf | 49 | 12% | 28 | 2 | $61 | — |\n| billing-double-charge | 24 | 6% | 11 | 7 | $269 | 42% |\n| **Total** | **400** | | | **9** | **$330** | |\n\nThe last column shows what share of each category's tickets came in during the last 11 days of the month. That's about 37% of the month, so 37% means a steady rate.\n\n## Fix #1: Billing double-charge (clear choice)\n\nIt has the fewest tickets (24, 6%), but it causes the most harm:\n\n- **It's the only category losing real money.** 7 of the 9 refunds came from it, worth $269. That's **82% of all refunds** in October. Export-PDF accounts for the other $61, and no other category has any refunds.\n- **It hits your most valuable customers.** 7 of the 24 tickets came from Team accounts, and every Team ticket ended in a $49 refund. The other refunds were 2 Pro tickets at $12 each.\n- **$269 understates the cost.** Charging people twice damages trust like nothing else. It can also lead to chargebacks, card-network fees and cancellations that never become a ticket. One customer who leaves quietly could cost more than the whole month's refunds.\n- **It isn't going away.** 10 of the 24 tickets (42%) came in October 20–30, so it's at least steady and maybe rising.\n- **It should be fixable in a month.** \"Double charge\" usually means one specific bug, like a payment retry that doesn't recognize it already ran, a webhook processed twice, or a duplicate subscription event. That suits one fix slot for a 3-person team.\n\nOne thing doesn't add up: **13 of the 24 billing tickets come from Free-plan users.** Free users shouldn't be charged at all, let alone twice. These might be people who were upgrading, or the plan field might show their plan after a cancel or downgrade. Either way, it's worth reading those 13 before you start. They might point to a second billing bug, like charging during upgrade, or reveal a data problem.\n\n## Fix #2: Slow search (close call against login)\n\nThese two are basically tied: login has 83 tickets and search has 80, and they have nearly the same number of paid users (38 vs. 39). A 3-ticket gap tells you nothing on its own. Three things tip it toward search:\n\n1. **The trend.** 34% of search tickets came in during October 20–30, about the steady rate, so the problem isn't easing. Only 25% of login tickets came in that stretch, so login tickets fell off in the second half. A login fix may already have shipped, or a temporary cause like an outage or a password-reset campaign may have faded. Check before you spend a fix slot on it.\n2. **The calls agree.** Your notes say search is the most common complaint on calls. That's not hard data, but it's a separate channel saying the same thing as the tickets. Login has nothing like that.\n3. **It's probably one problem.** \"Slow search\" usually comes down to one cause, like a missing index, an expensive query or an overloaded search cluster, so a focused fix should help everyone. \"Login\" is often a mix of different problems, like password resets, SSO setup, 2FA, locked accounts and user mistakes, and one fix might only solve a fraction of it.\n\n**When to choose login instead:** login has the stronger case on how bad each ticket is. A user who can't log in can't use the product at all, while slow search is just frustrating. Read about 20 of the login tickets. If most are one hard lockout bug that's still happening, not password-reset requests, swap login in for search. If they're a mix of causes, stay with search.\n\n## What I'd skip this month\n\n- **Sync-conflict (56)** is the biggest category after the top two, with half its tickets from paid users. Sync bugs can lose data, so look at the ticket text for any data loss. If you find some, it may deserve the next slot.\n- **Export-PDF (49)** is the only category besides billing with refunds ($61 from 2 tickets). It's a good choice for next month.\n- **Notifications and dark mode (54 each)** are annoying but no one asked for a refund. Their timing in the month wasn't checked, and they're low priority.\n\n## Limitations\n\n- This is one month of data, so trends inside October are rough signals.\n- The file has only a category per ticket, with no description, severity or time-to-resolve. \"Login\" and \"slow-search\" could each hide several different issues.\n- Refunds measure only the money already returned. They miss customers who cancel and the support time each ticket takes.\n- All counts come from matching category and plan fields in `tickets_october.csv`, and they add up to 400.\n\n**Bottom line:** Fix the double-charge bug first, since it causes 82% of refund dollars and hurts trust. Spend the second slot on slow search, but first read some login tickets to confirm they really are fading.",
+  "cost_usd": 0.2513664,
+  "duration_ms": 76962,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 16919,
+    "cache_read_input_tokens": 66532,
+    "output_tokens": 5133,
+    "output_tokens_details": {
+      "thinking_tokens": 1499
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16919,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2066,
+        "cache_read_input_tokens": 18597,
+        "cache_creation_input_tokens": 1545,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1545
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "exit_code": 0
+}

@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "plain",
+  "reason": "eak-load estimate** for rate limits (tokens per minute).\n- **Article placement.** Appending articles into the history keeps the history cacheable.\n\nThese are well quantified, but mostly they extend the arithmetic a careful reader would do anyway. The \"no dates\" point is weak.\n\n**What only A adds, which are more hidden mechanisms and missed risk classes:**\n- **The user ID breaks caching on its own.** Even without the timestamp, putting the user ID first splits the cache per user, so the shared system prompt can never be reused across users.\n- **Cache expiry fits support behaviour badly.** Users often pause for minutes to try a fix, so many turns will miss a 5-minute cache. This is a behavioural second-order effect a competent reader would likely not spot.\n- **Abuse as a free LLM.** A public chat endpoint attracts bots and people seeking free general-purpose use, so a few sessions can drive a large share of cost. This is a whole risk class B omits.\n- **Success-driven demand.** If the assistant works well, people may use the help centre more.\n- **Prompt extraction.** The user ID in the system prompt can be leaked to the user.\n- **A wider set of cost levers:** routing to a cheaper model, and skipping retrieval on follow-up questions.\n\nB's ceiling calculation is its single sharpest point. A's insights reach further into mechanisms and risks outside the plan's own framing: cache expiry versus user behaviour, per-user cache splitting, abuse economics, and demand feedback.\n\nWINNER: A",
+  "cost_usd": 0.1038898,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

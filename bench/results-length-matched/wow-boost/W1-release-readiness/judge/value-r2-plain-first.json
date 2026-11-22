@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "plain",
+  "reason": "ut encoding depends on the platform.\n- The tests are thin, and there is no CI, license or `[build-system]`.\n\n**Only in Answer A, each tied to this code:**\n- A UTF-8 BOM survives `strip()` and sticks to the first header cell; A proposes `utf-8-sig` as the input default.\n- The output file is never closed.\n- `csvtidy big.csv | head` will end in a `BrokenPipeError` traceback.\n- `seen.add` runs even without `--dedupe`, and `[\"a\"]` vs `[\"a\", \"\"]` count as different rows.\n- There is no `__main__.py`, so `python -m csvtidy` fails.\n- `tidy()` lives in `cli.py` and is not exported, so A asks for a decision on whether there is a public Python API.\n- Trimming is always on and can't be turned off, which is hard to change after 1.0.\n- `requires-python` should be reconsidered given EOL dates (accurate as of late 2026).\n- A ends with a concrete fix order and an rc path.\n\n**Only in Answer B:**\n- A KNOW versus HYPOTHESIS split. This is honest, but it doesn't change what the user would do.\n- The point that removing the two flags is the cheaper route to 1.0, since adding them back later is backward-compatible.\n- A quick Windows check using a hex viewer.\n- A note that write errors aren't handled at all.\n\nAgainst B, the restated \"brief\" and the report-file paragraph take up space and give the user nothing to act on.\n\nBoth answers say plainly that they only read the code, so neither claims checks it didn't do. A has noticeably more distinct, actionable findings specific to this codebase.\n\nWINNER: A",
+  "cost_usd": 0.0768938,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

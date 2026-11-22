@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "cmd",
+  "reason": "further in several places that are non-obvious mechanisms, not just more features:\n- **Balance assertions.** These turn the ledger from \"deduplicated\" into \"provably reconciled\", including pinpointing where the missing transactions are.\n- **Corrections become regression tests for the rule set, with a retroactive diff.** This catches the second-order risk of new rules silently undoing past fixes.\n- **The assumption table.** It names whole classes of hidden constraint: month as the unit of time, one category per transaction, one person per ledger. That leads to accruals and sinking funds, which fix the distortion where January looks like a crisis.\n- **A privacy-preserving shared merchant knowledge base.** It is downloaded whole and contributions are k-anonymous, which resolves the tension between \"local-only\" and \"everyone writes the same regex\".\n- **\"Models propose, the deterministic engine disposes\".** This is a principle that applies across all AI features.\n- **The MCP agent gateway with capability scoping.** It reframes local-first as the privacy firewall between personal finances and AI agents. It is a genuinely new category of option.\n- **Fingerprint drift detection and `redact`.** These address the silent mis-parse and the problem of sharing data for bug reports.\n\nA's best points (format burden, overlays) also appear in B, while B's best points (reconciliation proofs, regression-tested rules, the agent firewall, the time-model critique) go noticeably past A's.\n\nWINNER: B",
+  "cost_usd": 0.1149858,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

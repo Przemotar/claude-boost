@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "plain",
+  "reason": "gestion, and governance hires. For one maintainer of a free extension, most of that roadmap is aspiration rather than something they'd act on.\n- It states some platform capabilities as fact without caveat, such as \"Firefox's local inference runtime.\"\n\n**What B offers**\nB pushes the same core reframe, from summary to structured, cited thread state, but each step is concrete and usable:\n- **Verbatim-quote citation checking:** a specific, mechanically checkable way to catch hallucinations.\n- **A likely silent bug today:** GitHub collapses the middle of long timelines behind \"Load more,\" so DOM scraping misses comments. B says to fetch from the API instead and include timeline events, where \"fixed in #482\" often lives.\n- **A serverless GitHub Action for the shared summary:** it delivers \"summarise once, read many\" with no hosting. B also covers permissions, edit-in-place, write-access-only triggers, and marker blocks in the issue body.\n- **Security specific to this extension:** prompt injection through hidden HTML comments, and XSS risk from rendering model output in an extension with GitHub host permissions.\n- **An eval set run in CI**, plus the decided/proposed/discussed distinction.\n- **A reasoned \"don't do\" list** tied to the one-maintainer constraint.\n- **Honest caveats** about not having seen the code and about the status of browser APIs.\n\nB carries more new, usable value per point. Its ambition, the Action plus on-device tier, is still substantial but realistic.\n\nWINNER: B",
+  "cost_usd": 0.1140978,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "plain",
+  "reason": "y throttles auto-updates over 7 days. This directly worsens adoption during a 3-day sale.\n- **False-positive kill switch.** Subscription conversion is not comparable to one-time purchase conversion. A naive \"conversion drops\" trigger could kill a launch that is working fine. A proposes exactly that kind of threshold (70% of the Pro baseline) without seeing the problem.\n- **Entitlements independent of the flag.** Turning `subs_v1` off must hide the paywall only, never revoke access for people who already subscribed.\n- **A Plan B outside the review path.** Run Black Friday as a discounted Pro unlock. A price change on an existing product needs no app review and works on every installed version. A's fallback stays inside the subscription frame.\n- **Teaser emails that also push updates.** Early sends saying \"deal lands Friday, update your app\" fix both the email math and the adoption gap. Linking to the store listing prompts 2.x users to update.\n- **Operational traps.** Google auto-refunds Play purchases not acknowledged within 3 days. Delisting differs from deleting, so restore must be verified before removing anything. Tracking revenue alongside count matters because 4,000 heavily discounted subscriptions could earn less than Pro unlock sales would have.\n\n**A's strengths** are tight calendar and quota arithmetic and an illustrative funnel suggesting the 4,000 target may be implausible. The funnel rests on assumed rates, and its other fixes stay closer to the obvious.\n\nWINNER: B",
+  "cost_usd": 0.1113138,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

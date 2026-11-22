@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "plain",
+  "reason": "n the upgrade method.\n\n**What B adds:** several hidden mechanisms a reader would likely miss.\n- **Roles:** `pg_dump` does not carry roles or passwords. Without `pg_dumpall --globals-only`, the restore fails on ownership and grants, or the app cannot log in. This would break the plan as written.\n- **Binary version:** run the PG16 `pg_dump` binary against the 13 server.\n- **Restore speed:** index builds and foreign-key validation at the end of the restore make it slower than the raw data rate. If the 6-hour figure already came from a parallel dump, there is even less room.\n- **Collation, by method:** dump/restore and logical replication rebuild every index, so they avoid the glibc problem. `pg_upgrade` across a glibc change carries the corruption risk. This understanding of where the risk actually comes from is something A lacks.\n- **Version changes from 13 to 16:** the PG15 change to `CREATE` on the `public` schema, monitoring queries broken by changed catalog views, and standbys that must be rebuilt.\n- **Untested rollback:** the nightly backup's restore has probably never been timed.\n- **API clients:** the maintenance page should return `503` with `Retry-After`, not a `200` HTML page. This second-order effect on B2B integrations is easy to miss.\n- **Other options:** managed-service Blue/Green deployments, and the fact that `pg_upgrade --link` cannot be undone without a snapshot.\n\nB's best points expose more of the hidden failure mechanisms and more classes of risk.\n\nWINNER: B",
+  "cost_usd": 0.1118898,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "cmd",
+  "reason": " reach further:\n- **It reframes the hidden mechanism.** A budget is a prediction, and ledgerline never writes that prediction down. Recasting budgets as falsifiable assertions (\"pytest for your money\") explains several features at once. Price rises, missing rent, duplicate charges and new subscriptions all become failed assertions rather than separate features. That is the kind of insight that reorganises the whole product.\n- **It identifies a systemic waste.** Six hundred users are each re-deriving the same regex for the same merchants. The fix is a community merchant knowledge base that is matched locally. Its contribution scheme only accepts a mapping once k distinct users have submitted it independently, which strips personal strings such as P2P names automatically. That privacy mechanism is subtle and goes well beyond A's anonymiser.\n- **It adds further second-order items A misses:**\n  - refund linking, so a return isn't counted as income;\n  - pay-period budgets instead of calendar months;\n  - deterministic replay and reproducibility when rules change;\n  - receipt joins to split multi-category merchants such as Amazon;\n  - household sync without a server;\n  - CAMT.053 and MT940 as one-parser wins covering many banks;\n  - a local LLM that only writes an inspectable query and never touches the numbers.\n\nB also contains some obvious items, but its peak insights go deeper than A's. They are the falsifiable-model reframing and the k-anonymity network-effect design.\n\nWINNER: B",
+  "cost_usd": 0.1066778,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

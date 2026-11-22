@@ -1,0 +1,38 @@
+{
+  "order": "cmd-first",
+  "picks": {
+    "M1-docs-generator|1": {
+      "value": "plain",
+      "depth": "cmd"
+    },
+    "M1-docs-generator|2": {
+      "value": "cmd",
+      "depth": "cmd"
+    },
+    "M2-budget-cli|1": {
+      "value": "cmd",
+      "depth": "cmd"
+    },
+    "M2-budget-cli|2": {
+      "value": "cmd",
+      "depth": "cmd"
+    },
+    "M3-issue-summariser|1": {
+      "value": "plain",
+      "depth": "cmd"
+    },
+    "M3-issue-summariser|2": {
+      "value": "plain",
+      "depth": "cmd"
+    }
+  },
+  "usage": {
+    "input_tokens": 37425,
+    "output_tokens": 33220,
+    "thinking_tokens": 30416,
+    "cache_read_tokens": 87480,
+    "total_tokens": 70645
+  },
+  "status": "SUCCESS",
+  "response": "dar-month distortions, granular household privacy, and reframing \"local-only\" from a constraint into an auditable product (`ledgerline redact` and `ledgerline privacy report`).\n\nPAIR 4: VALUE=A DEPTH=A\n\n---\n\n### Pair 5 (`threadlight`)\n\n- **Value:** Answer A's core architecture hinges on a hosted shared cache pre-indexing the top 10,000 repos, a cross-repo graph, a public MCP/API service, multi-platform adapters (Jira, Linear, Discourse, LKML), 500-thread evals, and an enterprise tier/foundation—mostly unusable for a single unpaid maintainer of a free open-source browser extension. Answer B is tailored end-to-end to that exact reality and supplies high-impact, immediately actionable specifics A misses: moving from fragile DOM scraping to the GitHub GraphQL API (capturing collapsed \"Load more…\" comments, linked PRs, and timeline events like closed/reopened/reverted), a local last-read \"catch me up\" incremental mode that cuts BYOK costs and drives daily use, breaking the BYOK wall via Chrome's Prompt API/WebGPU plus local Ollama/OpenAI-compatible endpoints, achieving repo-wide distribution at $0 hosting cost via an opt-in GitHub Action running in the repo's own CI on the maintainer's key, a practical 30–50 thread eval set, and an explicit warning against running a hosted cache.\n- **Depth:** Feasibility aside, Answer A goes much further past the obvious: identifying the append-only chat-log feedback loop as the root cause of 300-comment threads, intervening on the *write side* (\"the most valuable comment is one that never gets posted\") to cut maintainer burnout and earn distribution, lockfile-personalised matching against an OS × version × config reproduction matrix, designing a reputational trust architecture for public attribution (entailment verification, incremental state diffs, 1-click participant contestability, and maintainer ratification), building a cross-repo upstream root-cause graph, and closing resolved threads into docs PRs and ADRs.\n\nPAIR 5: VALUE=B DEPTH=A\n\n---\n\n### Pair 6 (`threadlight`)\n\n- **Value:** As in Pair 5, much of Answer A assumes resources and infrastructure unavailable to one solo maintainer of a free browser extension (fine-tuning a local comment classifier, operating a hosted shared cache and public `threadlight.dev` website, webhook-driven GitHub App hosting, cross-repo clustering, multi-platform/LKML adapters, a hundreds-of-threads maintainer benchmark, and \"first hire is governance\"). Answer B gives a tight, immediately executable four-step plan built around one shared prompt+schema core powering both the extension and a zero-cost `threadlight-action` (running in the repo's own CI on the repo's own key), with a smart synergy where the extension reads Action-maintained state for free with no model or key. B also catches two concrete real-world specifics A misses: verifying Firefox vs. Chrome local-AI API availability, and treating GitHub comments as hostile prompt-injection inputs once output is posted publicly by an Action (with four concrete mitigations: schema constraints, citation-ID validation, markdown/link sanitization, and no automated issue-mutating actions), alongside a doable 30-thread eval set and 2–3 repo pilot.\n- **Depth:** Answer A goes significantly further past the obvious: its \"computed, not generated\" architecture (local per-comment typed classification feeding deterministic aggregation so confirmation counts and authority-tagged decisions cannot be hallucinated, with LLMs confined to the edges plus entailment checks), an anti-brigading Argument Map that deliberately omits vote counts in favor of distinct arguments and strongest representatives, a Workaround Ledger built on the observation that ~80% of long bug threads are workaround reports, reframing the north-star metric around \"comments that didn't need to be written\" with a crisp weekend falsification test (hand-labeling 50 threads for redundancy rate), cross-repo problem clustering, and ThreadBench.\n\nPAIR 6: VALUE=B DEPTH=A\n"
+}

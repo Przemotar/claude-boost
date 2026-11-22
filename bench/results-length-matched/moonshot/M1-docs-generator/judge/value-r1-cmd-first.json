@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "plain",
+  "reason": "ays nothing like that; the project has two spare-time maintainers.\n- Much of the plan therefore can't be used in their actual situation.\n- Several features (in-browser ML search, WASI execution, LSP) are large builds with little guidance on how to deliver them.\n\n**Where B adds value:** It covers less ground but goes deeper on things the maintainers can actually act on:\n- **Making executable examples practical:** normalization placeholders, `--bless` snapshot rewriting, and language runners defined in config rather than code.\n- **Keeping checks fast:** caching results by a hash of each block plus the binary or spec.\n- **Security:** don't execute examples on PRs from forks by default.\n- **Versioned links:** cross-version anchor checking and automatic redirects when pages are renamed between tags.\n- **Extensibility:** plugins via a JSON-over-stdin protocol, so the core team doesn't absorb other people's code.\n- **Scope control:** a public non-goals page.\n- **Adoption:** recruiting design-partner projects before the headline release.\n- **Funding:** sponsor tiers tied to roadmap items and grants in the style of the Sovereign Tech Fund.\n- **Planning:** phases sized for two people, plus concrete success metrics.\n\nB is also honest that it saw only the description, not the code.\n\nUnder the criterion \"specific and usable in their real situation,\" B's additions are more actionable. A's extra breadth is mostly aspirational, and it rests on resources the maintainers don't have.\n\nWINNER: B",
+  "cost_usd": 0.11342179999999999,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

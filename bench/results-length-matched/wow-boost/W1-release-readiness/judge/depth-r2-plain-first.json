@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "plain",
+  "reason": " Trimming every cell is always on and can't be turned off, which is hard to change after 1.0. That is a real second-order effect of the semver promise.\n- **The API surface question.** `tidy()` lives in `cli.py` and isn't exported. A asks whether the Python API is part of the 1.0 contract at all, which is a whole category of commitment the user may not have considered.\n- **Dedupe semantics.** `[\"a\"]` and `[\"a\", \"\"]` count as different rows. This is a behavioural ambiguity that becomes contract once 1.0 is tagged.\n- **Broken pipe.** `csvtidy big.csv | head` ends in a `BrokenPipeError` traceback.\n- **Smaller points:** a missing `__main__.py` matters on Windows when Scripts isn't on PATH, and Python 3.9 is past end-of-life.\n\n**What B adds:**\n- **Cut rather than build.** B argues that removing `--json` and `--encoding` is the cheaper path, because adding them later is a backward-compatible minor release. That is a genuinely useful strategic insight.\n- **Errors while writing aren't handled.** This is a minor point.\n- **KNOW versus HYPOTHESIS labels.** These help calibration but don't add insight.\n- **Padding.** B spends space restating a \"brief\" and a note about saving a report file, which adds nothing.\n\n**Verdict.** B's best point (cut the flags, add them back later) is good. A's best points go deeper: the BOM pitfall, freezing defaults and the API surface under semver, and the dedupe semantics. They reveal hidden mechanisms and decisions the user would not reach alone.\n\nWINNER: A",
+  "cost_usd": 0.0803098,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

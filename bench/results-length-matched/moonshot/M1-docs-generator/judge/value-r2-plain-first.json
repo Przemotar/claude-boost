@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "plain",
+  "reason": "d \"check fails on X.\"\n\nAll of this is aimed at the actual constraint.\n\n**What only B offers:**\n- **More novel feature ideas:**\n  - value bindings (`{{ const \"config.DefaultTimeout\" }}`)\n  - detecting literal claims in prose that diverge from source values\n  - a reverse index plus a PR drift bot that suggests patches\n  - LLM-suggested edits that must pass the verifier\n  - docs embedded in the binary, plus man pages and IDE hovers\n  - doc-coverage reports and trust badges\n  - a doc-first \"pending binding\" mode\n  - a Docusaurus/MkDocs import tool that reports failing examples\n- **Weaker fit to the real situation:**\n  - B explicitly plans \"with unlimited resources,\" which contradicts the stated constraint.\n  - Parts of it are heavy for two spare-time maintainers: tree-sitter/SCIP indexing for five languages, microVM isolation, WASM semantic search, in-browser runnable examples.\n  - Its honest-risks section and cheap Q1 wedge partly offset this.\n\n**Weighing it:** B is broader and more ambitious in ideas. Several of its ideas are both new and actionable, notably the drift bot, value bindings and coverage. A, however, turns the shared vision into something these two maintainers can actually execute. It adds the capacity, scoping, funding and measurement guidance that B ignores by assuming unlimited resources. Since value should count only what is usable in the user's real situation, A's tailored, actionable additions outweigh B's larger but less grounded list of features.\n\nWINNER: A",
+  "cost_usd": 0.1224778,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

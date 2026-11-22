@@ -1,0 +1,47 @@
+{
+  "command": "wow-boost",
+  "subject": "W1-release-readiness",
+  "arm": "cmd",
+  "rep": 2,
+  "result": "## The brief\n\n> I want to know whether csvtidy can honestly be tagged 1.0. Under semver, 1.0 is a promise that the public interface is stable: the CLI flags, the output format, the exit codes, and the platforms the README names. So the real question is whether the documented contract and the code agree, and whether that contract is tested enough to freeze. Treat the existing files as the record of decisions: `pyproject.toml` (0.9.0), the CHANGELOG, and the README's usage examples and \"Tested on Windows, macOS and Linux\" claim. Before judging, check every advertised flag against `cli.py`. Compare the version strings across files. Check file I/O for encoding and newline handling, since the README makes a cross-platform claim. Look at error handling and exit codes, at what the tests cover, and at packaging metadata. Also look for things I wouldn't think of, like CI evidence, a license, and a `--version` flag. Answer in prose: a verdict, the blockers, and what's mine to decide. Mark what is KNOW versus HYPOTHESIS, and say what couldn't be checked.\n>\n> Original prompt: *\"is csvtidy ready to call 1.0? the project is in the current folder\"*\n\n## Verdict: no, not yet\n\nThe main problem is that the README and CHANGELOG describe a tool that doesn't fully exist yet. Calling it 1.0 would freeze a contract the code doesn't meet. The fixes are small, though.\n\n**What I know from reading all six files (I couldn't run anything):**\n\n1. **Two advertised flags don't exist.** The README shows `--json` (`README.md:8`) and `--encoding cp1252` (`README.md:9`), and the CHANGELOG says `--encoding` was added in 0.9.0 (`CHANGELOG.md:5`). `cli.py:22-26` defines only `input`, `-o` and `--dedupe`. Both documented commands would fail with an argparse error.\n2. **The version strings disagree.** `pyproject.toml:3` says `0.9.0` and `src/csvtidy/__init__.py:1` says `0.8.2`. There is no `--version` flag.\n3. **Errors are opaque and go to the wrong place.** A bare `except:` (`cli.py:30`) catches everything, including Ctrl-C, and prints just `error` to stdout. Without `-o`, that message mixes into the CSV output. Errors while writing aren't handled at all.\n4. **There are no tests for most of the interface.** `tests/test_tidy.py` has two tests, both on `tidy()` (trimming and empty rows). Nothing tests `--dedupe`, the CLI, exit codes or encodings.\n5. **Packaging is thin.** There's no `[build-system]`, no license file or field, no `readme` or `authors`. There's no CI config (no hidden files at all) and no git history.\n\n**What I strongly suspect but haven't run:**\n\n- **Output on Windows probably gets blank lines between rows.** `cli.py:34` opens the output file with `\"w\"` but without `newline=\"\"`, so the csv writer's `\\r\\n` likely becomes `\\r\\r\\n`. Stdout probably has the same problem.\n- **Reading likely depends on the platform.** `cli.py:28` opens the input without an `encoding`, so it uses the locale default. That's typically cp1252 on Windows and UTF-8 on macOS/Linux, which means the same UTF-8 file with accented characters may fail or come out garbled only on Windows.\n\nThese two points are why I doubt the \"Tested on Windows, macOS and Linux\" claim, and the repo has no evidence (no CI, no tests) to back it.\n\n**Your decisions:**\n- **`--json` and `--encoding`:** implement them before 1.0, or remove them from the README and CHANGELOG. If you remove them, adding them later is a backward-compatible minor release, so cutting is the cheaper path to 1.0.\n- **Exit codes and error output:** decide what you're committing to, for example error messages on stderr and different codes for different failures.\n- **Whether to ship a 0.9.1 first:** it would fix the version mismatch, the newline and encoding handling, and the error handling, and add CLI tests, with a short wait before 1.0.\n\n**What I'm least sure of:** the two Windows points above. They match a well-known Python pitfall, but I didn't run them. Each is a two-minute check: run `csvtidy x.csv -o y.csv` on Windows and look at `y.csv` in a hex viewer.\n\n**Report file:** I couldn't create one, because this session can only read files, not write them. The chat above is the full report. If you want it saved as `reports/2026-11-22-csvtidy-1.0-readiness.md`, enable file writing and I'll save it.",
+  "cost_usd": 0.12672400000000003,
+  "duration_ms": 42765,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 6387,
+    "cache_read_input_tokens": 24380,
+    "output_tokens": 3536,
+    "output_tokens_details": {
+      "thinking_tokens": 1219
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 6387,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1623,
+        "cache_read_input_tokens": 8211,
+        "cache_creation_input_tokens": 1399,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1399
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "exit_code": 0
+}

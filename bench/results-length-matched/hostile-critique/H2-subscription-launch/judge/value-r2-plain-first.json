@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "plain",
+  "reason": " Use \"Remove from Sale\" for Pro unlock and verify that restore still works afterwards.\n- **Teaser emails starting Mon 23 that link to the store listing.** This solves both the email capacity problem and the update-adoption problem at once.\n- **Smaller operational items.** Support macros, the warning not to compare subscription conversion naively against one-time purchase conversion, and tracking revenue as well as count.\n\n**What only B provides:**\n- **Extend the sale through Cyber Monday** so 5 days × 50k covers the whole list. This is a practical fix.\n- **Ship the flag default OFF**, make one real production purchase, then turn it on remotely.\n- **An illustrative funnel** suggesting 4,000 is implausible from email alone. It is clearly marked as assumed numbers.\n- **Check how the email limit is counted:** per calendar day or rolling 24 hours, and in which time zone. B also asks for the sale and deadline time zone to be stated.\n- **An explicit arithmetic table.** This mostly re-derives things A also states.\n\n**Verdict:** B's additions are useful, especially the Cyber Monday extension and the funnel sanity check. A's additions are more numerous and include higher-stakes, platform-specific traps the team would likely miss: the Play acknowledgement auto-refunds, phased release, and keeping entitlements separate from the flag. A also offers the strongest fallback, the discounted Pro unlock. On points the team could act on that they did not already have, A delivers more.\n\nWINNER: A",
+  "cost_usd": 0.1155618,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

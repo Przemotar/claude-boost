@@ -1,0 +1,47 @@
+{
+  "command": "wow-boost",
+  "subject": "W3-slow-nightly-job",
+  "arm": "plain",
+  "rep": 2,
+  "result": "# Why the nightly ETL slowed down\n\n**Short answer:** Migration `0042_drop_unused_indexes` dropped `idx_events_user_created`, and the dedupe step depends on that index. Dedupe went from about 4 minutes to about 28 minutes on the first night after the deploy, and it has grown every night since.\n\n## What the log shows\n\nThe job has three steps. Only one of them changed:\n\n| Period | load | dedupe | report | total |\n|---|---|---|---|---|\n| Nov 1–5 (before deploy) | 4–6 min | **4 min (flat)** | 6 min | 14–16 min |\n| Nov 6–14 (after deploy) | 4–6 min | **28 → 38 min** | 6 min | 38 → 50 min |\n\nThe change lines up with the deploy at `etl.log:26`:\n\n```\n2026-11-05 14:12:03 deploy release=2026.11.5 migrations=[0042_drop_unused_indexes]\n```\n\nThe next run (`etl.log:29`) logged `step=dedupe duration_min=28`, up from 4 the night before. Load and report stayed in their usual ranges, and the input size didn't jump: `rows_in` grew about 2% per day before and after the deploy (1.325M to 1.351M that night). So the slowdown isn't caused by more data or general database load. Something changed for dedupe specifically, at that deploy.\n\n## Why dedupe is the step that broke\n\n`etl/dedupe.sql` joins the `events` table to itself:\n\n```sql\nDELETE FROM events e\nUSING events d\nWHERE e.user_id = d.user_id\n  AND e.created = d.created\n  AND e.id > d.id;\n```\n\nThe join key is `(user_id, created)`. The migration (`migrations/0042_drop_unused_indexes.sql:4`) drops:\n\n```sql\nDROP INDEX IF EXISTS idx_events_user_created;\n```\n\nJudging by the name, that index was on `(user_id, created)`, which is exactly the key this query joins on. With it, Postgres can find duplicate candidates cheaply. Without it, the planner has to read the whole table on both sides of the join, usually as a hash join or a sort-merge over the full table. That is consistent with a jump of roughly 7x.\n\n## Why it keeps getting worse\n\nBefore the deploy, dedupe held at 4 minutes while rows grew about 8% (1.224M to 1.325M), so the index kept the cost almost unaffected by table size. After the deploy:\n\n- Nov 6: 28 min for 1.351M rows, about 20.7 min per million rows\n- Nov 14: 38 min for 1.583M rows, about 24.0 min per million rows\n\nRows grew about 17% while dedupe time grew about 36%, so the cost per row is rising. Without query plans I can't say exactly why. Common causes are the hash join outgrowing `work_mem` and spilling to disk in batches, or dead tuples from the nightly DELETE piling up. Either way, the trend is bad. At about 2% daily row growth, the job will keep adding roughly a minute or more per night.\n\n## How the index came to be dropped\n\nThe migration comment explains the reasoning:\n\n```\n-- Drop indexes with low usage according to pg_stat_user_indexes (last 7 days).\n```\n\nA nightly job uses an index about once a day. That's about 7 scans in a 7-day window, which looks tiny next to indexes hit by application traffic. But \"low scan count\" is not the same as \"unused,\" and one scan here was worth about 25 minutes of runtime. Also, if the statistics were reset recently, or the counts came from a replica where the ETL doesn't run, the index could have shown close to zero.\n\nThe migration also dropped `idx_events_session`. Nothing in this folder uses it, and the report step didn't change, so it doesn't seem to affect this job. Other queries elsewhere might rely on it, though, so check before writing it off.\n\n## Recommended fix\n\n**1. Restore the index in a new migration.** Don't edit 0042, since it has already been applied. Something like `0043_restore_idx_events_user_created.sql`:\n\n```sql\nCREATE INDEX CONCURRENTLY IF NOT EXISTS idx_events_user_created\n    ON events (user_id, created);\n```\n\nNotes:\n- I inferred the column list from the index name. Check the original definition (an earlier migration, a schema dump, or version control) in case it included more columns, a sort order, or a `WHERE` clause.\n- `CREATE INDEX CONCURRENTLY` can't run inside a transaction. If your migration tool wraps each migration in one, you'll need its non-transactional option, or you can run it by hand.\n- Building concurrently avoids locking writes on `events`, but it takes longer and leaves an `INVALID` index if it fails. Check `pg_index.indisvalid` afterwards.\n\n**2. Confirm with a query plan.** Run the plan before and after rebuilding the index, inside a transaction you roll back. `EXPLAIN ANALYZE` on a `DELETE` really deletes rows:\n\n```sql\nBEGIN;\nEXPLAIN (ANALYZE, BUFFERS) DELETE FROM events e USING events d\nWHERE e.user_id = d.user_id AND e.created = d.created AND e.id > d.id;\nROLLBACK;\n```\n\nRight now you'd expect a sequential scan with a hash join, possibly with `Batches > 1`, which means it spilled to disk. With the index back you should see it being used, and the next nightly run should drop back to about 4 minutes for dedupe and about 15–16 minutes in total.\n\n**3. Longer term, consider stopping duplicates at load time.** A unique constraint on `(user_id, created)` plus `INSERT ... ON CONFLICT DO NOTHING` in the load step would make dedupe unnecessary. This only works if `(user_id, created)` really defines a duplicate in your data, so confirm that first.\n\n**4. Change how indexes get pruned.** Before dropping an index:\n- Look at a window longer than your slowest regular job. For monthly reports, that means at least 30+ days.\n- Check when statistics were last reset (`pg_stat_database.stats_reset`) and collect stats from every node.\n- Search the codebase, `etl/`, and `pg_stat_statements` for queries that filter or join on the indexed columns.\n\n## Caveats\n\nThis conclusion comes from timing correlation plus reading the SQL. I don't have query plans or database access. The evidence is strong: one step regressed, on the first run after the index was dropped, and that step's join key matches the index name. But the `EXPLAIN` in step 2 is what proves it. Also, the `report` and `done` lines in the log have no time of day, so I worked from the logged `duration_min` values rather than timestamps.",
+  "cost_usd": 0.11704359999999998,
+  "duration_ms": 44699,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 4881,
+    "cache_read_input_tokens": 14658,
+    "output_tokens": 3752,
+    "output_tokens_details": {
+      "thinking_tokens": 1164
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4881,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 3428,
+        "cache_read_input_tokens": 5763,
+        "cache_creation_input_tokens": 2341,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2341
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "exit_code": 0
+}

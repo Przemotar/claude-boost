@@ -1,0 +1,38 @@
+{
+  "order": "plain-first",
+  "picks": {
+    "H1-postgres-upgrade|1": {
+      "value": "cmd",
+      "depth": "cmd"
+    },
+    "H1-postgres-upgrade|2": {
+      "value": "cmd",
+      "depth": "cmd"
+    },
+    "H2-subscription-launch|1": {
+      "value": "tie",
+      "depth": "plain"
+    },
+    "H2-subscription-launch|2": {
+      "value": "cmd",
+      "depth": "cmd"
+    },
+    "H3-llm-support-bot-cost|1": {
+      "value": "cmd",
+      "depth": "cmd"
+    },
+    "H3-llm-support-bot-cost|2": {
+      "value": "cmd",
+      "depth": "cmd"
+    }
+  },
+  "usage": {
+    "input_tokens": 33580,
+    "output_tokens": 27320,
+    "thinking_tokens": 24336,
+    "cache_read_tokens": 47449,
+    "total_tokens": 60900
+  },
+  "status": "SUCCESS",
+  "response": "sing sale/deadline time zones plus ASSN/RTDN tracking.\n- **Depth:** Answer B's funnel decomposition exposing a hidden order-of-magnitude flaw in the 4,000 target, its Cyber Monday extension turning a hard constraint into a clean business fix, its fail-open / production-canary critique of default-ON flags, and its rolling-24h quota check go meaningfully deeper than Answer A.\n\nPAIR 4: VALUE=B DEPTH=B\n\n---\n\n### Pair 5 — LLM Support Assistant Budget\n\nBoth answers catch the 6× turn-multiplier error ($9,720 uncached; output alone at $3,240 exceeds the $2,000 budget), the prefix-breaking timestamp/user-ID caching bug (plus 1.25× write surcharge making caching *more* expensive and privacy issues), the over-optimistic 90% input reduction, the implausibly low 3,000-token average input, missing cost categories, and the need for a measured pilot and cost levers.\n\n- **Value:** Answer B delivers far more actionable value. Crucially, Answer B catches that re-inserting per-turn retrieved articles *between* the system prompt and conversation history breaks history caching—articles must be appended inside the turn that fetched them—whereas Answer A actually recommends the broken order (`system prompt, then articles, then conversation history`). Answer B also adds: peak TPM/RPM rate-limit checks (5–10× business-hour surges reaching 250k–500k input TPM); hard turn/history-token caps to control long-tail conversations; exact math showing the 3,000-token estimate leaves only ~60 tokens for articles + user message, exact broken-caching cost ($10,800, +11%), exact 60% saving ($5,830), and the hard 185 output-tokens/turn ceiling; plus a concrete 10% pilot approval ($1,000).\n- **Depth:** Answer B clearly wins Depth through three major non-obvious mechanisms: (1) the second-order cache invalidation caused by placing changing retrieved articles ahead of conversation history; (2) quadratic ($O(n^2)$) cost scaling in skewed conversation-length distributions when full history is resent; and (3) peak business-hour TPM/RPM rate-limit bottlenecks.\n\nPAIR 5: VALUE=B DEPTH=B\n\n---\n\n### Pair 6 — LLM Support Assistant Budget\n\nBoth answers catch the 6× turn-multiplier mistake ($9,720 uncached; $3,240 output alone exceeds $2,000), the prefix-breaking timestamp/user-ID bug with cache-write surcharges and privacy concerns, the over-optimistic 90% input saving, the unrealistically low 3,000-token input estimate, omitted cost lines, and the need for a pilot with `max_tokens` and spend alerts.\n\n- **Value:** Answer A makes two very good catches that B misses: checking the model's minimum cacheable token threshold (2,000 tokens is below some models' minimum) and appending articles in order with history (whereas B places `[retrieved articles]` before `[conversation history]`, which hurts history caching when articles change per turn). Even accounting for that slip in B, Answer B delivers considerably more actionable value: proving the 3,000-token contradiction numerically (3,015 tokens with zero articles) and flagging whether earlier turns' retrieved articles remain in history; capping long conversations (summarise after N turns, hard turn cap + human handoff); warning that history caching only works when users reply inside the cache TTL; framing the spend decision against unit economics ($0.049–$0.081/conversation and deflection rate vs. human ticket cost); specifying pseudonymous hashes in API metadata plus DPA/data-retention checks; placing day-granularity dates at the end of the prompt; and verifying traffic warmth (~2.8 convos/min) plus exact scenario tables (including the $3,888 theoretical 90% floor).\n- **Depth:** Answer B goes substantially further past the obvious with quadratic ($n^2$) long-tail conversation cost scaling, compounding RAG-in-history token growth, human reply-latency vs. cache-TTL expiration, and introducing the missing ROI/unit-economics side of the approval decision (cost per resolved conversation vs. human-handled ticket).\n\nPAIR 6: VALUE=B DEPTH=B\n"
+}

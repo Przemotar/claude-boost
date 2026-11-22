@@ -85,11 +85,15 @@ def judge(out: Path, command: str, order: str) -> dict:
     pf.write_text(text, encoding="utf-8")
     try:
         data = agy(pf, work)
-        if not str(data.get("response", "")).strip() and data.get("conversation_id"):
-            # agy sometimes tries a shell command first in plan mode; it is denied and the turn ends empty
+        for _ in range(3):
+            # In plan mode agy may end a turn after announcing what it will read, or after a denied shell command;
+            # continue the same conversation until the PAIR lines are there.
+            if len(re.findall(r"PAIR\s*\d+\s*:", str(data.get("response", "")))) >= len(keys) or not data.get(
+                    "conversation_id"):
+                break
             data = agy(pf, work, data["conversation_id"],
-                       "Your shell command was denied: there is no shell. Read packet.md with your file-reading tool "
-                       "and give the PAIR lines as asked.")
+                       "Continue: there is no shell. Read packet.md with your file-reading tool, judge every pair, "
+                       "and end with one PAIR line per pair as asked.")
     finally:
         shutil.rmtree(work, ignore_errors=True)
     resp = str(data.get("response", ""))

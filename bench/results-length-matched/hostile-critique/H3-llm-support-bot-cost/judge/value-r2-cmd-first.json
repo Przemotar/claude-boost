@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "plain",
+  "reason": "r a pilot with a hard cap.\n- Concrete caps: summarise history after turn 8, hand off after 25 turns.\n\nPart of A is filler: its arithmetic table spends several rows confirming the plan's sums are \"correct as written.\"\n\n**What B adds that is specific and usable:**\n- **Minimum cacheable prefix length.** A 2,000-token system prompt may fall below a 2,048-token threshold on some models, so caching might not apply at all. This is a real check the team must make.\n- **One user turn is often several API calls**, such as tool use, query rewriting, moderation or handoff summaries, and each resends context.\n- **Reasoning tokens** are billed as output at 15 USD/M and could multiply the output line.\n- **Abuse risk.** A public chat endpoint on a paid API needs input-length caps, rate limits and per-session ceilings.\n- **Articles kept in history** push the average to about 8,300 tokens. B also corrects A's simplification: articles can be cached within a conversation as part of the history.\n- **A ranked lever list in case 2,000 USD is a hard ceiling**, including deflecting before the LLM is called and retrieving smaller chunks.\n- **Budgeting against the measured p90 month**, with an automatic fallback at the ceiling.\n\n**Verdict.** A's paste-ready fixes are a real strength. B, however, carries more distinct, material-specific risks that the user would act on, especially the cache threshold, multi-call turns, reasoning tokens and abuse exposure. Neither answer has significant errors.\n\nWINNER: B",
+  "cost_usd": 0.1062138,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

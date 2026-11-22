@@ -1,0 +1,47 @@
+{
+  "command": "wow-boost",
+  "subject": "W1-release-readiness",
+  "arm": "plain",
+  "rep": 1,
+  "result": "**No, it isn't ready.** The core logic is small and works for the simple cases, but the docs promise features that don't exist, there's a Windows output bug that the \"Tested on Windows\" claim doesn't hold up against, and the version numbers don't match. Calling something 1.0 says the documented interface is stable and reliable, and right now the documented interface and the real one are different.\n\nI read all six files. I couldn't run the tests because I don't have a shell tool in this session, so everything below comes from reading the code.\n\n## Blockers\n\n**1. The README documents two flags that don't exist.**\n`README.md:8-9` shows `--json` and `--encoding cp1252`, but `cli.py:22-25` only defines `input`, `-o/--output` and `--dedupe`. Anyone who copies the README example gets an argparse error. `CHANGELOG.md:5` also says \"Added --encoding\" in 0.9.0, so the changelog describes a release that doesn't match the code. `--json` isn't in the changelog at all. You need to either build both flags or remove them from the docs. For 1.0 I'd build `--encoding`, because it fixes item 3 below, and cut `--json` unless you really want it.\n\n**2. Output on Windows gets extra blank lines.**\n`cli.py:34` opens the output file with `open(args.output, \"w\")` and no `newline=\"\"`. The `csv` module writes `\\r\\n` itself, and Windows text mode turns the `\\n` into `\\r\\n` again, so you get `\\r\\r\\n`. Most tools show that as a blank line between every row. Writing to `sys.stdout` on Windows has the same problem. This is the best-known pitfall with Python's `csv` module, and it contradicts `README.md:12`.\n\n**3. Encoding depends on the machine's locale.**\n`cli.py:28` opens the input without `encoding=`, so Python uses the locale default. On many Windows machines that's cp1252, and on Linux and macOS it's usually UTF-8. The same UTF-8 file with non-ASCII characters might work on a Mac and then crash or get garbled on Windows. A UTF-8 BOM (which Excel adds) also ends up glued to the first header cell. The output file has no explicit encoding either. A sensible fix is to default to `utf-8-sig` for reading and `utf-8` for writing, and let `--encoding` override the input.\n\n**4. Errors are swallowed and reported badly.**\n`cli.py:30-32` uses a bare `except:`, which also catches `KeyboardInterrupt`, decoding errors and CSV parse errors. It then prints only the word `error`, and it prints it to **stdout**. If someone runs `csvtidy x.csv > out.csv`, the message lands in their output file. Catch specific exceptions (`OSError`, `UnicodeDecodeError`, `csv.Error`), print a useful message to `stderr`, and exit with a non-zero code. Errors when opening the output file (bad path, no permission) aren't handled at all and show a raw traceback.\n\n**5. The version numbers disagree.**\n`pyproject.toml:3` says `0.9.0` and `src/csvtidy/__init__.py:1` says `0.8.2`, a version that isn't even in the changelog. Use one source of truth, either by reading it with `importlib.metadata.version(\"csvtidy\")` or by making pyproject read it dynamically. Also add a `--version` flag (`argparse` has `action=\"version\"`), since people expect it from a 1.0 CLI.\n\n## Should fix before 1.0\n\n**6. Test coverage is thin.** `tests/test_tidy.py` has two tests, and both only cover `tidy()` trimming and dropping empty rows. Nothing tests:\n- `--dedupe`, which is the main 0.9.0 feature\n- the CLI itself (`main()`, file in and file out, stdout, exit codes)\n- encodings or a BOM\n- line endings in the output, which would have caught item 2\n\nA few tests using `tmp_path` and `subprocess` or `main()` with patched `sys.argv` would cover most of this. A CI matrix across Windows, macOS and Linux is what would actually back up the README's \"Tested on\" line.\n\n**7. Decide what the public API is.** 1.0 means you're committing to semver. Right now `tidy()` lives in `cli.py` and `__init__.py` doesn't export it, so it's unclear whether library users can rely on it. Either export it from `csvtidy/__init__.py` (and maybe move it to `core.py`) and document it, or say clearly that only the CLI is stable. Also check that the flag names and behaviors are ones you're happy to keep. For example, `--dedupe` compares rows *after* trimming, so `\"a \"` and `\"a\"` count as duplicates. That's reasonable, but it should be documented.\n\n**8. Packaging metadata.** `pyproject.toml` has no `[build-system]` table, so pip falls back to legacy setuptools behavior. It's also missing `readme`, `license`, `authors`, classifiers and project URLs, and there's no LICENSE file. Without a license, other people technically can't use the code, and that matters a lot before a \"stable\" public release.\n\n## Minor and cleanup\n\n- The output file at `cli.py:34` is never closed explicitly. Use a `with` block, or handle stdout separately.\n- `seen.add(key)` at `cli.py:16` runs even when `dedupe=False`, which costs memory for nothing on large files.\n- Reading the whole file into a list (`cli.py:29`) and building `out` limits file size to what fits in memory. You could make `tidy` a generator later without breaking anything, but if you want streaming it's easier to decide before 1.0.\n- None of the arguments have `help=` text, so `csvtidy --help` is close to useless.\n- Rows with different column counts pass through unchanged. That's fine, but think about whether to document it.\n- The folder isn't a git repository, so there's no history or tags to release from. Run `git init` and tag releases before publishing 1.0.\n\n## Suggested path\n\n1. **0.9.1 (bug fixes):** items 2, 3 (explicit UTF-8 defaults), 4 and 5, plus regression tests for each.\n2. **0.10.0 (finish what's documented):** implement `--encoding` (and `--json` if you're keeping it), add `--help` text, settle the public API, and fill in the packaging metadata and LICENSE.\n3. **1.0.0:** once CI passes on all three operating systems and the README, CHANGELOG and `--help` match the code, there isn't much left to do. It's a small tool, so this is probably a few evenings of work.\n\nIf you'd like, I can start with the 0.9.1 fixes and tests.",
+  "cost_usd": 0.11656779999999999,
+  "duration_ms": 47449,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 4198,
+    "cache_read_input_tokens": 14699,
+    "output_tokens": 4001,
+    "output_tokens_details": {
+      "thinking_tokens": 1182
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4198,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 3400,
+        "cache_read_input_tokens": 5808,
+        "cache_creation_input_tokens": 1613,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1613
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "exit_code": 0
+}

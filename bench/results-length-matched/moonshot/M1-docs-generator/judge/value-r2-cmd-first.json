@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "plain",
+  "reason": "urces\" and sweeps in tree-sitter/SCIP indexing for five languages, microVM sandboxes, WASM semantic search and in-browser runnable examples. Much of that is not something two spare-time maintainers can act on, even though A says the first step is cheap.\n\n**Where B adds value:**\n- Concrete syntax (`{run snapshot}`, `{compile lang=go}`, hidden setup lines, `--update`).\n- A real normalisation config.\n- Cheap link, anchor and orphan checks folded into the same command.\n- A specific GitHub Actions point: use `pull_request`, not `pull_request_target`.\n- A small open JSON command-tree spec, with Cobra support first.\n- `[[cli:...]]` links that break the build when a flag disappears.\n- Rename redirects and `check --against v2.4`.\n- An explicit decision to keep language API docs out of scope.\n- A \"won't do\" list: no MDX, themes, SaaS or i18n.\n- A phase 0 that lays foundations to bring in contributors.\n- Feature-specific sponsorship.\n- A `VISION.md` to help decline off-scope requests.\n- Recruiting a third maintainer from the best phase-1 contributors.\n- Measurable signals, such as finding `pagewright check` in public CI via code search.\n\nThese are points the maintainers can act on directly in their real constraints. A's material on that front is much thinner.\n\n**Weighing it:** A has a few more inventive ideas. B has more points that are specific to pagewright's situation and that the maintainers could actually execute, including the capacity and scoping guidance that A lacks.\n\nWINNER: B",
+  "cost_usd": 0.1154058,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

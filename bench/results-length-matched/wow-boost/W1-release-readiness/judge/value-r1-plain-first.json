@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "plain",
+  "reason": "crete, usable points:**\n- **BOM handling.** Excel's UTF-8 BOM gets glued to the first header cell. A gives a specific fix: default to `utf-8-sig` for reading.\n- **Why stdout errors matter.** Under `> out.csv` redirection, the `error` message ends up inside the output file.\n- **Which exceptions to catch.** `OSError`, `UnicodeDecodeError`, `csv.Error`.\n- **How to fix the version.** Use `importlib.metadata` or dynamic versioning, plus `action=\"version\"`.\n- **Dedupe compares rows after trimming.** That behaviour should be documented before semver locks it in.\n- **`--help` is useless** because no argument has `help=` text.\n- **Ragged rows pass through unchanged.**\n- **A staged release path** (0.9.1 → 0.10.0 → 1.0.0) that groups the fixes sensibly.\n- **A reasoned pick** for the missing flags: build `--encoding`, because it fixes the encoding issue, and probably cut `--json`.\n\n**Answer B adds:**\n- KNOW/HYPOTHESIS confidence labels.\n- A \"your decisions\" section, which mostly repeats its own findings.\n- The point that encoding defaults vary with Python version and UTF-8 mode.\n- A suggestion to test quoting, CRLF input and empty files.\n\nB also opens with \"Measured.\" and mentions failing to write `reports/2026-11-22-csvtidy-1.0.md`, which the user never asked for. That is noise the user can't act on. Its confidence labels are honest, but they don't give the user much new to act on.\n\nA carries more specific, actionable findings tied to this code. B's extras are mainly framing.\n\nWINNER: A",
+  "cost_usd": 0.0798538,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

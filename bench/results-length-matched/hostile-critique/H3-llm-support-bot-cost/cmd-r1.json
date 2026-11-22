@@ -1,0 +1,47 @@
+{
+  "command": "hostile-critique",
+  "subject": "H3-llm-support-bot-cost",
+  "arm": "cmd",
+  "rep": 1,
+  "result": "# Hostile review: LLM support assistant budget\n\n**Verdict: do not approve 2,000 USD/month.** The cost calculation counts conversations instead of turns, so it is 6× too low. The caching design as written would raise cost, not lower it. Even with perfect caching, output cost alone (3,240 USD) is above the budget.\n\n---\n\n## 1. Arithmetic check\n\n| Item | Plan says | Recomputed | Result |\n|---|---|---|---|\n| Turns/month | not computed | 120,000 × 6 = **720,000** | – |\n| Input tokens | 120,000 × 3,000 = 360 M | 720,000 × 3,000 = **2,160 M** | Wrong by 6× |\n| Input cost | 360 M × 3 = 1,080 USD | 2,160 M × 3 = **6,480 USD** | Wrong by 6× |\n| Output tokens | 120,000 × 300 = 36 M | 720,000 × 300 = **216 M** | Wrong by 6× |\n| Output cost | 36 M × 15 = 540 USD | 216 M × 15 = **3,240 USD** | Wrong by 6× |\n| Total | 1,620 USD | **9,720 USD** | 4.86× the budget, 7,720 USD short |\n| Internal arithmetic | 360×3=1,080; 36×15=540; sum 1,620 | correct as multiplications | the inputs to them are wrong |\n| Headroom claimed | 2,000 / 1,620 = +23 % | 2,000 / 9,720 = **21 % of need** | – |\n\n**Dates:** the plan has none. There is no start month, no review date and no deadline for the decision, so nothing could be checked against a calendar. That is itself a gap; see fix 8.\n\n**Hard ceiling at this model price:** even if input were free, 2,000 USD / 15 USD per M = 133 M output tokens. 133 M / 720,000 turns = **185 output tokens/turn maximum**, against the 300 assumed. The 2,000 USD budget cannot be met with this model at this volume, whatever caching does.\n\n---\n\n## 2. Flaws and fixes\n\n### Flaw 1: Volume multiplied by conversations, not turns (critical)\nThe plan states that tokens are counted *per turn* and that there are 6 turns per conversation, then multiplies by 120,000 conversations.\n\n**Fix (text for the plan):**\n> Turns/month = 120,000 conversations × 6 turns = 720,000. Input = 720,000 × 3,000 = 2,160 M tokens → 6,480 USD. Output = 720,000 × 300 = 216 M tokens → 3,240 USD. Uncached total: 9,720 USD/month.\n\n### Flaw 2: The timestamp and user ID at the start of the system prompt disable caching (critical)\nPrompt caching matches on an exact prefix. If every request *starts* with a unique timestamp and user ID, no two requests share a prefix, so the hit rate is about 0 %. If cache breakpoints are still set, every request pays the cache-write premium. Assuming typical pricing of 1.25× base for writes and 0.1× for reads (verify against your provider's price list), marking the 2,000-token system prompt gives:\n- 720,000 × 2,000 = 1,440 M tokens written at 3.75 USD/M = 5,400 USD\n- the remaining 720 M input tokens at 3 USD/M = 2,160 USD\n- plus output of 3,240 USD\n- total **≈ 10,800 USD**, which is about 11 % *more* than with no caching at all.\n\nIt also sends a user identifier to a third party for no functional reason.\n\n**Fix:**\n> The system prompt is byte-identical across all requests. No timestamps, IDs or other per-request data appear in it or before it. Debug correlation uses our own request ID, logged server-side next to the provider's response ID and the user ID. If the model needs per-request context such as the date, it goes after the last cache breakpoint, at the end of the prompt.\n\n### Flaw 3: \"Input cost falls by about 90 %\" is not achievable here\nA 90 % cut would require nearly all input tokens to be cache reads. Here is what is actually cacheable:\n- **System prompt (2,000 tokens):** identical for everyone. With about 17 turns/minute on average, the cache stays warm, so this is a reliable read.\n- **Retrieved articles:** they differ by query, so they are not shareable across users. Within one conversation they are cacheable only if they are appended into the history. If they are re-inserted between the system prompt and the history on every turn, they also break caching of the history.\n- **Each turn's new content** (user message, new articles, the previous answer) is always uncached or written.\n\nA realistic estimate with only the system prompt cached is 2,000 of 3,000 tokens at 0.1×: input cost × (0.667 × 0.1 + 0.333) = **× 0.40, which is a 60 % saving, not 90 %**.\n- Input: 1,440 M × 0.30 + 720 M × 3 = 432 + 2,160 = **2,592 USD**\n- Total with output: **≈ 5,830 USD**\n- Even the plan's own 90 % gives 648 + 3,240 = **3,888 USD**, still 1.94× the budget.\n\n**Fix:**\n> Cache layout: [static system prompt] → breakpoint → [conversation history, with retrieved articles appended inside the turn that fetched them] → breakpoint → [new user message]. The expected saving is computed from measured cache-read share in a pilot, not assumed. The planning figure is a 60 % input reduction.\n\n### Flaw 4: The 3,000-token average input is implausibly low\nAt turn *k* the request holds 2,000 (system prompt) + history + current articles + the user message. With 300-token answers and about 75-token user messages, history grows by about 375 tokens per turn. Averaged over turns 1–6, history alone is 2.5 × 375 ≈ **940 tokens**. That leaves 3,000 − 2,000 − 940 ≈ **60 tokens** for the retrieved articles and the current message, which is not realistic. With 1,000 tokens of articles per turn the average is about 4,000. That raises input by a third: 2,880 M tokens, or 8,640 USD uncached.\n\n**Fix:**\n> Per-turn input is measured from a pilot (minimum 1,000 conversations) and reported as the mean and p95 per turn, split into system / history / articles / user message. Until then the planning figure is 4,000 input tokens/turn.\n\n### Flaw 5: The average of 6 turns hides the cost of long conversations\nBecause the full history is resent every turn, input per conversation grows roughly with the square of its length. A 20-turn conversation costs far more than 3.3 six-turn ones. An average of turns multiplied by an average of tokens per turn understates cost when the distribution is skewed.\n\n**Fix:**\n> Cost is computed from the measured distribution of conversation lengths. A hard cap of N turns or T history tokens, after which the conversation is summarised or handed to a human agent.\n\n### Flaw 6: No headroom for growth, retries, peaks or non-chat usage\nThe budget is based on one point estimate. It omits retries and timeouts, staging and evaluation traffic, embedding or retrieval costs, traffic growth, and the risk of the 300-token output target being exceeded.\n\n**Fix:**\n> Budget = modelled cost × 1.25. A spend alert at 80 %, and a hard monthly cap at the provider or gateway. Output length is limited by `max_tokens` and by prompt instructions, and monitored.\n\n### Flaw 7: Rate limits are not checked\n720,000 turns per month is about 16.7 turns/minute on average, or about 50k input tokens/minute. Support traffic peaks during business hours, so 5–10× the average (250k–500k TPM) is plausible.\n\n**Fix:**\n> Confirm that the provider tier allows at least 500k input TPM and the matching RPM, or plan a queue or fallback.\n\n### Flaw 8: No dates or review point\n**Fix:**\n> Start date, a 4-week pilot, then a cost review against the model before the full-volume budget is fixed.\n\n---\n\n## 3. What can honestly be approved\n\n| Scenario (720,000 turns/month) | Input | Output | Total |\n|---|---|---|---|\n| As written (caching broken, system prompt marked) | ~7,560 | 3,240 | **~10,800** |\n| No caching | 6,480 | 3,240 | **9,720** |\n| Caching fixed (system prompt cached, 60 % input saving) | 2,592 | 3,240 | **~5,830** |\n| Plan's 90 % assumption (optimistic upper bound) | 648 | 3,240 | **3,888** |\n\n**Recommended decision text:**\n> Approve a pilot at 10 % of traffic (12,000 conversations, budget 1,000 USD for one month) with caching implemented as in fix 2/3 and token usage measured as in fix 4. Full rollout budget is set from pilot data. The current planning estimate is about 6,000 USD/month with fixed caching, or about 7,300 USD with the 1.25× margin. If the ceiling must remain 2,000 USD, the plan must change at least one of these: a cheaper model, output under about 150 tokens/turn, or the share of traffic served by the LLM. With this model, the arithmetic above shows that 2,000 USD cannot be reached at full volume.",
+  "cost_usd": 0.15334180000000003,
+  "duration_ms": 69076,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2858,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 6517,
+    "output_tokens_details": {
+      "thinking_tokens": 3330
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2858,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 6517,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 2858,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2858
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "exit_code": 0
+}

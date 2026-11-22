@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "cmd",
+  "reason": "d migration guides.** These are computed from the semantic diff of facts. A names them as the page users want and maintainers never write.\n- **The real CLI in the browser.** A's in-browser example runs the project's own CLI compiled to WASI, with a sandboxed filesystem. This fits a Go-heavy audience especially well.\n- **Translation drift tracking.** Each translated paragraph stores a hash of the source paragraph it came from, so stale translations are flagged automatically. This is a whole problem class B never touches.\n- **Zero-result search queries as a backlog.** Unanswered searches become a ranked list of docs that readers want and don't have.\n- **Smaller extras.** Contextual docs, an authoring LSP, and a positioning point: a deterministic, LLM-free checker as the opposite of AI-written docs.\n\n**Where B is strong:**\n- **Competitive positioning.** B argues that feature parity is a game pagewright can't win against better-resourced competitors.\n- **Why agents raise the stakes.** Agents copy examples literally, so verified examples matter most for them.\n- **Second-order risks.** Flaky tests kill adoption, examples shouldn't run on PRs from forks, and caching should be keyed on content hashes.\n- **Sustainability.** A subprocess extension protocol, design-partner projects, and funding.\n\nThese are mostly about execution and strategy, though, not new mechanisms or option classes. A's best points open more territory that a competent reader would not reach on their own.\n\nWINNER: A",
+  "cost_usd": 0.1109778,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

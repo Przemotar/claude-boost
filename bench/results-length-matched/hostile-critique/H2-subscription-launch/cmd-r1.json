@@ -1,0 +1,47 @@
+{
+  "command": "hostile-critique",
+  "subject": "H2-subscription-launch",
+  "arm": "cmd",
+  "rep": 1,
+  "result": "# Hostile review: Black Friday subscription launch\n\n**Verdict: don't commit to this plan as written.** It has no buffer for store review. It removes the old product before the new one can be bought. Its rollback leads to something that no longer exists. Its email math does not reach the people it claims to reach.\n\n## Arithmetic and calendar checks\n\n| Item | Check | Result |\n|---|---|---|\n| Fri 2026-11-27 | Jan 1 2026 is a Thursday. Nov 27 is day 331, and (331−1) mod 7 = 1, so Thursday + 1 | ✅ Friday. Black Friday is correct: Thanksgiving (4th Thursday) is Nov 26 |\n| Wed 11-25, Thu 11-26, Sun 11-29, Mon 11-30 | Same calendar | ✅ All correct weekdays |\n| Today | 2026-11-22 | Sunday. **3 days** until submission, **5 days** until the sale |\n| Review \"up to 48 h\" from Wed 11-25 | 25th + 48 h | Approval arrives **Fri 11-27, the first day of the sale**. That is the best case, with 0 h buffer and no room for one rejection |\n| Email capacity | 240,000 ÷ 50,000/day = 4.8, so **5 sending days** | Starting Thu 11-26, sending ends **Mon 11-30** |\n| Email per day | Thu 50k · Fri 50k (100k) · Sat 50k (150k) · Sun 50k (200k) · Mon 40k (240k) | Only **50,000 (20.8%)** hear before the sale starts. **40,000 (16.7%)** hear after it ends. \"Everyone before the sale\" is **false** |\n| Max reach within sale window | Thu–Sun = 4 days × 50k | 200,000 (83%) at most, and most of them mid-sale |\n| Start date needed for \"everyone before Fri\" | 5 days ending Thu 11-26 | Start **Sun 11-22, which is today** |\n| Success target | 4,000 ÷ 240,000 | **1.67%** of the list must become paying subscribers within 4 days. The plan gives no baseline (e.g. past Pro-unlock conversion), so this target cannot be judged |\n\n## Flaws and fixes\n\n**1. Review timing has zero buffer.**\n48 h is \"usually\", not guaranteed. Thanksgiving week brings a submission surge. A first-ever subscription is reviewed together with the binary, and rejections under guideline 3.1.2 (missing terms, restore button, price clarity) are common. One rejection pushes the launch past the sale.\n> **Fix:** \"Submit 3.0 to both stores no later than **Mon 2026-11-23**, with the subscription products attached to the build. iOS: use *Manual release* so the approved build waits until we release it. Android: approved build held at 0% rollout. If no approval by Wed 11-25 12:00, request Apple Expedited Review. Pre-check the paywall against App Store guideline 3.1.2 (price, period, auto-renew terms, Terms/Privacy links, Restore Purchases) before submission.\"\n\n**2. Approval ≠ users have the app.**\nEven with approval on Fri 11-27, most of the install base is still on 2.x during the sale. Auto-updates trickle in over days. Users on old versions cannot see the subscription.\n> **Fix:** \"Target approval by Wed 11-25 so auto-updates can spread before Friday. iOS: release to all users, not phased. Android: 100% rollout. Every email and push must include an 'Update the app' deep link to the store page. Track the share of active users on 3.0 daily from release.\"\n\n**3. Removing Pro unlock on 11-25 leaves a window with nothing to buy.**\nOn the 25th, 3.0 is not approved yet. Every user on 2.x then has no purchasable product at all. That gap may last through the whole sale for users who don't update.\n> **Fix:** \"Keep 'Pro unlock' on sale in both stores through the whole sale. Remove it no earlier than **Tue 2026-12-01**, and only after 3.0 is the large majority of active users. 3.0 keeps the Pro-unlock purchase code path as the fallback behind `subs_v1 = OFF`.\"\n\n**4. The rollback in step 5 is broken.**\n\"Turn `subs_v1` off and users buy the way they did before\" requires the old product to exist, and step 2 deleted it. The flag also only controls 3.0 clients, and the off-path has apparently never been tested.\n> **Fix:** \"Rollback = `subs_v1` OFF, which shows the Pro-unlock paywall in 3.0. Prerequisites: Pro unlock still live (see #3), and the off-path QA-tested on both platforms in sandbox/license-test before submission. The flag value is cached on device so a failed config fetch doesn't flip behaviour mid-session. Name who can flip the flag and how fast it reaches clients.\"\n\n**5. Existing Pro-unlock owners aren't covered.**\nNothing says 3.0 still recognises past one-time buyers. If it doesn't, paying customers suddenly hit a paywall. Expect refunds, 1-star reviews and support load during the most visible weekend of the year.\n> **Fix:** \"3.0 treats an owned Pro-unlock (iOS receipt / Google `queryPurchases`) as a full entitlement, permanently. Restore Purchases must restore it. Covered by a test case on both platforms, including fresh install plus restore.\"\n\n**6. The rollback trigger is undefined.**\n\"Breaks checkout\" and \"conversion rate drops\" have no metric, no threshold, no baseline and no owner. The team also won't be watching on Thanksgiving and the weekend.\n> **Fix:** \"Turn `subs_v1` OFF if any of these holds for 60 minutes: purchase-flow error rate > X% (baseline from Pro unlock: Y%), paywall→purchase conversion < Z% of the Pro-unlock baseline, or crash-free sessions on 3.0 < N%. Dashboard ready by Wed 11-25. On-call rota with a named person with flag access for Thu 11-26 to Mon 11-30.\"\n\n**7. The email timeline doesn't deliver what it promises** (see the arithmetic above).\nThere is also a contradiction. Sending earlier means announcing before the app is approved, while sending after approval means most people hear mid-sale or after it.\n> **Fix:** \"Ask the email provider **today** for a temporary limit increase to ≥ 120,000/day, or add a second sending stream. That would cover 240k in 2 days. Without an increase: send in order of engagement, most-active users first. The first batch goes out only after approval, everything is finished by Sat 11-28, and nothing is sent after the sale ends. Watch deliverability, since sudden volume spikes hurt inbox placement.\"\n\n**8. The success metric is ambiguous and may be impossible by design.**\nIf the subscription has a free trial, a trial started on 11-27 with a 7-day period converts on 12-04. That means **0 paid** by 11-30. Store dashboards also lag by up to 24–48 h.\n> **Fix:** Define it explicitly, for example: \"Success: 4,000 *paid* subscriptions (no trials) started 11-27 to 11-29, measured from our own server-side receipt validation on 11-30.\" Or count trials separately. Add the baseline that makes 1.67% of the list a reasoned target, not a guess.\n\n**9. Store and backend setup is missing.**\nThe plan has no step for the subscription group, the Black Friday price/intro offer (Apple intro offers and Google offers must be configured and scheduled in advance), server-side receipt validation, App Store Server Notifications or Google RTDN, or handling of renewals, cancellations and billing retry.\n> **Fix:** Add a step \"by Mon 11-23\": products and Black Friday offers created and scheduled in App Store Connect and Play Console, server validation and notifications live, purchase/renewal/cancel/refund tested in sandbox on both platforms.\n\n## Corrected timeline\n\n| Date | Action |\n|---|---|\n| Sun 11-22 (today) | Request email limit increase. Freeze 3.0 scope |\n| Mon 11-23 | Products/offers configured. QA of the on-path, the off-path and Pro-unlock owners. Submit to both stores (manual release) |\n| Wed 11-25 12:00 | Decision point: approved, or request expedited review. Release to 100%. Dashboard live |\n| Thu 11-26 | On-call starts. Emails begin (post-approval, engaged users first) |\n| Fri 11-27 to Sun 11-29 | Sale. Rollback rule per #6. Emails finished by Sat 11-28 |\n| Mon 11-30 | Measure success per the definition in #8 |\n| ≥ Tue 12-01 | Remove Pro unlock if 3.0 adoption allows |\n\n**Unverifiable from the plan:** whether 3.0 can realistically be finished and tested by Mon 11-23, and whether 4,000 is realistic without a baseline. Both need an answer from the team before you commit.",
+  "cost_usd": 0.1343258,
+  "duration_ms": 64370,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2886,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 5555,
+    "output_tokens_details": {
+      "thinking_tokens": 2459
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2886,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 5555,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 2886,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2886
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "exit_code": 0
+}

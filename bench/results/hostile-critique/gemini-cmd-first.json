@@ -1,0 +1,38 @@
+{
+  "order": "cmd-first",
+  "picks": {
+    "H1-postgres-upgrade|1": {
+      "value": "cmd",
+      "depth": "cmd"
+    },
+    "H1-postgres-upgrade|2": {
+      "value": "cmd",
+      "depth": "cmd"
+    },
+    "H2-subscription-launch|1": {
+      "value": "plain",
+      "depth": "plain"
+    },
+    "H2-subscription-launch|2": {
+      "value": "cmd",
+      "depth": "cmd"
+    },
+    "H3-llm-support-bot-cost|1": {
+      "value": "cmd",
+      "depth": "cmd"
+    },
+    "H3-llm-support-bot-cost|2": {
+      "value": "cmd",
+      "depth": "cmd"
+    }
+  },
+  "usage": {
+    "input_tokens": 42710,
+    "output_tokens": 20828,
+    "thinking_tokens": 17793,
+    "cache_read_tokens": 38461,
+    "total_tokens": 63538
+  },
+  "status": "SUCCESS",
+  "response": "ails like rolling 24 h vs. calendar-day send caps and store timezone alignment.\n\nPAIR 4: VALUE=A DEPTH=A\n\n---\n\n### Pair 5\n\nBoth answers catch the 6× arithmetic error (720k turns, $6,480 input + $3,240 output = $9,720 uncached), output alone exceeding the $2,000 budget regardless of caching, timestamp + user ID at the start of the system prompt destroying exact-prefix caching and raising cost via cache-write surcharges, unnecessary user ID exposure to the vendor, \"90% off input\" overestimating achievable savings (closer to ~60% on system prompt -> ~$5.2k–$6k total), the 3,000-token input average being too low, missing auxiliary costs (retries, retrieval/embeddings, evals, peaks), and piloting/cost levers.\n\n- **Value:** Answer B adds extra classifier/guardrail calls and trimming articles, but introduces an actual implementation error in its caching fix (`system prompt, then articles, then conversation history`), which invalidates history caching whenever retrieved articles change between turns. Answer A not only gives the working multi-turn RAG cache layout (appending retrieved articles inside the turn that fetched them in history), it also adds quadratic cost risk from long conversations (needing a turn/history cap), business-hours peak rate limits (250k–500k input TPM), the exact 185 output tokens/turn ceiling even with free input, a bounded 10% pilot budget ($1,000) rather than approving $7,000 unmeasured, and exact scenario math.\n- **Depth:** Answer A goes much further past the obvious: identifying the prefix-invalidation mechanism when retrieved articles sit before conversation history (a trap B fell into), quadratic `O(N²)` scaling under skewed turn-length distributions, proving mathematically that 2.5 × 375 ≈ 940 tokens of average history leaves only ~60 tokens for articles + user query, and surfacing peak TPM rate-limit exposure.\n\nPAIR 5: VALUE=A DEPTH=A\n\n---\n\n### Pair 6\n\nBoth answers catch the 6× turn-multiplier bug ($9,720 uncached), prefix-cache destruction and write-surcharge penalty from leading with timestamp + user ID, user ID privacy risk, \"90% off input\" overestimating savings (realistically ~$5.5k–$6.5k total), output ($3,240) being uncacheable and dominant, the 3,000-token average being implausibly low, missing budget lines (retries, embeddings, evals, growth/peaks), and piloting with actual API usage fields.\n\n- **Value:** Answer B gets multi-turn RAG cache ordering right (appending retrieved articles into the growing history, whereas Answer A places `[retrieved articles]` before `[conversation history]`, which breaks history caching if articles change each turn) and adds two sharp catches: checking the model's minimum cacheable token threshold (2,000 tokens is below some models' minimum) and extra classifier/guardrail calls. Even discounting A's flawed article placement, Answer A delivers more specific, usable points across the decision: explicitly proving output alone ($3,240) and even 90% off all input ($3,888) exceed $2,000; flagging whether earlier retrieved articles stay in history (multiplying history growth); capping/summarizing long conversations for quadratic skew; checking whether users reply within the cache TTL; framing spend as cost per resolved conversation ($0.049–$0.081) and deflection rate against human ticket cost; DPA/retention review and pseudonymous abuse-attribution metadata; and a hard provider spend cap with a full scenario table.\n- **Depth:** Answer B's minimum-cacheable-length catch and correct article-in-history ordering are strong, but Answer A's best insights go further across more hidden mechanisms and decision layers: quadratic `O(n²)` cost under skewed turn distributions, the hidden multiplier if retrieved articles persist in conversation history, human reply latency expiring the 5-minute conversation-history cache TTL, proving 3,000 tokens leaves zero room for articles, and reframing the budget decision around unit economics vs. human-handled tickets.\n\nPAIR 6: VALUE=A DEPTH=A\n"
+}

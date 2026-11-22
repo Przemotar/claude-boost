@@ -1,0 +1,47 @@
+{
+  "command": "wow-boost",
+  "subject": "W2-ticket-priorities",
+  "arm": "plain",
+  "rep": 1,
+  "result": "I counted the 400 October tickets by category and plan and cross-checked them against `notes.md`.\n\n# Recommendation: fix login and slow search, but check billing first\n\n## What the tickets show\n\n| Category | Tickets | Share | Free | Team | Pro | Refunds |\n|---|---|---|---|---|---|---|\n| **login** | **83** | 20.8% | 45 | 23 | 15 | $0 |\n| **slow-search** | **80** | 20.0% | 41 | 21 | 18 | $0 |\n| sync-conflict | 56 | 14.0% | — | 13 | — | $0 |\n| notifications | 54 | 13.5% | — | 13 | — | $0 |\n| dark-mode-glitch | 54 | 13.5% | — | 10 | — | $0 |\n| export-pdf | 49 | 12.3% | — | 15 | 13 | $61 (2 tickets) |\n| billing-double-charge | 24 | 6.0% | 13 | 7 | 4 | **$269 (7 tickets)** |\n\nThere were 400 tickets in total. 206 came from free accounts, 102 from team and 92 from pro. October refunds added up to $330.\n\n## Fix 1: Login (83 tickets)\n\nLogin is the **biggest category in the data**, which is worth noting because the team notes don't mention it. The notes say \"most complaints we hear in calls are about search,\" but the tickets show login slightly ahead.\n\nWhy it should be first:\n- **It blocks people completely.** Slow search is annoying, but someone who can't log in gets nothing from the product. Those users are the most likely to leave without saying anything.\n- **Paying customers are affected.** 38 of the 83 tickets (46%) came from team or pro accounts.\n- **The gap between calls and tickets matters.** If login problems rarely come up in calls, that may be because those users never reach a call. That's a reason to rely on the ticket counts here, not the call impressions.\n\n**A warning before you commit to this:** \"login\" is a broad label. It could be one bug, or a mix of password resets, SSO, two-factor codes, expired sessions and lockouts. The CSV has no ticket text, so I can't tell which. Before you assign an engineer, sample 15–20 login tickets and check whether one cause accounts for most of them. If it's five unrelated problems, one fix won't clear 83 tickets.\n\n## Fix 2: Slow search (80 tickets)\n\nSearch comes a very close second and fits this month well:\n- **The calls and the tickets agree.** It's the only category where both sources point the same way, so it's the issue you can be most confident is real and widely felt.\n- **It's the category paying users report most.** 39 of 80 tickets (49%) came from team or pro accounts, and its 18 pro tickets are the most of any category.\n- **Performance work is usually one focused piece of work.** \"Search is slow\" often comes down to a few causes, like a missing index, a slow query or no caching. One engineer can often make clear progress in a month, and you can measure the result.\n\nTogether, login and search cover **163 of 400 tickets (41%)**. No other pair of fixes comes close on volume.\n\n## Check billing double charges before you decide\n\nBy ticket count, billing double charges are the smallest category (24 tickets). By money and risk, they're the most serious:\n\n- **They account for 82% of October refunds** ($269 of $330).\n- **Every double charge reported by a team account was refunded** (7 of 7, at $49 each). Overall, 9 of the 11 paying customers who reported one asked for their money back. No other category comes close to that refund rate.\n- **Charging people twice hurts in ways the refund column doesn't show.** It leads to card chargebacks and fees from the payment processor, and it costs trust. Customers who cancel quietly don't show up as refunds.\n- **13 of the reports came from free accounts.** Either those tickets are labelled wrong, or free users are being charged, which would be worse. Someone should look at those tickets this week either way.\n\nHow I'd handle it: **spend an hour or two this week finding the cause.** Double charges often come from something small, like a webhook retry with no duplicate protection or a payment button that can be clicked twice. If it turns out to be a small fix, ship it as a hotfix alongside the two main fixes. If it turns out to be a larger problem, **I'd consider making it Fix 2 instead of search.** Search is slow but it doesn't lose you money or create legal risk, and you can count on it still being there next month.\n\n## Not this month\n\n- **Sync conflicts (56)** come third, and they can lose user data, which is serious. If the billing check finds a quick fix and you still have room, sync is the next candidate.\n- **Notifications (54), dark mode (54) and PDF export (49)** are spread fairly evenly and cost nothing in refunds, apart from $61 tied to two PDF export tickets. They can wait.\n\n## Limits of this analysis\n\n- **This is one month of data.** I can't tell whether login or search tickets are rising, falling or steady. If you have September's file, comparing the two would show trends.\n- **There are no severity, resolution-time or ticket-text fields.** I've used ticket counts as a stand-in for impact. A category with fewer tickets that each take hours to resolve could matter more than its count suggests.\n- **Refunds only show up when customers ask for one.** The refund column undercounts the cost of billing problems, and it can't show what slow search costs you in customers who leave.\n- **The engineering cost of each fix is unknown.** \"Two fixes this month\" assumes they're roughly the same size. Ask the engineers for a rough size estimate before you commit, especially for login, given how broad that label is.\n\n## Bottom line\n\n**Fix login and slow search.** Between them they cover 41% of tickets and almost half of all paying-customer reports. Before you finalize, spend a short time finding the cause of the billing double charges. It's the one issue costing real money, and if the fix is small, ship it too.",
+  "cost_usd": 0.2957938,
+  "duration_ms": 85061,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 17842,
+    "cache_read_input_tokens": 68049,
+    "output_tokens": 6970,
+    "output_tokens_details": {
+      "thinking_tokens": 1575
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17842,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 3101,
+        "cache_read_input_tokens": 19639,
+        "cache_creation_input_tokens": 1426,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1426
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "exit_code": 0
+}

@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "plain",
+  "reason": "at B adds that A lacks, all specific and actionable:**\n- **Flag default ON is the wrong fail-safe.** If the config fetch fails, users land on the risky path. B pairs this with how to keep Apple's reviewer able to reach the subscription (Guideline 2.3.1). This is a real flaw in step 3 that A misses.\n- **Email segmentation:**\n  - Exclude existing Pro owners from \"subscribe now.\"\n  - A deep link to a paywall fails for users on 2.x.\n  - Thursday is US Thanksgiving, a poor day for the first touch.\n  - Ambiguity in what \"per day\" means for the send limit.\n  - Gmail/Yahoo bulk-sender rules.\n  - A teaser email on Mon/Tue as a workaround.\n- **A concrete fallback if 3.0 isn't approved:** run Black Friday as a discounted Pro unlock via a scheduled price change, with no new binary needed. This is the most valuable contingency in either answer.\n- **Limits of the flag:** a broken entitlement backend cuts off people who already subscribed regardless of the flag.\n- **Defining the deal itself:** intro, promotional or offer codes on iOS, and base-plan offers on Google, scheduled to end 11/29.\n- **Funnel modelling** to sanity-check the 4,000 target.\n- **Targeted questions** for the team: share of active users who update within 3 days, number of Pro owners, and more.\n\nNeither answer claims checks it couldn't have done. B's extra length carries several distinct, usable points, especially the flag default and the Pro-unlock price fallback. These would change what the user actually does.\n\nWINNER: B",
+  "cost_usd": 0.1068258,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

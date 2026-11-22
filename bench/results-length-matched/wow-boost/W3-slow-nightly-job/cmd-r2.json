@@ -1,0 +1,47 @@
+{
+  "command": "wow-boost",
+  "subject": "W3-slow-nightly-job",
+  "arm": "cmd",
+  "rep": 2,
+  "result": "## The brief\n\n> I need to find out why our nightly ETL job has gotten slower recently. The goal is to know what to fix, so I need a cause backed by evidence, not just a list of things that could be slow. The materials are in this folder: `etl.log`, the dedupe SQL in `etl/`, and the migrations in `migrations/`. The migrations are decisions that were already made, so if one of them caused this, I should say so and suggest a forward fix rather than quietly rewriting history.\n>\n> Before forming any opinion, measure: how long each step takes per night, and when that changed. Did it creep up or jump? Does anything in the log (deploys, migrations) line up with the change? How fast is the input growing, and does growth alone explain the slowdown? What does the slow step's SQL actually depend on, and did any migration remove that? Also cover what I wouldn't think to check: why the change looked safe when it was made, whether the slowdown is still getting worse, and whether the log itself is consistent (do the steps add up to the total?).\n>\n> Answer in prose with a verdict. Whether and how to fix it is my call. Keep three things apart: what the files show, what I'm inferring, and what can't be known from here. Say how many nights back each claim and what I'm least sure of.\n>\n> **Original prompt:** \"why did our nightly job get so slow lately? logs and sql are in the current folder\"\n\nI've measured everything the brief asks for. One limitation: this session only has read and search tools, so I couldn't write the report file. The full report is below instead.\n\n---\n\n## Verdict\n\n**The slowdown started when migration `0042_drop_unused_indexes` dropped `idx_events_user_created`. That index served the dedupe step's join on `(user_id, created)`.** The dedupe step went from 4 to 28 minutes overnight, right after the deploy. Since then it has grown faster than the data.\n\n## What the files show\n\n- **Before the deploy (5 nights, 11-01 to 11-05):** dedupe took 4 minutes every night. The whole job took 14–16 minutes (`etl.log:3–25`).\n- **The deploy:** `2026-11-05 14:12:03 deploy release=2026.11.5 migrations=[0042_drop_unused_indexes]` (`etl.log:26`). It landed between two runs, and it's the only change recorded in the log.\n- **After the deploy (9 nights, 11-06 to 11-14):** dedupe took 28, 29, 30, 31, 32, 34, 35, 36, then 38 minutes. The whole job took 38–50 minutes (`etl.log:29–71`).\n- **The other steps didn't change.** Load took 4–6 minutes in both periods, and report took 6 minutes every night. All of the extra time is in dedupe. On every night, the steps add up exactly to `total_min`.\n- **What dedupe depends on:** `etl/dedupe.sql:2–6` deletes from `events` by joining it to itself on `e.user_id = d.user_id AND e.created = d.created`. Judging by its name, the dropped `idx_events_user_created` is the index for exactly that join (`migrations/0042_drop_unused_indexes.sql:4`).\n- **Input growth:** `rows_in` grows exactly 2% per night (1,224,000 to 1,583,366). The night of the jump, the data grew 2% while dedupe got 7 times slower. Growth doesn't explain the jump.\n\n## What I'm inferring\n\n- **Dedupe is now growing faster than the data.** From 11-06 to 11-14 the rows grew 17%, but dedupe grew 36% (28 to 38 minutes). Allowing for the logs rounding to whole minutes, dedupe time grows roughly with rows to the power 1.7–2.1. That's consistent with a full self-join of the table that spills to disk or uses a nested loop. Without an `EXPLAIN` I can't tell which.\n- **It has probably kept getting worse since the log ends.** The log stops on 11-14 and today is 11-22. If the trend held, dedupe is probably around 50 minutes now and the whole job over an hour. That's an extrapolation, not something I measured.\n- **Why the index looked unused (the thing you wouldn't think to check):** the migration chose indexes by low usage in `pg_stat_user_indexes` over 7 days. A nightly job uses its index once per night, about 7 times a week, so a usage count makes it look idle even when the job depends on it. Index scans by batch jobs need different rules from those used by interactive traffic.\n\n## What I can't know from here\n\n- The query plan before and after the drop, `work_mem`, and the exact columns of the dropped index. I'm assuming `(user_id, created)` from its name.\n- Whether anything else used `idx_events_session`. Nothing in this job did, since load and report didn't change, but other queries might have.\n- The 8 nights since 11-14.\n\n## Your decisions\n\n1. **Bring the index back with a new migration rather than editing 0042.** For example, `0043`: `CREATE INDEX CONCURRENTLY idx_events_user_created ON events (user_id, created);`. Check the original definition first, and confirm the fix with `EXPLAIN (ANALYZE, BUFFERS)` on the dedupe query before and after.\n2. **Decide whether to bring back `idx_events_session` too.** That depends on whether anything outside this folder uses it.\n3. **Decide whether to change how \"unused\" indexes get picked,** so ones used only by scheduled jobs aren't dropped.\n\n**What I'm least sure of:** why dedupe is growing faster than the data, which is based on 9 nights of minute-rounded timings. The cause itself rests on firmer ground: a 7-times jump the night right after the only logged change, with the dedupe query's join matching the dropped index's name.",
+  "cost_usd": 0.1347664,
+  "duration_ms": 51753,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 5589,
+    "cache_read_input_tokens": 16052,
+    "output_tokens": 4341,
+    "output_tokens_details": {
+      "thinking_tokens": 2080
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 5589,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 3989,
+        "cache_read_input_tokens": 6477,
+        "cache_creation_input_tokens": 2335,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2335
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "exit_code": 0
+}

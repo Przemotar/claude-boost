@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "plain",
+  "reason": "y indexes.** It generalizes that any index used only by batch jobs could be wrongly dropped the same way. B makes the same point.\n\n**What B adds:**\n- **A mechanism for the superlinear growth.** The hash or sort spills past `work_mem`, or the plan is a sort whose cost rises faster than row count. B also says how to confirm it: look for hash batches above 1 or a disk sort in `EXPLAIN (ANALYZE, BUFFERS)`.\n- **A flaw in the query itself.** A `(user_id, created)` group with k duplicates produces about k²/2 join pairs. B offers an `EXISTS` rewrite that avoids this.\n- **A whole class of option A misses.** If duplicates shouldn't exist, a unique constraint or `ON CONFLICT DO NOTHING` at load time removes the dedupe step entirely. This prevents the problem at the source rather than tuning the symptom.\n- **Practical traps in the fix.** Including `id` in the index would also cover `e.id > d.id`. `CONCURRENTLY` cannot run inside a transaction. The fix must be a new forward migration because 0042 has already run.\n- **Prevention beyond index stats.** It suggests checking `pg_stat_statements` and the ETL SQL for the indexed columns, not just `idx_scan` counts.\n- **Two smaller points.** The jump went unnoticed for over a week, which argues for duration alerting. The log lines for `report` and `done` have no time of day.\n\nA's unbounded-history point is good, but B's best points go further: why it gets worse, a rewrite of the query's structure, and eliminating the dedupe altogether.\n\nWINNER: B",
+  "cost_usd": 0.0923738,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

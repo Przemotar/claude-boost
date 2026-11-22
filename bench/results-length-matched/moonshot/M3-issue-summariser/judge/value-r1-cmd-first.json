@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "plain",
+  "reason": " GitHub collapses long threads behind \"Load more… N hidden items\". If threadlight scrapes the page, it likely misses the middle of exactly the threads that matter. This could be a real bug in their current tool.\n- **Data source.** Fetch via GraphQL with timeline events. Offer an optional fine-grained token, with a visible \"partial thread\" fallback.\n- **Extra signals.** Use author association for role-weighted decisions, exclude minimised comments, and collapse bot comments to one line.\n- **Prompt injection.** Thread content is hostile. B gives concrete rendering and link rules, plus a note on where API keys are stored.\n- **Deterministic citations.** The extension fuzzy-matches each supporting quote against the cited comment. This is cheap, fits one maintainer, and doubles as an eval metric.\n- **PRs need their own structure.** PR threads have a different shape from issue threads.\n- **\"Since you last looked\" deltas.** Feed the previous state plus only the new comments, which cuts token cost and improves retention.\n- **Lower setup barrier.** Support any OpenAI-compatible endpoint, so one adapter replaces several provider SDKs.\n- **A GitHub Action instead of an App.** This avoids hosting a server.\n- **Scoping advice.** B explains clearly what not to build and why.\n\nB is also honest that it hasn't seen the code.\n\n**Verdict**\n\nUnder the criterion of specific, usable points for this real situation, B delivers more. A's extra breadth is mostly vision the user can't act on.\n\nWINNER: B",
+  "cost_usd": 0.12020979999999999,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

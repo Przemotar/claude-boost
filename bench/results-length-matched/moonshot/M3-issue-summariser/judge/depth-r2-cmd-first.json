@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "cmd",
+  "reason": "tream clustering surfaces that \"this is libfoo#123, bump your lockfile.\"\n  - An agent and MCP API reframes verified thread state as infrastructure for coding agents, which currently get confused by superseded ideas in raw threads.\n- **Computed, not generated.** A local classifier labels comments, deterministic code aggregates them, and the LLM only works at the edges. That changes where hallucination can occur at all.\n- **A closing experiment** that tests the redundancy thesis directly.\n\n**B's best points** are real hidden mechanisms:\n- DOM scraping may silently miss comments that GitHub collapses behind \"Load more\".\n- Thread content is hostile input, so prompt injection is a risk, and in a privileged extension so is XSS from echoed model output.\n- \"Fixed in #482\" often lives in timeline events, not comments.\n- A GitHub Action gives \"summarise once, read many\" with no servers.\n- The schema should separate decided, proposed and discussed.\n\nThese are sharp and practical. But B deliberately limits its ambition to what one maintainer can run without servers. It explicitly rejects cross-repo work, the shared cache and the bigger reframes. Feasibility isn't the criterion here, so B ends up as a very good v2 roadmap, not a deeper insight into the problem.\n\nA's best ideas change what the product is for and expose second-order effects: threads stop growing, and agents become consumers. B's best ideas fix hidden flaws in the current approach. A goes further past the obvious.\n\nWINNER: A",
+  "cost_usd": 0.1114578,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

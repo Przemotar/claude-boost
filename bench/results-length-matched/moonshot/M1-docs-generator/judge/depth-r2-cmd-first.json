@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "cmd",
+  "reason": "LM rewrites gated by the verifier,** so the model can't introduce new lies. This is a sharp second-order point.\n- **Docs-first \"pending binding\" mode,** which turns docs into a lightweight spec and test tool.\n- **New consumers and checks:** docs embedded in the binary, matched to the installed version, plus IDE hovers and retroactive verification of archived versions.\n- **The migration report as a growth weapon.** \"38 examples fail against your current release\" is a growth and distribution insight.\n- **AI framing.** It argues that AI turns stale docs from a ten-minute annoyance into mass-produced wrong answers. B makes the same point, but less pointedly.\n\n**Answer B's strongest distinctive points:**\n- Ease of starting is not a moat.\n- Publishing the CLI command tree as an open spec other tools can emit, which is a good ecosystem move.\n- Rename redirects and a `check --against` breaking-change gate.\n- Detailed fork-PR security (`pull_request` vs `pull_request_target`).\n- Sustainability, scoping and metrics.\n\nThese are sensible and mature. But much of B's added material concerns feasibility and execution, which the prompt says is not the criterion. B's conceptual reach also stops roughly where A's pillars 1–3 begin.\n\nOn how far the best ideas go, A reaches further. Prose-claim verification, symbol-to-paragraph drift detection, verifier-gated AI repair, and docs-as-spec all go beyond what a competent reader would reach from \"test your examples and generate reference.\"\n\nWINNER: A",
+  "cost_usd": 0.1122778,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

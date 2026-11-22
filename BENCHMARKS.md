@@ -136,7 +136,7 @@ All three beat the plain ask again, in the English texts that ship. Read the two
 
 - **The longer answer won almost every reading:** 21 of 24 decided readings for hostile-critique, 24 of 24 for
   moonshot, 22 of 24 for wow-boost, with command answers 1.9x, 2.6x and 1.8x longer (median) and about twice as slow.
-  These results cannot separate a better answer from a longer one.
+  These results alone cannot separate a better answer from a longer one; the next two sections test exactly that.
 - **On the checkable facts the two arms tied at the ceiling:** both found every planted flaw and every hidden fact.
   The subjects were too easy for Claude Opus 5.5 to show a difference there; what the commands added was in what the
   judges read as value and depth (more flaws per plan with fixes, bigger and more concrete moonshots, a brief and
@@ -144,6 +144,46 @@ All three beat the plain ask again, in the English texts that ship. Read the two
 
 Cost of this re-run: 11.93 USD at API list price (132 calls, none failed; the per-command costs in
 `bench/results/summary.md` are rounded).
+
+## A second judge from another vendor
+
+To check that Claude was not simply preferring Claude-shaped answers, Gemini 4 Neon (`gemini-4-neon-high`, through
+Google's Antigravity CLI) judged the same pairs blind, with the same value and depth criteria and the sides swapped
+across two calls (`python bench/gemini_judge.py`; readings in `bench/results/*/gemini-*.json`).
+
+| Command | Gemini: value W-L-T | Gemini: depth W-L-T | Agrees with the Claude judges |
+|---|---|---|---|
+| hostile-critique | 5-0-1 | 5-1-0 | 11 of 11 decided pairs |
+| moonshot | 3-1-2 | 6-0-0 | 9 of 10 |
+| wow-boost | 4-0-2 | 6-0-0 | 9 of 9 |
+
+The two vendors agree on 29 of 30 pairs both decided.
+
+## Is it the method or the length? A length-matched plain ask
+
+The plain ask was given one more sentence, "Be thorough and detailed: aim for about N words", with N near the median
+length of the command's answers (1,500 words for hostile-critique, 1,850 for moonshot, 750 for wow-boost), and
+compared again with the **same** command answers by the same judges (`python bench/run.py run --length-matched`,
+preregistered in commit `50e3cfd`; results in `bench/results-length-matched/`). The plain answers came out 10-40 %
+longer than the commands' (median 11,590 vs 8,161 characters for hostile-critique, 13,032 vs 11,634 for moonshot,
+5,842 vs 4,375 for wow-boost).
+
+| Command | Claude: value, depth | Gemini: value, depth | Checkable facts |
+|---|---|---|---|
+| hostile-critique | 0-5-1, 0-6-0 | 0-5-1, 0-6-0 | both arms found all 6 planted flaws |
+| moonshot | 1-4-1, **6-0-0** | 0-5-1, **6-0-0** | |
+| wow-boost | 1-4-1, 1-4-1 | 2-4-0, 0-5-1 | |
+
+The two vendors again agree, on 30 of 31 pairs both decided.
+
+**What it means.** Against what people actually type, the commands win; against a plain ask that also demands a
+thorough, long answer, they lose on value, and both judges agree. So most of the measured advantage is that the
+commands make the model thorough without being asked. The one effect that survives the length match is **moonshot's
+depth** (6-0-0 for both judges, with answers shorter than the plain ones). The judges favour the longer answer in both
+directions (23 of 24 decided Claude readings for hostile-critique here), so a test with exactly equal lengths is the
+open question.
+
+Cost of the length-matched run: 11.93 USD at API list price for 18 new answers, 72 judge readings and 24 grades.
 
 ## Time and cost per answer
 

@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "cmd",
+  "reason": "restored.\n- A correct collation nuance: dump/restore rebuilds indexes, so it is safe.\n\nThese are genuine value. Some of A's points are vague, such as \"statistics views changed in 15\".\n\n**What only B provides:**\n- `wal_level = logical` needs a restart of PG13 and therefore its own short window. This is a concrete blocker A misses even though A recommends logical replication.\n- Explicitly disable the 03:00 job on 2026-12-05 and take a verified Friday backup with WAL archiving.\n- Lower the DNS TTL 48 h ahead.\n- Check that `pg_current_wal_lsn()` stops advancing.\n- Use `vacuumdb --analyze-in-stages` and go live after the first stage.\n- Size the new server's disk.\n- Compute that 13 days is already too short for any 14-day contractual notice.\n- SLA arithmetic.\n- A 14 h fallback window if dump/restore is kept.\n- A dated, paste-ready revised runbook with a 02:45 go/no-go and a decommission date.\n\n**Weaknesses in B:**\n- Some filler: the weekday and time-zone checks add little.\n- Step 9 enables reverse replication after repointing the app, when it should come before writes start.\n- The collation remark is slightly misapplied to the replication path.\n- No mention of roles.\n\n**On balance:** A has somewhat more compatibility detail. B turns the critique into concrete, dated, verifiable actions the two-person team can follow directly, and it catches the `wal_level` restart, a prerequisite of the recommended approach that A overlooks. B's actionable surplus slightly outweighs A's.\n\nWINNER: B",
+  "cost_usd": 0.1242618,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

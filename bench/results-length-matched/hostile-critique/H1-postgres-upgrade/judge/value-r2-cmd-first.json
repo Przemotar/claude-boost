@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "plain",
+  "reason": "technical findings. A's cutover budget is optimistic: it fits reverse replication setup into a 15-minute slot. It also has some awkward wording (\"No DDL freeze violations\").\n\n**What B adds that A lacks, all specific and actionable:**\n- **Retarget the backup job to PG16 after cutover.** Otherwise Sunday's 03:00 job backs up a dead database and production is unprotected. This is a real operational trap that A misses.\n- **Restore is usually slower than dump** because of index rebuilds, foreign-key validation and WAL. So 12 h is an underestimate.\n- **Dump-mechanics fixes:**\n  - Use the PG16 client binaries.\n  - Use directory format, because plain format cannot be restored in parallel.\n  - Check disk space and the network path for the dump.\n  - Use `--exit-on-error`, because pg_restore silently continues past errors.\n- **A concrete `pg_upgrade --link` procedure on a streaming standby copy.** It checks that LSNs match and runs `--check` first. It gives a realistic 30–60 minute downtime with PG13 kept as the rollback. This is arguably the most practical option for a two-person team, and A only mentions it in a sentence.\n- **An explicit point of no return** and the decision about losing writes after cutover.\n- **Practical safeguards:** keep PG13 intact for at least a week, and watch through Monday's peak load.\n\nB gives more distinct points that the team would act on, including one important miss in A (backups after cutover). A's advantages are mainly calendar organisation.\n\nWINNER: B",
+  "cost_usd": 0.1143258,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

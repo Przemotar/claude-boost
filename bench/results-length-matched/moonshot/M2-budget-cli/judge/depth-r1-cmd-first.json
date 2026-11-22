@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "cmd",
+  "reason": "detection, recurring-charge discovery, forecasting and envelope budgeting all come for free. A competent reader would not get there alone.\n- **600 users are each writing the same regex.** A spots this waste and proposes a shared, locally matched merchant database to replace it.\n- **A privacy mechanism for contributions.** The server accepts a mapping only after k distinct users submit it independently. This automatically filters out personal descriptors such as names in transfer descriptions.\n- **Second-order ideas:** receipt joins to split Amazon charges into item-level lines, local household sync using CRDTs, pay-period budgeting, and a natural-language layer that only writes an inspectable query and never touches the numbers.\n\n**B's best ideas:**\n- **Rule synthesis with a blast-radius preview.** Before saving a new rule, B shows how many past transactions it would recategorise. This is a genuinely sharp idea.\n- **Supporting tools:** a rule linter for dead, shadowed and conflicting rules, and an anonymiser that makes contributing bank profiles safe.\n- **A clear \"don't do this\" list.** It is well reasoned.\n\nOverall, B is the more disciplined and grounded plan. But it mostly extends the current pipeline: persistence, rule help, a profile registry, and forecasting features that A also covers. B never makes a conceptual reframe or a network-effect insight on the level of A's two biggest ideas. Since the question is how far the best points go past the obvious, A wins.\n\nWINNER: A",
+  "cost_usd": 0.1020418,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

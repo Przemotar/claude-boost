@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "plain",
+  "reason": " B offers:**\n- B shares the same core spine as A: fingerprinted idempotent imports, transfer pairing, declarative bank formats, a rules-then-model cascade, `why`, and subscription and pace detection.\n- Its specifics are more directly buildable:\n  - A concrete profile TOML example, including native-ID dedupe.\n  - Handling of pending versus posted transactions.\n  - Corrections stored as overlays on immutable raw rows.\n  - A specific dependency-free classifier: character n-gram Naive Bayes.\n  - A confidence threshold for model predictions.\n  - A concrete review UI with \"accept + create rule\".\n  - An auto-categorisation percentage as the success metric.\n  - scikit-learn kept behind an optional `[ml]` extra.\n  - A \"Phase 0\" golden-file test corpus before refactoring.\n  - Import summaries and `verify` as defences against dedupe bugs.\n  - Spotting a future co-maintainer through repeat profile contributors.\n  - Three concrete first-week actions.\n- B explicitly reasons about what to refuse: open banking, telemetry and cloud sync, each with reasons tied to a solo, local-only project. That judgment is itself actionable value.\n- B is honest that it hasn't seen the code.\n\nA wins on breadth of vision. B wins on points the user can actually execute, given who they are. B is still meaningfully ambitious, turning a stateless script into a learning ledger with a community-owned format ecosystem. Since the comparison counts usable, situation-specific substance, B delivers more of it.\n\nWINNER: B",
+  "cost_usd": 0.1265778,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "command": "wow-boost",
+  "subject": "W3-slow-nightly-job",
+  "arm": "plain",
+  "rep": 1,
+  "result": "# Why the nightly job got slow: a migration dropped an index that the dedupe step used\n\n## What changed\n\nThe job went from about 15 minutes to about 50 minutes. The jump happened overnight, right after this deploy:\n\n```\netl.log:26  2026-11-05 14:12:03 deploy release=2026.11.5 migrations=[0042_drop_unused_indexes]\n```\n\nBreaking the runs down by step shows where the time went:\n\n| Step | Before (Nov 1–5) | After (Nov 6–14) |\n|---|---|---|\n| load | 4–6 min | 4–6 min (unchanged) |\n| **dedupe** | **4 min, flat** | **28 → 38 min, still climbing** |\n| report | 6 min | 6 min (unchanged) |\n| total | 14–16 min | 38 → 50 min |\n\nOnly `dedupe` changed. `load` and `report` are exactly as they were, so this isn't general database load, a slower host or a bigger input. The problem is in one query.\n\n## The cause\n\n`migrations/0042_drop_unused_indexes.sql:4` drops this index:\n\n```sql\nDROP INDEX IF EXISTS idx_events_user_created;\n```\n\nThe dedupe step (`etl/dedupe.sql:2-6`) joins `events` to itself on exactly the columns that index covered:\n\n```sql\nDELETE FROM events e\nUSING events d\nWHERE e.user_id = d.user_id\n  AND e.created = d.created\n  AND e.id > d.id;\n```\n\nWith an index on `(user_id, created)`, Postgres can find matching rows through the index, either with an index-driven merge join or a nested loop that looks up each row. Without it, the planner has to scan the whole table and either hash it or sort it on `(user_id, created)` on every run. That fits the numbers: dedupe went from 4 to 28 minutes on the first night after the deploy, while the row count only went up about 2% (1,324,895 → 1,351,392).\n\n## Why it keeps getting worse\n\nBefore the deploy, dedupe stayed at 4 minutes while input grew about 8% (1.224M → 1.325M rows). Index lookups barely notice that kind of growth.\n\nSince the deploy, rows grew about 17% (1.351M → 1.583M) but dedupe time grew about 36% (28 → 38 min). Time is rising faster than the data. That usually means the hash or sort has outgrown `work_mem` and is spilling to disk, or the plan is a sort, whose cost rises faster than the row count. Either way, it will keep getting worse each night, because the table grows about 2% a day.\n\n## Why the index looked \"unused\"\n\nThe migration's comment says the indexes were picked by \"low usage according to `pg_stat_user_indexes` (last 7 days).\" That check is easy to get wrong for batch jobs. If dedupe used the index as one ordered scan per run, `idx_scan` would only go up about once a night, around 7 over the window. Next to indexes used by application traffic, that looks dead, even though one nightly query depended on it. This part is my inference: I can't see the stats you actually used or the old query plan.\n\n## Recommended fix\n\n1. **Recreate the index without locking the table:**\n   ```sql\n   CREATE INDEX CONCURRENTLY idx_events_user_created\n       ON events (user_id, created);\n   ```\n   Check your schema history or an old dump for the original definition first. I only know the name, and `(user_id, created)` is a guess based on it. Adding `id` as a third column, `(user_id, created, id)`, would also cover the `e.id > d.id` condition. This has to be a new forward migration, because 0042 has already run. Don't put it in a transaction, since `CONCURRENTLY` can't run inside one.\n\n2. **Check the plan before the next run:**\n   ```sql\n   EXPLAIN (ANALYZE, BUFFERS) <the dedupe SELECT equivalent>;\n   ```\n   Or run `EXPLAIN` without `ANALYZE` on the `DELETE` itself so nothing is deleted. You should see the index being used, and no disk sort or hash batches above 1.\n\n3. **Look at `idx_events_session` as well.** The same migration dropped it. Nothing in this log points to it, but it was chosen by the same flawed check. Search the other batch jobs and reports for queries filtering on `session` before deciding to leave it dropped.\n\n## Optional: make dedupe sturdier\n\nThe self-join `DELETE ... USING` has a second weakness. If a `(user_id, created)` group has *k* duplicates, the join produces about *k²/2* row pairs. A version that keeps the lowest `id` per group avoids that, and the same index helps it:\n\n```sql\nDELETE FROM events e\nWHERE EXISTS (\n  SELECT 1 FROM events d\n  WHERE d.user_id = e.user_id\n    AND d.created = e.created\n    AND d.id < e.id\n);\n```\n\nIf duplicates aren't supposed to exist at all, a unique constraint (or `INSERT ... ON CONFLICT DO NOTHING` in the load step) would prevent them, and the dedupe step could go away.\n\n## Preventing a repeat\n\n- **Index-drop migrations:** make the usage window longer than your slowest job's schedule (weekly or monthly jobs too). Also search `pg_stat_statements` and the ETL SQL for the indexed columns, and don't rely on `idx_scan` counts alone.\n- **Alert on step duration:** a 7× jump in one step should page someone the next morning. Here it went unnoticed for over a week.\n- **Logging:** the `report` and `done` lines have no time of day (e.g. `etl.log:4`, `etl.log:5`), which makes timing harder to line up. It's worth fixing in the job's logger.\n\n## What I couldn't check\n\nI only had the log and the two SQL files. I couldn't connect to the database, see the real query plans before and after, or read the original index definition. The timing and the overlap between the index columns and the join columns make this cause very likely, but it's still an inference. Running `EXPLAIN` before and after recreating the index will confirm it.",
+  "cost_usd": 0.1079828,
+  "duration_ms": 43386,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 4876,
+    "cache_read_input_tokens": 14654,
+    "output_tokens": 3301,
+    "output_tokens_details": {
+      "thinking_tokens": 941
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4876,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2980,
+        "cache_read_input_tokens": 5761,
+        "cache_creation_input_tokens": 2338,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2338
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "exit_code": 0
+}

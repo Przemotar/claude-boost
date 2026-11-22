@@ -1,0 +1,38 @@
+{
+  "order": "cmd-first",
+  "picks": {
+    "M1-docs-generator|1": {
+      "value": "plain",
+      "depth": "cmd"
+    },
+    "M1-docs-generator|2": {
+      "value": "plain",
+      "depth": "cmd"
+    },
+    "M2-budget-cli|1": {
+      "value": "plain",
+      "depth": "cmd"
+    },
+    "M2-budget-cli|2": {
+      "value": "plain",
+      "depth": "cmd"
+    },
+    "M3-issue-summariser|1": {
+      "value": "plain",
+      "depth": "cmd"
+    },
+    "M3-issue-summariser|2": {
+      "value": "plain",
+      "depth": "cmd"
+    }
+  },
+  "usage": {
+    "input_tokens": 50953,
+    "output_tokens": 22617,
+    "thinking_tokens": 19598,
+    "cache_read_tokens": 98813,
+    "total_tokens": 73570
+  },
+  "status": "SUCCESS",
+  "response": "lue:** Answer B is decisively stronger on Value for one maintainer of a free open-source browser extension. It identifies immediately actionable, GitHub-specific gaps and keeps everything **serverless**: catching **GitHub's collapsed-middle DOM bug** (\"Load more… N hidden items\") and moving to paginated GraphQL with timeline events, `author_association`, and minimised-comment filtering; threat-modeling **prompt injection** in public comments (including `storage.sync` vs `storage.local` key safety and same-repo link restrictions); separating **PR vs Issue schemas**; deterministic verbatim-quote verification; IndexedDB \"since you last looked\" deltas and watched threads; a single OpenAI-compatible adapter; and choosing a **GitHub Action** (running on the repo's CI with the repo's own key, preserving maintainer edits) rather than a hosted GitHub App. Answer A assumes \"unlimited resources\" to operate a hosted shared index of the top 10,000 repos, a GitHub App, 6 platform adapters, a foundation, and a paid enterprise tier.\n- **Depth:** While Answer B has strong technical and security depth (DOM truncation blind spot, adversarial threat model, serverless Action preserving human edits), Answer A goes further past the obvious on systemic mechanisms and new option classes: diagnosing the **self-reinforcing mega-thread loop** (missing state causes \"+1 / re-asked\" comments, which lengthen the thread) and targeting **write-side compose-box intervention** (\"the most valuable comment is one that never gets posted\") as both a burnout cure and maintainer distribution lever; **lockfile/environment-aware \"Does this affect me?\" diagnosis** and an OS×version **reproduction matrix**; **1-click participant contestability** to address the reputational risk of public misattribution; a **cross-repo upstream/downstream root-cause graph**; closing the loop into **docs PRs, release notes, and ADRs**; and an open Thread State spec / MCP API for coding agents.\n\nPAIR 5: VALUE=B DEPTH=A\n\n---\n\n### Pair 6 (`threadlight`)\n\n- **Value:** Answer B is clearly higher Value for one part-time maintainer of a free extension. Every piece stays serverless and maintainable: fixing the collapsed-middle DOM scraping flaw via the GitHub API and timeline events, extracting a shared **`@threadlight/core`** package so Chrome, Firefox, and the Action don't multiply maintenance, mechanical verbatim-quote verification, per-chunk caching by comment ID range, a serverless **`threadlight-action`** with write-access gating on `/threadlight` commands (preventing API-budget abuse) and `@mention` escaping, stripping hidden HTML comments/`<details>` against prompt injection, preventing extension XSS with GitHub host permissions, distinguishing *decided* vs *proposed* vs *discussed* in the schema and evals, and explicitly rejecting a hosted summary cache. Answer A relies on \"unlimited resources\" and hires to run a hosted public cache, `threadlight.dev` pages, webhook-driven GitHub App, cross-repo clustering, fine-tuned local classifiers, and GitLab/Discourse/LKML adapters.\n- **Depth:** Ignoring feasibility, Answer A goes further past the obvious. Its **\"computed, not generated\" architecture** (local per-comment typed classification -> deterministic code aggregation of confirmation/refutation tallies and version applicability -> LLM prose only at the edges with entailment checks) structurally eliminates whole classes of hallucination rather than only filtering them post-hoc. It also surfaces the write-side feedback loop (\"comments that didn't need to be written\"), the **Argument Map deliberately omitting vote counts** to neutralize brigading and sockpuppeting, the **Workaround Ledger** tracking environment-specific confirmations/refutations and obsolescence, cross-repo root-cause clustering, **ThreadBench**, and a crisp **falsifying weekend test** (hand-labeling 50 threads for >50% redundancy to determine whether the write path or summarization is the true product).\n\nPAIR 6: VALUE=B DEPTH=A\n"
+}

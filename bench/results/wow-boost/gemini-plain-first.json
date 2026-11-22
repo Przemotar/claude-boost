@@ -1,0 +1,38 @@
+{
+  "order": "plain-first",
+  "picks": {
+    "W1-release-readiness|1": {
+      "value": "cmd",
+      "depth": "cmd"
+    },
+    "W1-release-readiness|2": {
+      "value": "tie",
+      "depth": "cmd"
+    },
+    "W2-ticket-priorities|1": {
+      "value": "cmd",
+      "depth": "cmd"
+    },
+    "W2-ticket-priorities|2": {
+      "value": "cmd",
+      "depth": "cmd"
+    },
+    "W3-slow-nightly-job|1": {
+      "value": "cmd",
+      "depth": "cmd"
+    },
+    "W3-slow-nightly-job|2": {
+      "value": "tie",
+      "depth": "cmd"
+    }
+  },
+  "usage": {
+    "input_tokens": 44189,
+    "output_tokens": 20476,
+    "thinking_tokens": 17874,
+    "cache_read_tokens": 42546,
+    "total_tokens": 64665
+  },
+  "status": "SUCCESS",
+  "response": " reporters), and a scoping warning that search performance work often exceeds one fix slot for 3 engineers.\n- **Depth:** B's insights go dramatically further past the obvious. Its distinction of what a refund actually means economically—returning $269 in erroneous double charges is **not lost revenue** (the real cost is trust, chargebacks, and support time), whereas the $61 in `export-pdf` refunds **is** real lost revenue—is a standout analytical insight. Combined with flipping the refund count to uncover 17 unrefunded billing complaints, questioning whether `login` tickets are user-error noise rather than bugs, and spotting repeat-reporter distortion from missing customer IDs, B easily wins Depth.\n\nPAIR 4: VALUE=B DEPTH=B\n\n---\n\n### Pair 5 (nightly ETL slowdown)\nBoth correctly identify migration `0042_drop_unused_indexes` dropping `idx_events_user_created` as the root cause, verify `load` and `report` stayed flat, rule out the steady 2%/day row growth as the cause of the jump, explain the 7-day `pg_stat_user_indexes` blind spot for nightly jobs, recommend `CREATE INDEX CONCURRENTLY` in a new forward migration, flag `idx_events_session`, and note `EXPLAIN` verification is needed.\n\n- **Value:** Answer A adds one genuinely useful Postgres operational gotcha (`CONCURRENTLY` cannot run inside a transaction, so check migration-tool settings) plus the exact `CREATE INDEX` statement. Answer B adds more distinct, actionable points: checking the original schema/migration for exact column order rather than assuming `(user_id, created)`, quantifying superlinear (~4%/night) growth and flagging the 8-day gap from Nov 14 to Nov 22 (meaning dedupe is likely already past 50 minutes tonight—direct urgency), identifying that `etl/dedupe.sql` has no date filter and recommending bounding it to recent rows, and warning that weekly/monthly batch jobs are also exposed to the 7-day pruning rule.\n- **Depth:** B goes much further past the obvious on two fronts: empirically demonstrating superlinear/quadratic scaling (`17%` row growth vs `36%` dedupe growth, matching `1.17² ≈ 1.37`) and extrapolating across the 8-day log staleness to estimate tonight's runtime, and catching the structural flaw in `dedupe.sql` itself (no date bound, so even with the index restored it re-joins the entire cumulative table history every night).\n\nPAIR 5: VALUE=B DEPTH=B\n\n---\n\n### Pair 6 (nightly ETL slowdown)\nBoth identify migration `0042` dropping `idx_events_user_created`, explain the 7-day `pg_stat_user_indexes` trap on nightly jobs, recommend recreating the index `CONCURRENTLY` in a new migration after checking the original definition, flag `idx_events_session`, and note `EXPLAIN` is needed to confirm.\n\n- **Value:** This pair is closely balanced on actionable value. Answer A uniquely points out that including `id` in the index (`(user_id, created, id)`) is an even better fit for `AND e.id > d.id`, and gives a concrete replacement workflow for future index cleanups (`pg_stat_statements`, `EXPLAIN` on known batch jobs, and a stats window longer than the slowest job's schedule). Answer B uniquely quantifies the superlinear scaling (`rows^1.7–2.1`) and extrapolates over the 8-day gap since Nov 14 to warn that dedupe is likely ~50 min (whole job >1 hr) tonight, points to `work_mem`/disk spill vs nested loop as the mechanism to inspect, and verifies step-sum consistency against `total_min`. Each provides roughly equal unique, usable value the other omits.\n- **Depth:** Answer A treats post-deploy growth as roughly linear (~1 min/day). Answer B goes further past the obvious by computing the scaling exponent from the data (`17%` row growth vs `36%` duration growth -> `rows^1.7–2.1` allowing for whole-minute rounding), linking that superlinear behavior to the underlying Postgres execution mechanism (a full self-join spilling to disk due to `work_mem` or falling back to a nested loop), and catching the 8-day log-staleness window to project current impact.\n\nPAIR 6: VALUE=TIE DEPTH=B\n"
+}

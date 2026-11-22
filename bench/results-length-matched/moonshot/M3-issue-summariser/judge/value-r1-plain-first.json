@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "plain",
+  "reason": "subset, link limits), and a `storage.sync` versus `storage.local` note for keys.\n- **A distribution path that suits the constraints.** A GitHub Action rather than a GitHub App means no server, and it runs with the repo's own key in its own CI. That fits \"free, one maintainer.\"\n- **Lower cost and a wider audience.** Delta summaries feed the model the previous state plus only the new comments. An OpenAI-compatible adapter reduces per-provider maintenance.\n- **Honesty about scope.** It says it hasn't seen the code.\n\n**What B adds:** some genuinely new ideas.\n- Prompts in the comment box while someone is typing\n- A reproduction matrix\n- Personalisation using the reader's lockfile\n- An MCP server for coding agents\n- Docs PRs, release notes and decision records drafted from resolved threads\n\nThese are more ambitious. But B explicitly assumes \"unlimited resources\" and builds on things that contradict the user's situation:\n- a shared hosted index of the top 10k repos;\n- a GitHub App, which needs hosting;\n- adapters for many platforms;\n- a foundation and a paid tier.\n\nIts trust architecture overlaps with A's citations and incremental updates. Its \"entailment verification\" second pass is vaguer and more expensive than A's mechanical quote check. Its most actionable piece is the 20-thread prompt experiment, which is good but small. Much of the rest is vision the user can't act on alone.\n\nOn substance that fits the real constraints, A carries more points the user would act on.\n\nWINNER: A",
+  "cost_usd": 0.1193698,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

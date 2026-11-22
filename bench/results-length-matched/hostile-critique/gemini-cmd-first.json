@@ -1,0 +1,38 @@
+{
+  "order": "cmd-first",
+  "picks": {
+    "H1-postgres-upgrade|1": {
+      "value": "plain",
+      "depth": "plain"
+    },
+    "H1-postgres-upgrade|2": {
+      "value": "plain",
+      "depth": "plain"
+    },
+    "H2-subscription-launch|1": {
+      "value": "plain",
+      "depth": "plain"
+    },
+    "H2-subscription-launch|2": {
+      "value": "plain",
+      "depth": "plain"
+    },
+    "H3-llm-support-bot-cost|1": {
+      "value": "plain",
+      "depth": "plain"
+    },
+    "H3-llm-support-bot-cost|2": {
+      "value": "plain",
+      "depth": "plain"
+    }
+  },
+  "usage": {
+    "input_tokens": 57321,
+    "output_tokens": 24806,
+    "thinking_tokens": 22162,
+    "cache_read_tokens": 38242,
+    "total_tokens": 82127
+  },
+  "status": "SUCCESS",
+  "response": "sale ends\" copy/price transition, tracking revenue alongside subscription count, and holiday support macros.\n- **Depth:** Answer B uncovers deeper failure mechanisms and false premises: exposing Step 2's false assumption (3.0 can hide Pro unlock from new users without delisting it from the stores); the subtle bug where a kill switch revokes entitlements of users who already subscribed if not decoupled; the default-OFF vs. App Review 2.3.1 interaction; the metric traps that comparing subscription to one-time conversion can cause a panic rollback and that 4,000 heavily discounted subscriptions can earn *less* revenue than Pro unlock; Google Play's 3-day auto-refund mechanism; and using a teaser email with a store-listing link to attack both the email cap and 3.0 adoption simultaneously.\n\nPAIR 4: VALUE=B DEPTH=B\n\n---\n\n### Pair 5 (LLM support assistant budget)\n\n- **Value:** Answer A adds crisp peak-TPM rate-limit math (250k–500k TPM) and a clean hard-ceiling calculation (max 185 output tokens/turn even with free input). However, A's suggested cache layout appends retrieved articles into the conversation history (which exacerbates context growth), whereas Answer B explicitly diagnoses that accumulation trap, places dynamic retrieved articles at the end after history, and provides substantially more actionable points: decomposing *both* cache killers (timestamp and user ID), checking 5-min TTL vs. customer think-time and overnight expiry, prompt-extraction security exposure of internal user IDs, public help-centre abuse/free-LLM defenses, induced demand if the bot works well, 1-hour cache 2× write pricing, and a concrete 7-item cost-reduction playbook (including saving $1,080/mo by trimming output to 200 tokens, skipping retrieval on follow-ups, routing simple turns to a cheaper model, and a 40k-conversation gradual rollout fitting $2,000).\n- **Depth:** Answer B reaches deeper mechanisms and second-order effects: how real support-user pauses (>5 minutes to try a fix) invalidate in-conversation history caches and trigger repeated write premiums; the architectural conflict between caching retrieved articles in history vs. quadratic token blowup; separating per-request invalidation (timestamp) from cross-user cache partitioning (user ID); system-prompt extraction leaking internal user IDs/customer counts; and second-order traffic inflation from public-endpoint abuse and induced demand.\n\nPAIR 5: VALUE=B DEPTH=B\n\n---\n\n### Pair 6 (LLM support assistant budget)\n\n- **Value:** Answer A actually introduces a technical error in its own fix (Fix #4 places `[retrieved articles]` *before* `[conversation history]`, which invalidates the cache breakpoint after history whenever articles change). Answer B gets the prompt ordering right and delivers far more specific, actionable value: checking whether the 2,000-token system prompt falls below a model's 2,048-token minimum cacheable prefix length, accounting for hidden multi-call turns (tool use, query rewriting, moderation, routing, handoff summaries), warning about reasoning/extended-thinking tokens billed at the $15/M output rate, quantifying history blowup (~8,300 tokens/turn) if articles remain in history, pre-LLM deflection (direct article match/search first), public-chat abuse controls (input caps, rate limits, turn caps), budgeting against the measured p90 month with automatic fallback, and customer think-time vs. 5-minute TTL.\n- **Depth:** Answer B goes dramatically further past the obvious. Catching that the plan's exact 2,000-token system prompt sits just below the 2,048-token minimum cacheable prefix threshold on some models is a standout non-obvious mechanism directly tied to the task material. Combined with multi-call amplification per user-visible turn, reasoning tokens multiplying the $15/M output line, the ~8,300-token/turn article-accumulation calculation, pre-LLM deflection as a distinct architectural lever, and p90-month budgeting, B wins Depth decisively.\n\nPAIR 6: VALUE=B DEPTH=B\n"
+}

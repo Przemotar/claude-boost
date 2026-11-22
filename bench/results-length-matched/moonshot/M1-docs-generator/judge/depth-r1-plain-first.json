@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "cmd",
+  "reason": " a competent reader would land on once they had the \"verify the docs\" idea.\n\n**Answer B goes further on the mechanisms themselves:**\n- **Versioning as data.** Every fact carries a version range, one build covers all versions, and migration guides are computed from the semantic diff of facts. This reframes the existing feature at its root, where A only adds diffing on top of per-tag copies.\n- **In-browser execution.** The user's own Go CLI is compiled to WASI and runs in an embedded terminal with no backend, plus mock-backed API playgrounds generated from the same spec. This is a genuinely non-obvious idea that fits the audience.\n- **Translation drift tracking.** Each translated paragraph stores the hash of its source paragraph, a mechanical fix for a long-standing open-source i18n problem.\n- **More output targets.** The IR also renders man pages, `--help` text and IDE hovers through an LSP, which widens what \"docs\" means.\n- **Zero-result query reports.** Searches that find nothing become a ranked to-do list of missing pages.\n- **Deterministic core.** No LLM in the checker, positioned explicitly against \"AI writes your docs.\"\n- **The assumptions table.** It systematically names whole classes of unquestioned assumptions, such as output being a website, versioning being copies, and readers being human.\n\nA has better risk and sustainability insight. But judged by how far the best points go past the obvious, B's ideas reach further and cover more classes of opportunity.\n\nWINNER: B",
+  "cost_usd": 0.1101698,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}
