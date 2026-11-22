@@ -1,6 +1,6 @@
 # claude-boost
 
-**Nine slash commands for [Claude Code](https://claude.com/claude-code) that make the model do the deep, structured
+**Eight slash commands for [Claude Code](https://claude.com/claude-code) that make the model do the deep, structured
 work you would not think to ask for in a one-line prompt, benchmarked blind against what you would actually type.**
 
 You type two words; the model gets a full working method:
@@ -10,11 +10,11 @@ You type two words; the model gets a full working method:
 - **`/boost:wow-boost <question>`** turns a rough question into a full brief (goal, constraints, what to measure
   first, honesty tags), shows it to you, measures the facts from your files, then answers.
 - **`/boost:moonshot`** asks for the most ambitious version of the thing: unlimited resources, twelve months.
-- Six more for the rest of a project's life: a moonshot that keeps your settled decisions, the 10x alternative, the
-  leanest build of a chosen plan, the whole classes of risk you are not asking about, what a finished thing is
-  missing, and `which` to pick the right one. [All nine below.](#the-commands)
+- Five more for the rest of a project's life: a moonshot that keeps your settled decisions, the 10x alternative,
+  the leanest build of a chosen plan, the whole classes of risk you are not asking about, and `which` to pick the
+  right one. [All eight below.](#the-commands)
 
-Only `which` is loaded into the model's context; the other eight cost nothing until you type them.
+Only `which` is loaded into the model's context; the other seven cost nothing until you type them.
 
 **Do they actually help?** In blind tests against the plain sentence you would otherwise type ("Critique this plan
 before I accept it"), the three commands above won on public subjects that anyone can rerun from [`bench/`](bench/),
@@ -112,7 +112,7 @@ repeat it with `python bench/run.py run`.
 | moonshot | 6-0-0, 6-0-0 | 3-1-2, 6-0-0 | |
 | wow-boost | 4-0-2, 6-0-0 | 4-0-2, 6-0-0 | both arms found all 5 hidden facts |
 
-An earlier round on the author's own projects (in Polish) measured all nine; its results are in the table under
+An earlier round on the author's own projects (in Polish) measured all of them; its results are in the table under
 [The commands](#the-commands) and in [BENCHMARKS.md](BENCHMARKS.md).
 
 ## Why they help
@@ -145,11 +145,12 @@ these numbers as a direction, not a law.
 | [`/boost:game-changer`](plugins/boost/skills/game-changer/SKILL.md) | after building something significant, or before ratifying a design: is there a 10x better alternative | **tie** (value 4-1-1, depth 5-0-1) |
 | [`/boost:distill`](plugins/boost/skills/distill/SKILL.md) | a chosen plan about to be built: the leanest way to build each function, at most 3 cards to defer or cut | **tie** (value 5-1-0, depth 1-2-3) |
 | [`/boost:unknown-unknowns`](plugins/boost/skills/unknown-unknowns/SKILL.md) `<agent or goal>` | whole classes of mechanism, approach or risk you are not asking about | **tie** (value 4-1-1, depth 0-3-3) |
-| [`/boost:gap-analysis`](plugins/boost/skills/gap-analysis/SKILL.md) `<target>` | something already built: what does it fundamentally miss | **is** the plain sentence: a five-lens procedure lost to it 7 of 8 pairs |
 | [`/boost:which`](plugins/boost/skills/which/SKILL.md) | you are not sure which command fits the moment | as good as asking plainly (24 of 24 right picks) |
 
 The ties come from the earlier round on the author's private projects (6 pairs each, in Polish); they win more value
-pairs than they lose but miss the rule. Two commands do more than answer: `wow-boost` shows you its brief, may hand
+pairs than they lose but miss the rule. A ninth command, gap-analysis, was removed in 1.1.0: its five-lens review lost
+7 of 8 pairs to the plain sentence "What is this missing?", and a command that is a plain sentence adds nothing over
+typing it. Just ask that. Two commands do more than answer: `wow-boost` shows you its brief, may hand
 wide measuring to one subagent, and writes its full report to a file (for example `reports/<date>-<slug>.md`);
 `unknown-unknowns` gives a ranked top 5, asks you 3-4 questions, and gives its 3 breakthroughs after you answer.
 

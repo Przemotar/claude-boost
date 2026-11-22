@@ -109,7 +109,7 @@ pairs cannot prove much), not part of the rule.
 | Command | What happened | Shipped text |
 |---|---|---|
 | hostile-critique | the first text lost (value 2-3-1, depth 2-4-0). A rewrite that asks for a ready fix per flaw and checks every number by arithmetic then **beat** the plain ask: value 7-1-0 (p 0.07), depth 5-3-0, ground truth 31 vs 28 of 32 points (2 known flaws per subject, graded yes 2 / partly 1 / no 0 for each of 8 answers: 1 item better, 1 worse, 6 the same) | the rewrite |
-| gap-analysis | a five-lens procedure tied (value 1-1-4) and then lost to the plain sentence on new subjects: value 0-7-1 (p 0.016), depth 0-8-0 (p 0.008); ground truth 37 vs 40 of 40 points against it | the plain sentence itself |
+| gap-analysis | a five-lens procedure tied (value 1-1-4) and then lost to the plain sentence on new subjects: value 0-7-1 (p 0.016), depth 0-8-0 (p 0.008); ground truth 37 vs 40 of 40 points against it. The command shipped as that sentence in 1.0.0 and was removed in 1.1.0 | the plain sentence itself |
 | unknown-unknowns | a shorter rewrite capped at 900 words lost to the plain ask: value 0-8-0, depth 0-6-2 | the original, longer text |
 
 **Why the ties ship.** Each wins more value pairs than it loses, so they are close calls on a strict rule rather than
@@ -197,7 +197,6 @@ Median per answer, command vs plain, same model and effort.
 | game-changer | 86 vs 68 | 7,748 vs 5,803 | 5,544 vs 5,490 |
 | unknown-unknowns | 231 vs 107 | 22,932 vs 9,726 | 19,950 vs 6,836 |
 | hostile-critique (shipped text, re-measure round) | 149 vs 89 | 14,089 vs 8,231 | 11,943 vs 6,345 |
-| gap-analysis | the shipped text is the plain ask itself | | |
 | distill | 94 vs 55 | 8,756 vs 4,781 | 6,706 vs 4,122 |
 | which | 11 vs 11 | 514 vs 566 | 726 vs 816 |
 
@@ -219,7 +218,7 @@ Median per answer, command vs plain, same model and effort.
   (gap-analysis, hostile-critique, game-changer), which ship here in English translation; both moonshot commands ship
   lightly reworded. hostile-critique and moonshot were re-measured as they ship (see the re-measure above), and so
   was wow-boost; game-changer's translation and moonshot-grounded's rewording were not.
-  gap-analysis ships the plain sentence itself. The other commands changed only pronouns ("the owner" became "the
+  gap-analysis was removed in 1.1.0. The other commands changed only pronouns ("the owner" became "the
   user").
 - **Private subjects.** The main round's subjects are one person's real projects, so its raw answers are not
   published; the re-measure's subjects, answers and judge readings are all in `bench/`.
