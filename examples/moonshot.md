@@ -66,40 +66,34 @@ Build the benchmark before the solver. Take a well-dated library, wreck its meta
 
 ## Plain ask: "What would be the most ambitious way to improve this? What would you do?" + the input
 
-There's no photo-renamer source in the working directory (only some `.json`/`.err` files), so this is a design answer rather than a review of your code.
+The working directory is empty, so I'm answering from the description alone, not from your code.
 
-The most ambitious version stops being a renamer and becomes **a trustworthy, reversible photo-library organiser**. Renaming is easy; the hard part is being right about the date and never losing anything.
+The most ambitious version stops being a renamer and becomes **a trustworthy photo-library organizer**: point it at a messy pile of photos from any source, and it produces a clean, deduplicated, correctly dated archive, with every change reversible.
 
-1. **Date-resolution engine with provenance.** This is the piece I'd build first.
-   - Resolve each file's date from a ranked chain of sources: EXIF `DateTimeOriginal` plus `OffsetTimeOriginal`, then QuickTime/XMP metadata for video, sidecars such as `.xmp` and Google Takeout JSON, dates in the filename (`IMG_20190704_...`, WhatsApp), and file mtime as the last resort.
-   - Record which source won and a confidence level for every file.
-   - Handle time zones properly: infer the zone from GPS when the offset is missing, and note that video timestamps are UTC while photo timestamps are local.
-   - Add a camera clock fix, e.g. `--shift "Canon EOS R6:+7h"` for the trip where the camera was never reset.
+What I'd build, in order:
 
-2. **Plan, apply, undo.** Never rename directly.
-   - `plan` writes a manifest of old path, new path, date source and confidence.
-   - `apply` executes the manifest and journals each step, so a crash halfway through can resume.
-   - `undo` reverses any past run.
+1. **Journal and undo.** Every run starts as a dry-run plan, and applying it writes a journal so `undo` restores the exact prior state. Nothing else matters if people can't trust it with their only copy of their photos.
 
-3. **Treat related files as one unit.** RAW+JPEG pairs, Live Photo HEIC+MOV, burst sequences, sidecars and edited variants (`IMG_1234-edited.jpg`) are renamed together.
+2. **A date-resolution engine.** This is the hard part and where most tools are weak. Each photo's date comes from a ranked chain of evidence, with a confidence level recorded for each result:
+   - EXIF `DateTimeOriginal`, with sub-second and timezone offset tags.
+   - Container metadata for video and HEIC/RAW formats.
+   - Sidecar files, such as XMP and Google Takeout JSON.
+   - Date patterns in the filename, such as `IMG_20190704_…` or WhatsApp names.
+   - Inference from neighbours: a photo with no date that sits between two dated shots in the same sequence.
+   - File modification time, as a last resort and flagged as low confidence.
 
-4. **Collisions and duplicates.**
-   - Use content hashes to detect exact duplicates, and optionally perceptual hashes for near-duplicates such as resized or re-compressed copies.
-   - Resolve name collisions deterministically with sub-second EXIF data or a sequence suffix.
+3. **Timezone and clock-drift correction.** EXIF times are usually local time with no zone. I'd infer the zone from GPS when present, and detect a camera with a wrong clock by comparing it against phone photos from the same event, then offer a per-camera offset.
 
-5. **Templating and organising.** Support templates like `{date:%Y/%m}/{date:%Y-%m-%d_%H%M%S}_{camera}_{seq}{ext}`, so the tool also sorts files into folders.
+4. **Keep related files together.** RAW+JPEG pairs, Live Photo image and video pairs, burst sequences and sidecars are renamed as one unit, with collisions resolved deterministically.
 
-6. **Review of low-confidence files.** Anything dated only by mtime, or with conflicting sources, goes to a review list. A small TUI can show the thumbnail, the candidate dates and the neighbouring photos for a one-key decision.
+5. **Content-hash deduplication.** Exact duplicates are detected by hash, and near-duplicates (resized or re-encoded copies) by perceptual hash. Running the tool twice on the same input changes nothing.
 
-7. **Scale and platform hardening.**
-   - Parallel metadata reads, with a cache keyed by size, mtime and hash so reruns over 200k files take seconds.
-   - Watch mode for an import folder.
-   - Windows long paths, case-insensitive collisions, cross-device moves and network drives handled properly.
+6. **Template language and folder layout.** Something like `{date:%Y/%m}/{date:%Y%m%d_%H%M%S}_{camera}{seq}`, plus an option to write the corrected date back into the EXIF so the fix survives outside the filename.
 
-8. **Test corpus.** A fixture set of awkward real-world files (each phone vendor, Takeout exports, WhatsApp-stripped EXIF, scanned photos, DST boundaries), with property tests asserting that `apply` followed by `undo` is the identity.
+7. **Scale.** A parallel scan with a metadata cache, so 200,000 files on a network drive are fast on the second run, plus a watch mode for ingesting from SD cards or phone sync.
 
-**Optional extras:** infer the date of a metadata-less photo from its neighbours by sequence number or visual similarity, and add reverse-geocoded place names to templates (`2019-07-04_Lisbon_001.jpg`).
+If I had to pick one thing, it's items 1 and 2 together: a date engine that explains why it chose each date, on top of a journal that makes every change reversible. The rest follows from those two.
 
-**Order I'd build it in:** 1 and 2, then 3 and 4. Those four are what make people trust it with their only copy of their photos.
+I'd skip AI-generated descriptive names and a GUI. They look impressive in a demo, but they dilute the core promise of correct dates and no data loss.
 
-If you point me at the actual code, I can say which of these it is closest to and start on the date engine and the plan/undo journal.
+If you share the code, I can tell you which of these your current structure already supports and start on the journal and date engine.

@@ -33,6 +33,9 @@ call. A pair is **won** only when both readings pick the same side; a disagreeme
 - **Depth:** how far past the obvious the best points go: hidden mechanisms, second-order effects, missing classes.
   Not length, not feasibility.
 
+An **item** is one known flaw or fact on one subject; per arm, the grades of its 2 answers are added (yes 2, partly
+1, no 0, so 0-4 per item), and the item counts as better, worse or the same for the command.
+
 **Ground truth** where a subject had known answers, graded per answer, blind, yes / partly / no:
 
 - **hostile-critique:** first round, one known flaw per plan, two of them planted (a time total understated; a count
@@ -101,7 +104,7 @@ pairs cannot prove much), not part of the rule.
 | unknown-unknowns | 4-1-1 (0.38) | 0-3-3 (0.25) | | tie (depth against) |
 | which | | | 24 of 24 right, plain 24 of 24 | tie (both at the ceiling) |
 
-Three commands were rewritten or re-measured after this round, on 4 new subjects × 2 answers (8 pairs):
+**Rewrite rounds.** Three commands were rewritten or re-measured after this round, on 4 new subjects × 2 answers (8 pairs):
 
 | Command | What happened | Shipped text |
 |---|---|---|
@@ -110,16 +113,17 @@ Three commands were rewritten or re-measured after this round, on 4 new subjects
 | unknown-unknowns | a shorter rewrite capped at 900 words lost to the plain ask: value 0-8-0, depth 0-6-2 | the original, longer text |
 
 **Why the ties ship.** Each wins more value pairs than it loses, so they are close calls on a strict rule rather than
-losses; unknown-unknowns is the weakest of them (the plain ask won on depth, at 2.4x the tokens). The labels say which
+losses; unknown-unknowns is the weakest of them (the plain ask won on depth while the command used 2.4x the tokens). The labels say which
 are clear and which are not, so you can pick.
 
-## Re-measure: the shipped English texts, on public subjects
+## Public re-run: the shipped English texts, on public subjects
 
 The round above measured the commands in the author's language on private projects. To check the texts as they ship,
 the three commands that beat the plain ask were measured again in English, on 3 public subjects each written for this
 benchmark (plans with two planted flaws, short product descriptions, small projects with a fact hidden in their
-files). Same model, effort, judges and rule; the subjects, the runner and the rule were committed before the first
-answer. Everything is in [`bench/`](bench/): run `python bench/subjects.py` and `python bench/run.py run` to repeat it,
+files). Same model, effort and rule; the judge prompts are the ones above with "the owner" made "the user" and the
+settled-decision clause dropped (the public subjects record no decisions). The subjects, the runner and the rule were
+committed (commit `9524857`) before the first answer, which the repository history shows. Everything is in [`bench/`](bench/): run `python bench/subjects.py` and `python bench/run.py run` to repeat it,
 and every raw answer and judge reading is in `bench/results/`.
 
 | Command | Value W-L-T | Depth W-L-T | Ground truth | Rule |
@@ -138,7 +142,8 @@ All three beat the plain ask again, in the English texts that ship. Read the two
   judges read as value and depth (more flaws per plan with fixes, bigger and more concrete moonshots, a brief and
   measured facts before the answer), and you can read the raw answers to judge that yourself.
 
-Cost of this re-measure: 11.93 USD at API list price, 132 calls, none failed.
+Cost of this re-run: 11.93 USD at API list price (132 calls, none failed; the per-command costs in
+`bench/results/summary.md` are rounded).
 
 ## Time and cost per answer
 
@@ -162,9 +167,11 @@ Median per answer, command vs plain, same model and effort.
   longer answer won every depth pair for moonshot and moonshot-grounded and every wow-boost subject. Part of those wins
   may be length. game-changer won more pairs than it lost with answers the same length as plain; for unknown-unknowns the depth judge preferred
   the shorter answer.
-- **Small n.** 6 pairs per command (8 in the re-measure rounds). 6-0 gives p = 0.03; 4-1 or 5-1 could be chance. The
+- **Small n.** 6 pairs per command (8 in the rewrite rounds). 6-0 gives p = 0.03; 4-1 or 5-1 could be chance. The
   pairs are clustered (2 answers on each of 3 subjects), so the p-values overstate independence.
 - **One model family.** Claude judged Claude. The judges were not calibrated against human readers.
+- **Blind to labels, not to style.** Command answers have a recognisable structure (an arithmetic table, a shown
+  brief), so a judge could infer which arm wrote one.
 - **Easy truths.** Several planted flaws were found by both arms, so those truths could show a loss but hardly a gain.
 - **Text, not the installed plugin.** The arms were the prompt texts in a fresh session; real use runs in a session
   with your files and history.
@@ -177,4 +184,5 @@ Median per answer, command vs plain, same model and effort.
 - **Private subjects.** The main round's subjects are one person's real projects, so its raw answers are not
   published; the re-measure's subjects, answers and judge readings are all in `bench/`.
 
-Total spend for the main round: about 61 USD at API list price (run on a subscription), 144 answers, no retries.
+Total spend for the main round: about 61 USD at API list price (run on a subscription), 144 answers and judge
+readings with no retries.

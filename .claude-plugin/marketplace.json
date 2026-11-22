@@ -5,7 +5,7 @@
     "url": "https://github.com/Przemotar"
   },
   "metadata": {
-    "description": "Nine slash commands for Claude Code that push a piece of work further, each measured against a plain one-sentence ask of the same intent."
+    "description": "Nine slash commands for Claude Code that push a piece of work further, benchmarked blind against a plain one-sentence ask of the same intent."
   },
   "plugins": [
     {

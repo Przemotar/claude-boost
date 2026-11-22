@@ -1,6 +1,6 @@
 ---
 name: unknown-unknowns
-description: "Six angles on the whole classes of mechanism an agent is missing, or of approach, resource or risk missing from how a goal is pursued (expert gap, inverted pre-mortem, clean room, unasked questions, unused capabilities or resources, questions for the user), then the top 5. Use when a new flagship model ships, the harness feels stale, or a goal needs this."
+description: "Six angles on the whole classes of mechanism an agent is missing, or of approach, resource or risk missing from how a goal is pursued (expert gap, inverted pre-mortem, clean room, unasked questions, unused capabilities or resources, questions for the user), then the top 5. Use when a new Claude model ships, your Claude Code setup feels stale, or a goal needs this."
 disable-model-invocation: true
 ---
 
@@ -21,7 +21,7 @@ the prompt below in these places and leave the rest as it is:
 
 I want the things I don't know how to ask about: whole classes of mechanism this agent is missing, not improvements to what it already has.
 
-MY GOAL with this agent: <the goal, e.g. "the agent runs my project so that I only ratify decisions">
+MY GOAL with this agent: <the goal, e.g. "the agent ships features while I only review">
 CONTEXT: <the agent's instructions, its system map, real usage data; the harder the evidence, the better>
 PLATFORM FACTS: <the current Claude Code feature list (subagents, hooks, skills, routines, worktrees, plan mode, MCP, …) with its version; blank = use your own knowledge and say it may be older than the version you run on>
 

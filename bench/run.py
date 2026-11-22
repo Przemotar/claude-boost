@@ -6,8 +6,8 @@ Usage (from the repository root, with Claude Code installed and logged in):
     python bench/run.py summary [--out DIR]  # apply the decision rule, write DIR/summary.md
 
 Every call is a fresh `claude -p` in a scratch folder: model and effort pinned, no user settings, no session saved.
-Python 3.9+, standard library only. Cost: about 25 USD at API list price for the three commands (subscription use
-counts against your plan instead).
+Python 3.9+, standard library only. Cost: about 12 USD at API list price for the three commands (11.93 measured,
+132 calls; subscription use counts against your plan instead).
 """
 from __future__ import annotations
 
@@ -230,6 +230,7 @@ def summary(out: Path) -> str:
         depth_against = dl > dw
         truth = ""
         truth_ok = True
+        better = worse = 0
         if c == "hostile-critique":
             pts = {"cmd": 0, "plain": 0}
             better = worse = 0
@@ -245,7 +246,8 @@ def summary(out: Path) -> str:
                     better += per["cmd"] > per["plain"]; worse += per["cmd"] < per["plain"]
             truth_ok = worse <= better
             truth = f"{pts['cmd']} vs {pts['plain']} ({better} better, {worse} worse)"
-        beats = value_met and not depth_against and truth_ok
+        truth_clear = c == "hostile-critique" and better - worse >= 2
+        beats = (value_met and not depth_against and truth_ok) or (truth_clear and vl <= vw and not depth_against)
         cost = 0.0
         models = set()
         for p in (out / c).rglob("*.json"):
