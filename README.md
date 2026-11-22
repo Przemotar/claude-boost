@@ -4,14 +4,14 @@
 one-sentence prompt you would have typed anyway.**
 
 Most prompt collections are judged by how they sound. These were judged by whether they beat a competent plain ask
-on real work, in blind pairwise comparisons with the sides swapped and the decision rule fixed in advance. Three win
-clearly, four lean ahead, and the ones that lost were rewritten or replaced. All of it is in
-[BENCHMARKS.md](BENCHMARKS.md).
+on real work, in blind pairwise comparisons with the sides swapped and the decision rule fixed in advance. **Three
+beat the plain ask, four tie it while winning more value pairs than they lose, one *is* the plain ask (the long
+version lost), and one helps you pick.** Everything is in [BENCHMARKS.md](BENCHMARKS.md).
 
-```
-/boost:hostile-critique   /boost:moonshot   /boost:wow-boost   /boost:game-changer   /boost:distill
-/boost:gap-analysis       /boost:moonshot-grounded             /boost:unknown-unknowns   /boost:which
-```
+Caveats up front: 6 pairs per command, Claude judged Claude, and most shipped texts are English translations or light
+rewordings of the measured ones.
+
+**Best first try:** `/boost:hostile-critique` on any plan you are about to commit to.
 
 ## What it looks like
 
@@ -34,9 +34,15 @@ The answer (excerpt, unedited):
 > 1. **Launch comes before the work ends.** Three full sprints allow a launch no earlier than Monday 2027-01-04.
 >    - **Fix if 12-28 is fixed:** "Sprints 1 and 2 as planned; sprint 3 is a 4-day hardening sprint, Mon 12-21 to
 >      Thu 12-24, with content and code freeze on Wed 12-23 and no new scope."
->    - **Fix if scope is fixed:** "Launch Tuesday 2027-01-05."
 >
-> ...eight more flaws, each with a fix ready to paste into the plan.
+> ...nine more flaws, each with a fix ready to paste into the plan.
+
+For comparison, the plain ask "Critique this plan before I accept it." on the same input also caught both numbers
+and most of the same risks (holidays, the absolute undo promise, sprints with no content), in 5 points and about
+2,000 characters. The command added a table that checks every number, three flaws the plain answer missed (a
+character limit that does not say whether spaces or translations count, a sprint that starts tomorrow with no
+backlog, both installers having to exist on launch day), and a fix ready to paste for each of its ten flaws, in about
+4,000 characters. Whether that is worth more is what the benchmark measured: value 7-1-0 for the command.
 
 <details>
 <summary><code>/boost:moonshot a CLI tool that renames photos by date</code> (excerpt)</summary>
@@ -75,7 +81,7 @@ In Claude Code:
 Then start a prompt with a command's full name:
 
 ```
-/boost:wow-boost how should we structure the test suite for this repo?
+/boost:hostile-critique docs/launch-plan.md
 ```
 
 Plugin commands are namespaced, so type `/boost:wow-boost`, not `/wow-boost`. Every command takes an optional
@@ -86,17 +92,18 @@ can ask "which boost fits now?" and Claude will recommend one; the others run on
 
 | Command | Use it when | Measured against a plain ask |
 |---|---|---|
-| `/boost:wow-boost <question>` | a deep, open-ended question asked in a few rough words: it rewrites your prompt as a full brief, measures facts from files first, then answers | **wins**: value 6-0, depth 6-0 |
-| `/boost:moonshot` | you want the biggest possible idea: unlimited resources, twelve months | **wins**: value 4-0-2, depth 6-0 |
-| `/boost:hostile-critique` | before committing to a plan, design or decision: every flaw with a ready fix, every number checked by arithmetic | **wins**: value 7-1, depth 5-3, known flaws 31 vs 28 of 32 points |
-| `/boost:moonshot-grounded` | the same ambition, inside the decisions your project has already made | **ahead**: value 6-0, depth 6-0; missed one known item |
-| `/boost:game-changer` | after building something significant, or before ratifying a design: is there a 10x better alternative | **ahead**: value 4-1-1, depth 5-0-1 |
-| `/boost:distill` | a chosen plan about to be built: the leanest way to build each function, at most 3 cards to defer or cut | **ahead on value** 5-1, not deeper |
-| `/boost:unknown-unknowns <agent or goal>` | whole classes of mechanism, approach or risk you are not asking about | **ahead on value** 4-1-1; the plain ask went deeper |
-| `/boost:gap-analysis <target>` | something already built: what does it fundamentally miss | **is** the plain sentence: a 5-step procedure lost to it 0-7-1 |
+| `/boost:wow-boost <question>` | a deep, open-ended question asked in a few rough words: it rewrites your prompt as a full brief, measures facts from files first, then answers | **beats**: value 6-0-0, depth 6-0-0 |
+| `/boost:moonshot` | you want the biggest possible idea: unlimited resources, twelve months | **beats**: value 4-0-2, depth 6-0-0 |
+| `/boost:hostile-critique` | before committing to a plan, design or decision: every flaw with a ready fix, every number checked by arithmetic | **beats**: value 7-1-0, depth 5-3-0, known flaws 31 vs 28 of 32 points |
+| `/boost:moonshot-grounded` | the same ambition, inside the decisions your project has already made | **tie** (value +): value 6-0-0, depth 6-0-0, but 1 of 3 truth items worse |
+| `/boost:game-changer` | after building something significant, or before ratifying a design: is there a 10x better alternative | **tie** (value +): value 4-1-1, depth 5-0-1; lost one subject |
+| `/boost:distill` | a chosen plan about to be built: the leanest way to build each function, at most 3 cards to defer or cut | **tie** (value +): value 5-1-0, depth 1-2-3, 1 of 6 truth items worse |
+| `/boost:unknown-unknowns <agent or goal>` | whole classes of mechanism, approach or risk you are not asking about | **tie** (value +): value 4-1-1, depth 0-3-3; the plain ask went deeper |
+| `/boost:gap-analysis <target>` | something already built: what does it fundamentally miss | **is** the plain sentence: a five-lens procedure tied it (1-1-4), then lost to it 0-7-1 |
 | `/boost:which` | you are not sure which command fits the moment | as good as asking plainly; lists the commands for the model |
 
-Pairs won-lost-tied out of 6 (8 for hostile-critique), Claude Opus 5.5, November 2026. Most commands give longer
+Pairs won-lost-tied out of 6 (8 in the re-measure rounds of hostile-critique and gap-analysis), Claude Opus 5.5,
+November 2026. Most commands give longer
 answers and take 1.3-2.6x the time of a plain ask, and part of the moonshot and wow-boost wins may be length: see
 [BENCHMARKS.md](BENCHMARKS.md) for the method, the rule, the cost and the limits.
 

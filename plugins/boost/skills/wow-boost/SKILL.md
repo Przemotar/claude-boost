@@ -24,8 +24,8 @@ Add no amplifiers ("you are a world-class expert"), no emphasis, no time pressur
 
 ## 2. Show it, measure, answer
 Show the brief to the user (in their language), with their original prompt attached verbatim below it — the brief
-adds structure, it never replaces their words. Measure element 3 yourself; hand it to one worker only when it is wide
-(ask the user before spawning more than two subagents, and set the model on every dispatch). Facts with citations
+adds structure, it never replaces their words. Measure element 3 yourself; if it is wide, hand it to one subagent (ask the user before
+starting more). Facts with citations
 first; write no judgement before they are in; a purely conceptual prompt with nothing to measure says so in the
 brief. Then answer.
 

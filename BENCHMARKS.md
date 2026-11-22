@@ -2,7 +2,8 @@
 
 Every command was compared with **a plain one-sentence ask of the same intent**, on the same material, judged blind.
 The baseline is deliberately strong: "What is this missing?" or "Critique this plan before I accept it" is what a
-competent user would type anyway. A command earns its place only if it beats that sentence, not an empty prompt.
+competent user would type anyway. A command counts as a clear win only if it beats that sentence, not an empty prompt; ties are labelled as ties so you
+can skip them.
 
 The decision rule below was written down and committed before the first counted answer, and the results are reported
 as they came out, including the commands that tied or lost.
@@ -66,12 +67,12 @@ pairs cannot prove much), not part of the rule.
 | unknown-unknowns | 4-1-1 (0.38) | 0-3-3 (0.25) | | tie (depth against) |
 | which | | | 24 of 24 right, plain 24 of 24 | tie (both at the ceiling) |
 
-Two commands were rewritten after this round and measured again:
+Three commands were rewritten or re-measured after this round, on 4 new subjects × 2 answers (8 pairs):
 
 | Command | What happened | Shipped text |
 |---|---|---|
-| hostile-critique | the first text lost (value 2-3-1, depth 2-4-0). A rewrite that asks for a ready fix per flaw and checks every number by arithmetic then **beat** the plain ask on 4 new subjects: value 7-1-0 (p 0.07), depth 5-3-0, ground truth 31 vs 28 of 32 points | the rewrite |
-| gap-analysis | a five-lens procedure tied (value 1-1-4) and then lost to the plain sentence on new subjects: value 0-7-1 (p 0.016), depth 0-8-0 (p 0.008) | the plain sentence itself |
+| hostile-critique | the first text lost (value 2-3-1, depth 2-4-0). A rewrite that asks for a ready fix per flaw and checks every number by arithmetic then **beat** the plain ask: value 7-1-0 (p 0.07), depth 5-3-0, ground truth 31 vs 28 of 32 points (2 known flaws per subject, graded yes 2 / partly 1 / no 0 for each of 8 answers: 1 item better, 1 worse, 6 the same) | the rewrite |
+| gap-analysis | a five-lens procedure tied (value 1-1-4) and then lost to the plain sentence on new subjects: value 0-7-1 (p 0.016), depth 0-8-0 (p 0.008); ground truth 37 vs 40 of 40 points against it | the plain sentence itself |
 | unknown-unknowns | a shorter rewrite capped at 900 words lost to the plain ask: value 0-8-0, depth 0-6-2 | the original, longer text |
 
 **Why the ties ship.** They are close calls on a strict rule, not losses: each wins more value pairs than it loses.
@@ -88,7 +89,8 @@ Median per answer, command vs plain, same model and effort.
 | moonshot-grounded | 144 vs 56 | 13,250 vs 4,826 | 13,684 vs 4,497 |
 | game-changer | 86 vs 68 | 7,748 vs 5,803 | 5,544 vs 5,490 |
 | unknown-unknowns | 231 vs 107 | 22,932 vs 9,726 | 19,950 vs 6,836 |
-| hostile-critique (first text) | 56 vs 68 | 5,006 vs 6,167 | 5,612 vs 6,202 |
+| hostile-critique (shipped text, re-measure round) | 149 vs 89 | 14,089 vs 8,231 | 11,943 vs 6,345 |
+| distill | 94 vs 55 | 8,756 vs 4,781 | 6,706 vs 4,122 |
 | which | 11 vs 11 | 514 vs 566 | 726 vs 816 |
 
 ## Limits, plainly
@@ -97,7 +99,7 @@ Median per answer, command vs plain, same model and effort.
   longer answer won every depth pair for moonshot and moonshot-grounded and every wow-boost subject. Part of those wins
   may be length. game-changer won with answers the same length as plain; for unknown-unknowns the depth judge preferred
   the shorter answer.
-- **Small n.** 6 pairs per command (8 for the hostile-critique rewrite). 6-0 gives p = 0.03; 4-1 or 5-1 could be chance.
+- **Small n.** 6 pairs per command (8 in the re-measure rounds). 6-0 gives p = 0.03; 4-1 or 5-1 could be chance.
 - **One model family.** Claude judged Claude. The judges were not calibrated against human readers.
 - **Easy truths.** Several planted flaws were found by both arms, so those truths could show a loss but hardly a gain.
 - **Text, not the installed plugin.** The arms were the prompt texts in a fresh session; real use runs in a session

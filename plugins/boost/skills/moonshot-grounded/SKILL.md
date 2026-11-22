@@ -10,7 +10,7 @@ The subject: $ARGUMENTS (empty: the work at hand in this conversation). Answer i
 1. Read first: the project's goal and spec, its recorded decisions, the user's standing goals and rules (the
    project's instruction files, such as CLAUDE.md) and what the project is for.
 2. Open the answer with two short lists:
-   - **Fixed**: what the product is and is not, and the user's decisions, each with its source and date. The
+   - **Fixed**: what the product is and is not, and the user's decisions, each with its source (and date, if recorded). The
      moonshot keeps every item.
    - **Accepted as "just how it is"**: implementation choices, limits and habits nobody chose on purpose. Fair game.
 3. Then, keeping the Fixed list, imagine the most ambitious way to improve the subject if there were no limit on
