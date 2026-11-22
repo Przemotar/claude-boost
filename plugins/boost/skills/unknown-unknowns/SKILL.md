@@ -4,8 +4,8 @@ description: "Six angles on the whole classes of mechanism an agent is missing, 
 disable-model-invocation: true
 ---
 
-When: the first week of a new flagship model (once per agent), or when the agent's setup feels stale; best in a fresh
-session. The agent or goal: $ARGUMENTS (empty: this project's agent).
+When: a new model ships, or your setup feels stale; best in a fresh
+session. The agent or goal: $ARGUMENTS (empty: this project's Claude Code setup).
 
 Fill the three slots below before answering: MY GOAL from the user's words in this conversation or the project's
 instructions; CONTEXT by reading the agent's instructions, its map of the system and real usage data (git log,

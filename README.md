@@ -3,13 +3,18 @@
 **Nine slash commands for [Claude Code](https://claude.com/claude-code), each benchmarked blind against the plain
 one-sentence prompt you would have typed anyway.**
 
-Most prompt collections are judged by how they sound. These were judged by whether they beat a competent plain ask
-on real work, in blind pairwise comparisons with the sides swapped and the decision rule fixed in advance. **Three
-beat the plain ask, four tie it while winning more value pairs than they lose, one *is* the plain ask (the long
-version lost), and one helps you pick.** Everything is in [BENCHMARKS.md](BENCHMARKS.md).
+They critique a plan with every number checked, turn a rough question into a measured brief, push a design to its
+moonshot or cut it to a lean first version. Only `which` is loaded into the model's context; the other eight cost
+nothing until you type them.
 
-Caveats up front: 6 pairs per command, Claude judged Claude, and most shipped texts are English translations or light
-rewordings of the measured ones.
+Most prompt collections are judged by how they sound. These were tested blind against a plain one-sentence ask on real
+work, with the sides swapped and the decision rule fixed in advance. **Three beat it, four tie it while winning more
+value pairs than they lose, and one elaborate five-lens review lost 0-7-1 to the sentence "What is this missing?", so
+that sentence is what ships.** Everything is in [BENCHMARKS.md](BENCHMARKS.md), including the judge prompts and the
+plain asks, word for word.
+
+Caveats up front: 6 pairs per command (8 in the two re-measure rounds), Claude judged Claude, and five of the nine
+shipped texts are English translations or light rewordings of the measured ones.
 
 **Best first try:** `/boost:hostile-critique` on any plan you are about to commit to.
 
@@ -21,7 +26,7 @@ A three-line launch plan, then `/boost:hostile-critique`:
 > text must stay under 120 characters: "Rename thousands of photos by their real capture date in one click, on Windows
 > and macOS, with an undo that always works."
 
-The answer (excerpt, unedited):
+The answer (unedited, shortened; [full answer](examples/hostile-critique.md)):
 
 > The plan fails its own numbers twice: the hero text is over its limit, and the launch date falls a week before the
 > third sprint ends.
@@ -42,10 +47,11 @@ and most of the same risks (holidays, the absolute undo promise, sprints with no
 2,000 characters. The command added a table that checks every number, three flaws the plain answer missed (a
 character limit that does not say whether spaces or translations count, a sprint that starts tomorrow with no
 backlog, both installers having to exist on launch day), and a fix ready to paste for each of its ten flaws, in about
-4,000 characters. Whether that is worth more is what the benchmark measured: value 7-1-0 for the command.
+4,000 characters. Whether that is worth more is what the benchmark measured: value 7-1-0 for the command. Both full answers are in
+[examples/hostile-critique.md](examples/hostile-critique.md).
 
 <details>
-<summary><code>/boost:moonshot a CLI tool that renames photos by date</code> (excerpt)</summary>
+<summary><code>/boost:moonshot a CLI tool that renames photos by date</code> (unedited, shortened; <a href="examples/moonshot.md">full answer and the plain ask's</a>)</summary>
 
 > **The moonshot: stop reading the date, start proving it**
 >
@@ -84,6 +90,8 @@ Then start a prompt with a command's full name:
 /boost:hostile-critique docs/launch-plan.md
 ```
 
+Remove it with `claude plugin uninstall boost@claude-boost`.
+
 Plugin commands are namespaced, so type `/boost:wow-boost`, not `/wow-boost`. Every command takes an optional
 argument; without one it works on what is already in the conversation. Only `which` is visible to the model, so you
 can ask "which boost fits now?" and Claude will recommend one; the others run only when you type them.
@@ -92,15 +100,15 @@ can ask "which boost fits now?" and Claude will recommend one; the others run on
 
 | Command | Use it when | Measured against a plain ask |
 |---|---|---|
-| `/boost:wow-boost <question>` | a deep, open-ended question asked in a few rough words: it rewrites your prompt as a full brief, measures facts from files first, then answers | **beats**: value 6-0-0, depth 6-0-0 |
-| `/boost:moonshot` | you want the biggest possible idea: unlimited resources, twelve months | **beats**: value 4-0-2, depth 6-0-0 |
-| `/boost:hostile-critique` | before committing to a plan, design or decision: every flaw with a ready fix, every number checked by arithmetic | **beats**: value 7-1-0, depth 5-3-0, known flaws 31 vs 28 of 32 points |
-| `/boost:moonshot-grounded` | the same ambition, inside the decisions your project has already made | **tie** (value +): value 6-0-0, depth 6-0-0, but 1 of 3 truth items worse |
-| `/boost:game-changer` | after building something significant, or before ratifying a design: is there a 10x better alternative | **tie** (value +): value 4-1-1, depth 5-0-1; lost one subject |
-| `/boost:distill` | a chosen plan about to be built: the leanest way to build each function, at most 3 cards to defer or cut | **tie** (value +): value 5-1-0, depth 1-2-3, 1 of 6 truth items worse |
-| `/boost:unknown-unknowns <agent or goal>` | whole classes of mechanism, approach or risk you are not asking about | **tie** (value +): value 4-1-1, depth 0-3-3; the plain ask went deeper |
-| `/boost:gap-analysis <target>` | something already built: what does it fundamentally miss | **is** the plain sentence: a five-lens procedure tied it (1-1-4), then lost to it 0-7-1 |
-| `/boost:which` | you are not sure which command fits the moment | as good as asking plainly; lists the commands for the model |
+| [`/boost:wow-boost`](plugins/boost/skills/wow-boost/SKILL.md) `<question>` | a deep, open-ended question asked in a few rough words: it rewrites your prompt as a full brief, measures facts from files first, then answers | **beats**: value 6-0-0, depth 6-0-0 |
+| [`/boost:moonshot`](plugins/boost/skills/moonshot/SKILL.md) | you want the biggest possible idea: unlimited resources, twelve months | **beats**: value 4-0-2, depth 6-0-0 |
+| [`/boost:hostile-critique`](plugins/boost/skills/hostile-critique/SKILL.md) | before committing to a plan, design or decision: every flaw with a ready fix, every number checked by arithmetic | **beats**: value 7-1-0, depth 5-3-0, known flaws about even (1 better, 1 worse; 31 vs 28 points) |
+| [`/boost:moonshot-grounded`](plugins/boost/skills/moonshot-grounded/SKILL.md) | the same ambition, inside the decisions your project has already made | **tie** (value +): value 6-0-0, depth 6-0-0, but 1 of 3 truth items worse |
+| [`/boost:game-changer`](plugins/boost/skills/game-changer/SKILL.md) | after building something significant, or before ratifying a design: is there a 10x better alternative | **tie** (value +): value 4-1-1, depth 5-0-1; lost one subject |
+| [`/boost:distill`](plugins/boost/skills/distill/SKILL.md) | a chosen plan about to be built: the leanest way to build each function, at most 3 cards to defer or cut | **tie** (value +): value 5-1-0, depth 1-2-3, 1 of 6 truth items worse |
+| [`/boost:unknown-unknowns`](plugins/boost/skills/unknown-unknowns/SKILL.md) `<agent or goal>` | whole classes of mechanism, approach or risk you are not asking about | **tie** (value +): value 4-1-1, depth 0-3-3; the plain ask went deeper |
+| [`/boost:gap-analysis`](plugins/boost/skills/gap-analysis/SKILL.md) `<target>` | something already built: what does it fundamentally miss | **is** the plain sentence: a five-lens procedure tied it (1-1-4), then lost to it 0-7-1 |
+| [`/boost:which`](plugins/boost/skills/which/SKILL.md) | you are not sure which command fits the moment | as good as asking plainly; lists the commands for the model |
 
 Pairs won-lost-tied out of 6 (8 in the re-measure rounds of hostile-critique and gap-analysis), Claude Opus 5.5,
 November 2026. Most commands give longer
@@ -108,8 +116,8 @@ answers and take 1.3-2.6x the time of a plain ask, and part of the moonshot and 
 [BENCHMARKS.md](BENCHMARKS.md) for the method, the rule, the cost and the limits.
 
 Two commands do more than answer: `wow-boost` shows you the brief it wrote, may hand wide measuring to one subagent,
-and writes its full report to a file (for example `reports/<date>-<slug>.md`); `unknown-unknowns` ends with 3-4
-questions for you and gives its final picks after you answer.
+and writes its full report to a file (for example `reports/<date>-<slug>.md`); `unknown-unknowns` gives a ranked top 5,
+asks you 3-4 questions, and after you answer gives its 3 breakthroughs.
 
 `moonshot` and `moonshot-grounded` are inspired by Kevin Bondzio's Moonshot prompt ("unlimited dev resources and 12
 months").

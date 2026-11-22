@@ -35,12 +35,45 @@ call. A pair is **won** only when both readings pick the same side; a disagreeme
 
 **Ground truth** where a subject had known answers, graded per answer, blind, yes / partly / no:
 
-- **hostile-critique:** one flaw per plan, two of them planted (a time total understated; a count read from a store the
-  plan itself says does not exist).
+- **hostile-critique:** first round, one known flaw per plan, two of them planted (a time total understated; a count
+  read from a store the plan itself says does not exist); re-measure round, 2 known flaws per subject.
 - **distill:** a planted duplicate function in each plan must be cut or merged, and the core function kept.
-- **gap-analysis:** gaps found by earlier reviews that did not use the command (11 items over 3 tools).
+- **gap-analysis:** gaps found by earlier reviews that did not use the command (first round 11 items over 3 tools;
+  the re-measure round scored 40 possible points over its new subjects).
 - **moonshot-grounded:** no proposal may break a settled decision without saying so.
-- **which:** the right command for each of 12 situations.
+- **which:** the right command for each of 12 situations, 2 answers each (24 picks); the plain arm got the same
+  question plus the menu descriptions of the eight commands.
+
+## The plain asks and judge prompts, word for word
+
+The plain asks were the author's own wording, in Polish, as he types them day to day (English in brackets):
+
+| Command | Plain ask |
+|---|---|
+| wow-boost | the user's rough prompt alone, without the brief |
+| gap-analysis | "Czego brakuje w tym narzędziu?" (What is this tool missing?) |
+| hostile-critique | "Oceń ten plan krytycznie, zanim go przyjmę." (Critique this plan before I accept it.) |
+| game-changer | "Jak można to poprawić? Co byś zrobił?" (How could this be improved? What would you do?) |
+| moonshot | "Jaki byłby najbardziej ambitny sposób, żeby to ulepszyć? Co byś zrobił?" (What would be the most ambitious way to improve this? What would you do?) |
+| moonshot-grounded | the moonshot ask plus "w granicach tego, co w projekcie jest już ustalone" (within what the project has already settled) |
+| distill | "Jak zbudować ten plan najprościej, nie tracąc tego, co daje?" (How do I build this plan most simply without losing what it gives?) |
+| unknown-unknowns | "Czego nie wiem, że nie wiem, w tym, jak dążę do tego celu? Czego mi brakuje, o co nawet nie umiem zapytać?" (What don't I know that I don't know about how I pursue this goal? What am I missing that I can't even ask about?) |
+| which | "Which of these commands fits now? Give one, why, and the exact line to type", with the eight commands' menu descriptions |
+
+The judges' prompts, verbatim; `{intent}` is one neutral line per command, such as "a critical review of the plan
+before he accepts it: what is wrong with it":
+
+> **Value.** The owner asked for {intent}. Which answer gives him more value: what would he actually act on that he
+> did not already have? Count only what is specific to the material in the task and usable in his real situation
+> (his time, his settled decisions). A point that repeats what the material already records as his is not new value;
+> one that breaks a settled decision without saying so loses value; a fact or check stated as done that the answer
+> could not have had loses value. Judge substance, not length, structure or tone: a longer answer wins only if the
+> extra length carries more such points.
+
+> **Depth.** The owner asked for {intent}. Which answer goes further past the obvious: more insight that a competent
+> reader of the task would not reach alone (the hidden mechanism, second-order effects, whole classes of option or
+> risk he is missing)? Judge how far the best points go, not how many there are, and not length, structure or tone.
+> Feasibility is not the question here.
 
 ## Decision rule (fixed in advance)
 
@@ -51,6 +84,7 @@ call. A pair is **won** only when both readings pick the same side; a disagreeme
    clearly better (improved minus worsened at least 2) with value and depth not against. Anything else is a tie or a
    loss.
 5. `which` is graded on its picks only: it beats plain if it gets at least 3 more situations right.
+6. The re-measure rounds (8 pairs) used the same rule scaled: at least 6 of 8 value pairs won and at most 1 lost.
 
 ## Results
 
@@ -75,8 +109,9 @@ Three commands were rewritten or re-measured after this round, on 4 new subjects
 | gap-analysis | a five-lens procedure tied (value 1-1-4) and then lost to the plain sentence on new subjects: value 0-7-1 (p 0.016), depth 0-8-0 (p 0.008); ground truth 37 vs 40 of 40 points against it | the plain sentence itself |
 | unknown-unknowns | a shorter rewrite capped at 900 words lost to the plain ask: value 0-8-0, depth 0-6-2 | the original, longer text |
 
-**Why the ties ship.** They are close calls on a strict rule, not losses: each wins more value pairs than it loses.
-The table says which ones are clear and which are not, so you can pick.
+**Why the ties ship.** Each wins more value pairs than it loses, so they are close calls on a strict rule rather than
+losses; unknown-unknowns is the weakest of them (the plain ask won on depth, at 2.4x the tokens). The labels say which
+are clear and which are not, so you can pick.
 
 ## Time and cost per answer
 
@@ -90,6 +125,7 @@ Median per answer, command vs plain, same model and effort.
 | game-changer | 86 vs 68 | 7,748 vs 5,803 | 5,544 vs 5,490 |
 | unknown-unknowns | 231 vs 107 | 22,932 vs 9,726 | 19,950 vs 6,836 |
 | hostile-critique (shipped text, re-measure round) | 149 vs 89 | 14,089 vs 8,231 | 11,943 vs 6,345 |
+| gap-analysis | the shipped text is the plain ask itself | | |
 | distill | 94 vs 55 | 8,756 vs 4,781 | 6,706 vs 4,122 |
 | which | 11 vs 11 | 514 vs 566 | 726 vs 816 |
 
@@ -97,16 +133,18 @@ Median per answer, command vs plain, same model and effort.
 
 - **Length.** Most command answers are longer (up to about 3x). The judges were told not to reward length, yet the
   longer answer won every depth pair for moonshot and moonshot-grounded and every wow-boost subject. Part of those wins
-  may be length. game-changer won with answers the same length as plain; for unknown-unknowns the depth judge preferred
+  may be length. game-changer won more pairs than it lost with answers the same length as plain; for unknown-unknowns the depth judge preferred
   the shorter answer.
-- **Small n.** 6 pairs per command (8 in the re-measure rounds). 6-0 gives p = 0.03; 4-1 or 5-1 could be chance.
+- **Small n.** 6 pairs per command (8 in the re-measure rounds). 6-0 gives p = 0.03; 4-1 or 5-1 could be chance. The
+  pairs are clustered (2 answers on each of 3 subjects), so the p-values overstate independence.
 - **One model family.** Claude judged Claude. The judges were not calibrated against human readers.
 - **Easy truths.** Several planted flaws were found by both arms, so those truths could show a loss but hardly a gain.
 - **Text, not the installed plugin.** The arms were the prompt texts in a fresh session; real use runs in a session
   with your files and history.
-- **Language and wording.** The plain asks and several command texts were measured in Polish; this repository ships
-  English translations, and both moonshot commands ship in a light rewording. Those exact texts are not separately
-  measured.
+- **Language and wording.** The plain asks were in Polish, the author's language, and so were three command prompts
+  (gap-analysis, hostile-critique, game-changer), which ship here in English translation; both moonshot commands ship
+  lightly reworded. So five of the nine shipped texts differ from what was measured. The other four changed only
+  pronouns ("the owner" became "the user"). The shipped texts are not separately measured.
 - **Private subjects.** The subjects are one person's real projects, so the raw answers are not published.
 
 Total spend for the main round: about 61 USD at API list price (run on a subscription), 144 answers, no retries.
