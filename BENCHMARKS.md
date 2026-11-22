@@ -170,8 +170,8 @@ Median per answer, command vs plain, same model and effort.
   with your files and history.
 - **Language and wording.** The plain asks were in Polish, the author's language, and so were three command prompts
   (gap-analysis, hostile-critique, game-changer), which ship here in English translation; both moonshot commands ship
-  lightly reworded. Three of those five (hostile-critique, moonshot, wow-boost's unchanged text) were re-measured as
-  they ship (see the re-measure above); game-changer's translation and moonshot-grounded's rewording were not.
+  lightly reworded. hostile-critique and moonshot were re-measured as they ship (see the re-measure above), and so
+  was wow-boost; game-changer's translation and moonshot-grounded's rewording were not.
   gap-analysis ships the plain sentence itself. The other commands changed only pronouns ("the owner" became "the
   user").
 - **Private subjects.** The main round's subjects are one person's real projects, so its raw answers are not
