@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "cmd",
+  "reason": "detection, price-rise detection, missing-income alerts, forecasting and envelope budgeting. That second-order unification is real insight, not a feature list.\n- **\"600 users each re-deriving the same regex\" is the most wasteful fact about the project.** This names a hidden structural inefficiency and turns it into a network effect. The privacy mechanism is the non-obvious part: accept a mapping only after k distinct users submit it independently. That automatically filters personal strings such as names in P2P transfers while the tool stays local-first.\n- **Deeper correctness issues.** Transfer detection is called out as the most common silent bug. Refund linking, deterministic replay after rule changes, and double-entry kept internal with beancount/hledger export (positioning ledgerline as an on-ramp, not a competitor) are all useful second-order points.\n- **The LLM only writes an inspectable query and never touches the numbers.** A good principled boundary.\n\n**B's strongest point:**\n\n- **Learned categorisation always produces a human-readable rule in `rules.toml`,** never an opaque model decision. This is a genuinely good insight about keeping explainability.\n- A partly covers it through layered precedence and `ledgerline why`. The rest of B (SQLite store, dedup, crowd-sourced bank profiles, pace projection) overlaps with A, and A carries each further.\n- B's restraint (no bank sync, no cloud) is sensible. But the question is ambition and insight, not feasibility.\n\nWINNER: A",
+  "cost_usd": 0.0834218,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "cmd",
+  "reason": "` `--dry-run` `` on `cli/deploy.md` resolves to the right flag without any markup.\n- **Drift as a PR.** A reverse index from code symbols to paragraphs drives a PR bot with deterministic patches, and LLM-suggested edits must pass the verifier.\n- **Stateful tutorials and regenerated transcripts.** Multi-step tutorials run as one session, and terminal output is regenerated rather than pasted.\n- **More outputs.** Docs embedded in the CLI binary, man pages and shell completions, and IDE hovers.\n- **Coverage and growth.** Doc coverage percentages and README trust badges that double as a growth loop.\n- **Doc-first \"pending\" bindings.** Docs written for a flag that doesn't exist yet are tracked like a failing test.\n- **Migration import tool.** Converting Docusaurus/MkDocs sites produces a failure report that works as marketing.\n- **Concrete hard parts.** Fork-PR execution risk, snapshot redaction for nondeterministic output, warnings-first rollout to avoid false positives, and the honest framing of \"verified where verifiable\" at roughly 20–40% of claims.\n\nB's \"unlimited resources\" roadmap fits the two-maintainer reality less well. However, the user explicitly asked for the most ambitious path, and B still identifies a cheap Q1 wedge and the zero-config constraint.\n\n**Verdict:** A's survivability advice is valuable, but B contains substantially more distinct, specific, actionable ideas beyond the shared core. Its extra length carries real substance rather than restatement.\n\nWINNER: B",
+  "cost_usd": 0.0943538,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

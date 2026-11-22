@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "cmd",
+  "reason": "state.\n- **\"90 %\" is the per-token discount, not the saving on the bill.** B derives about 60 % from the plan's own numbers.\n- **The plan's 3,000 figure is internally inconsistent.** B shows that system prompt plus history plus user message already reaches about 3,015 tokens with zero article tokens. A makes a similar point more loosely.\n- **Quadratic cost growth.** Long conversations cost far more than the mean of 6 turns suggests. B pairs this with concrete fixes: summarise history after turn 8 and cap conversations at 25 turns, then hand off to a human. A only mentions summarisation.\n- **The plan's implied cost per conversation is really the cost per turn.** This makes the error easy to explain to the approver.\n- **Concrete guardrails.** Spend alerts at 50/80/100 %, `max_tokens` = 400, and a pseudonymous hash in the metadata field.\n- **A value side.** Compare cost per resolved conversation with the cost of a human-handled ticket.\n- **A scenario table and decision text** the user can paste directly into the plan.\n\n**Accuracy:** I found no material errors in B's arithmetic. The \"today is 2026-11-22\" date matches the environment, and B tells the user to fill in actual dates, so it isn't asserting an unverifiable fact. A's numbers are reasonable but looser: its 2,000–3,000 USD caching estimate isn't derived.\n\nOverall, B contains nearly everything A has, plus several additional substantive and actionable points. A's only unique item is the minimum-cache-length check.\n\nWINNER: B",
+  "cost_usd": 0.0927498,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

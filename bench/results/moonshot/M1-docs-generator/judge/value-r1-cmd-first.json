@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "cmd",
+  "reason": "ovel fit for an audience that writes Go CLIs.\n- Single-build versioning with per-fact version ranges, instead of N full site copies.\n- Translation staleness tracking by storing the hash of the source paragraph.\n- A zero-result search query report that tells maintainers which docs are missing.\n- Conditional content by OS or install method.\n- An LSP for authoring.\n- A \"deterministic core, no LLM in the checker\" positioning against AI-written docs.\n- A realistic \"if you could only do one thing\" fallback: diff `--help` against the docs. It is a few weeks of work and needs no change in how anyone writes docs.\n\n**A's weaknesses.** A invents \"twelve months, unlimited resources\" and a team of five, which doesn't match two spare-time maintainers. Its plugin API recommendation also adds maintenance burden. The \"one thing\" section partly makes up for the staffing mismatch.\n\n**What only B adds.** B fits the real situation more closely, and it has a few unique points:\n- Competitor framing: don't fight Docusaurus or Starlight on themes.\n- Using the existing per-tag builds as the asset to build on.\n- A version switcher that follows renamed pages instead of returning a 404.\n- An explicit list of things not to build.\n- A note that it can't see the repository.\n\nThese are useful, but they are fewer and less ambitious than what the question asked for.\n\nOverall, A carries substantially more actionable, specific value for an \"ambitious\" request. B's scoping advice doesn't outweigh that.\n\nWINNER: A",
+  "cost_usd": 0.0917178,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

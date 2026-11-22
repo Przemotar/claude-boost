@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "cmd",
+  "reason": "The question is which answer adds usable points beyond that shared core.\n\n**What A adds:**\n- Ship `subs_v1` **default OFF**. Make one real production purchase per platform, then flip it remotely. This is a concrete fix to step 3 that B never questions.\n- Extend the sale through **Cyber Monday** so the 5-day email capacity fits. This is a practical way out of the email math.\n- Check whether the 50k/day limit is a calendar day or a rolling 24 h window, and in which time zone.\n- A written go/no-go on Wed 25 with an explicit fallback to the Pro unlock.\n- A sample rollback threshold relative to the Pro unlock baseline.\n- A day-by-day corrected timeline.\n- A funnel sanity check showing 4,000 is likely unreachable from email alone. Its rates are clearly labeled as assumptions.\n- The calendar checks (Sunday 22nd, Thanksgiving 26th) are correct.\n\n**What B adds:**\n- Turn off phased rollout.\n- Test server-side receipt validation and notifications in sandbox.\n- Use a second sending domain or provider, with a deliverability caveat. This is a somewhat risky suggestion.\n- Run Black Friday as a Pro-unlock discount and launch subscriptions later without a deadline. This is a good strategic fallback, though A's go/no-go fallback covers similar ground.\n\nB is tighter and has no errors. However, A carries more distinct, actionable points specific to this plan, especially the flag-default change and the Cyber Monday extension. Neither answer makes a false claim of having done something.\n\nWINNER: A",
+  "cost_usd": 0.0883898,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

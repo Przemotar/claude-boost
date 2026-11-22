@@ -1,0 +1,47 @@
+{
+  "command": "hostile-critique",
+  "subject": "H2-subscription-launch",
+  "arm": "plain",
+  "rep": 1,
+  "result": "# Critique: Black Friday subscription launch\n\nThe plan has three problems that could each sink the launch on their own, and they compound. In order of severity:\n\n## 1. The kill switch has nothing to fall back to (steps 2 and 5)\n\nStep 5 says turning off `subs_v1` lets users \"buy the way they did before.\" But step 2 removes the \"Pro unlock\" product on 11-25, so the fallback no longer exists. Turning the flag off leaves the app with **no way to buy anything** during your biggest sales weekend.\n\nRemoving Pro unlock on 11-25 also breaks things before 3.0 is even approved:\n\n- **Old app versions lose their purchase path immediately.** Everyone on 2.x, which is your whole user base until 3.0 is approved and installed, gets a failing or empty buy button. Auto-updates take days to reach most users, so this lasts well past launch.\n- **Existing Pro owners.** 3.0 must still treat the old Pro product ID as a valid entitlement, and Restore Purchases must recognize it. The plan doesn't mention this. If it's wrong, your most loyal users lose features they paid for.\n\n**Fix:** Keep Pro unlock on sale until 3.0 has most of your active users and subscriptions are proven. Show only the subscription in 3.0's UI when the flag is on, and fall back to Pro unlock when it's off. That makes step 5 true.\n\nAlso check that entitlement for people who already subscribed is **never** gated by `subs_v1`. Turning the flag off has to hide the paywall without locking out paying subscribers, whose renewals will keep charging regardless.\n\n## 2. The review timeline leaves no room for a rejection (step 1)\n\nIf you submit Wed 11-25 and review takes \"up to 48 hours,\" approval could land Fri 11-27, when the sale has already started. That is the good case. The risks:\n\n- **First-time subscription apps are often rejected.** Common causes are a missing Restore button, missing Terms/Privacy links on the paywall, unclear trial or renewal wording (Apple guideline 3.1.2), and subscription products not submitted with the build. One rejection-and-resubmit cycle means you miss the weekend.\n- **Thanksgiving week** brings heavier review queues and a thinner team on your side to respond.\n- **Approval doesn't mean users have it.** People need to update, and many won't before Sunday.\n- **Prerequisites can block you.** The Paid Apps agreement, tax and banking info, subscription groups, per-territory pricing, and any Black Friday introductory offer all need to be set up on both stores. The plan doesn't say what the sale price is or how it's configured.\n\n**Fix:** Today is Sunday 11-22. Submit **Monday 11-23 at the latest**, with manual or managed release on both stores so you control the go-live time. Keep Apple's expedited review request in reserve for a rejection. Before submitting, test full purchase, restore, cancel, and renewal flows in sandbox, TestFlight, and Play internal testing.\n\n## 3. The email math doesn't work (step 4)\n\n240,000 ÷ 50,000/day = 4.8 days. Starting Thu 11-26, sending looks like this:\n\n| Day | Cumulative reached |\n|---|---|\n| Thu 11-26 | 50k (the only batch before the sale starts) |\n| Fri 11-27 | 100k |\n| Sat 11-28 | 150k |\n| Sun 11-29 | 200k |\n| Mon 11-30 | 240k (after the sale ends) |\n\nSo \"everyone hears about it before the sale\" is false. Only about 21% hear before it starts, and about 40,000 hear after it's over. Worse, the Thursday batch may go out before 3.0 is approved, sending people to an app that doesn't have the offer yet.\n\n**Fix:** Pick one or more:\n- Ask your provider for a temporary limit increase or buy a higher tier for the week. This is the only option that actually reaches everyone in time.\n- Prioritize by engagement: recent purchasers and active users go in the first batches.\n- Gate sending on store approval, not on a date.\n- Accept a smaller reach and set the target to match.\n\n## 4. Smaller issues\n\n- **Flag default ON.** This is fine for review, since reviewers must be able to see the paywall. But if the remote config fetch fails or is slow, you can't kill the paywall on that device. Confirm the flag is fetched and applied before the paywall can show, with a short timeout and a sensible cached value.\n- **The success metric is undefined.** If you offer a free trial, trials started on Black Friday won't be *paid* by Monday. Decide whether \"paid\" means trials started or charges completed. Also, 4,000 from 240k is about 1.7% of the list. Is that based on Pro unlock's historical conversion, or a guess? Track it server-side through App Store Server Notifications and Google RTDN, not store dashboards, which lag.\n- **The conversion-drop trigger needs a number.** Specify what conversion rate, compared to what baseline, over what window, and who decides to flip the flag. During a holiday weekend, name an on-call owner.\n\n## Revised plan\n\n1. **Mon 11-23:** Submit 3.0 to both stores with manual release, after full sandbox testing.\n2. **On approval:** Release, flag ON. Keep Pro unlock live as the fallback for old versions and for flag-OFF.\n3. **Email:** Get the send limit raised. Start sending only after both stores are live, most-engaged users first.\n4. **Kill switch:** Flag OFF hides the subscription paywall and shows Pro unlock. Existing subscribers and Pro owners keep access regardless. Name an owner and a numeric trigger.\n5. **Retire Pro unlock** in a later release, once 3.0 adoption is high and subscriptions are stable.\n\nIf submitting Monday isn't realistic, the honest move is to run Black Friday on Pro unlock and launch subscriptions afterwards, rather than shipping a paywall with no fallback onto a sale weekend.",
+  "cost_usd": 0.09372979999999999,
+  "duration_ms": 43671,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2704,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 3598,
+    "output_tokens_details": {
+      "thinking_tokens": 1579
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2704,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 3598,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 2704,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2704
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "exit_code": 0
+}

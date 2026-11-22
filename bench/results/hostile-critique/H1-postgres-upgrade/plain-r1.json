@@ -1,0 +1,47 @@
+{
+  "command": "hostile-critique",
+  "subject": "H1-postgres-upgrade",
+  "arm": "plain",
+  "rep": 1,
+  "result": "# Critique: this plan won't work as written\n\nThe plan has two blocking problems. Either one alone should stop you from accepting it.\n\n## Blocker 1: The timeline is off by a factor of about 6\n\n| Step | Your own numbers |\n|---|---|\n| pg_dump of 900 GB at 150 GB/h | **~6 h** |\n| Restore into PG16 at about the same speed | **~6 h** (index and constraint builds may add more) |\n| ANALYZE on 900 GB, smoke tests, cutover | 0.5–2 h |\n| **Total** | **~12–14 h** |\n\nThe window is 2 hours. At 04:00 you'd be about a third of the way through the dump. You'd then have to choose between extending the outage on the fly for EU business customers or aborting.\n\n## Blocker 2: The rollback is broken in three ways\n\n1. **It collides with the migration.** The nightly backup starts at 03:00 on the production primary, which is mid-window and while your pg_dump is running. Two full reads of 900 GB will compete for I/O and slow both down.\n2. **It won't finish in time.** If the backup runs at the same speed as your dump, the \"fresh copy from that night\" is ready around 09:00 at the earliest.\n3. **It's the wrong mechanism.** In a dump/restore upgrade the PG13 server is never modified. Rollback means pointing the app back at PG13, which takes minutes. Restoring a backup would add another 6+ hours of outage for no benefit. The real rollback risk is different: once writes land on PG16, going back loses them. You need an explicit go/no-go point before reopening writes.\n\nDisable or move the 03:00 job for that night, and plan to repoint it at the new server afterwards (see below).\n\n## Use a different upgrade method\n\nDump/restore is the slowest way to upgrade a 900 GB database. Better options:\n\n- **`pg_upgrade --link`** (recommended starting point). It rewrites catalogs and hard-links the data files, so a 900 GB database typically upgrades in minutes. `vacuumdb --analyze-in-stages` then gets usable statistics quickly. One catch: after the new cluster starts, the old data directory can't be used safely. Your rollback must therefore be a separate copy, such as a streaming standby you detach before the upgrade, a storage snapshot, or a verified base backup taken just beforehand.\n- **Logical replication 13 → 16.** This gives near-zero downtime: replicate in advance, then cut over in a few minutes. It needs more work. You need primary keys or replica identity on every table, and sequences and DDL aren't replicated. It also preserves an easy rollback window.\n- **If you stay with dump/restore:** at minimum use `pg_dump -Fd -j N` and `pg_restore -j N`. Even so, realistically plan for a full-day window, not 2 hours.\n\nAlso consider the target version. PG17 and PG18 are both out. If you're doing the work anyway, PG17 gives you a longer support runway than 16.\n\n## Gaps that apply whatever method you choose\n\n- **No rehearsal.** Run the whole procedure end to end on a restored copy of production first. Time every step and use the measured numbers to set the window. This is the most important missing step.\n- **Roles and globals.** pg_dump doesn't include roles or their passwords. You'd also need `pg_dumpall --globals-only`. Port `postgresql.conf`, `pg_hba.conf`, and any tuning too.\n- **Breaking changes between 13 and 16.** Test the app against PG16 for:\n  - PG14 makes `scram-sha-256` the default `password_encryption`, which affects old drivers and md5 clients.\n  - PG15 removes CREATE on the `public` schema for ordinary users.\n  - Extensions need versions available for 16.\n  - Some query plans will change.\n- **Freezing writes.** \"Stop application writers\" isn't enough. Background workers, cron jobs, integrations, and ad-hoc admin sessions also write. Enforce the freeze at the database level, for example by revoking CONNECT or setting `default_transaction_read_only`, and terminate existing sessions.\n- **Verification.** Define the smoke tests in advance. Add data checks such as row counts on key tables, sequence values, and a few known records.\n- **Post-cutover setup.** Before you announce success, the new server needs:\n  - backups configured, plus a fresh base backup taken immediately\n  - WAL archiving\n  - replicas rebuilt\n  - monitoring and alerting\n  - connection pooler config updated\n- **Go/no-go criteria.** Write down the time by which you'll abort if you're behind, who makes the call, and what \"success\" means.\n\n## People and communication\n\n- **Staffing.** Two people at 02:00 on a long procedure is risky because fatigue causes mistakes. Use a written runbook, have one person execute while the other verifies, and have someone rested on call for Saturday daytime.\n- **Customer notice.** For B2B customers, check your contracts and SLAs for required notice periods. Send a reminder 24 hours before and use a status page. If the window grows to fit reality, customers need to hear that well before 2026-12-05. That's under two weeks away, so decide on the method this week.\n\n## Bottom line\n\nDon't accept the plan as written. Switch to `pg_upgrade --link` with a detached standby or snapshot as the rollback, or to logical replication. Rehearse on a production-sized copy, and only then set and announce the window, based on the measured timings.",
+  "cost_usd": 0.08107779999999999,
+  "duration_ms": 36012,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2695,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 2969,
+    "output_tokens_details": {
+      "thinking_tokens": 1138
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2695,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2969,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 2695,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2695
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "exit_code": 0
+}

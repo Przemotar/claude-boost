@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "cmd",
+  "reason": "xplicitly not building a plugin system. But it stops at the first layer of each idea.\n\n**Answer B** takes the same idea further and exposes the mechanism underneath it:\n\n- **A Doc IR of typed facts with version ranges.** Docs become something like a linked program. Prose references facts such as `flag:--output`, and a rename or removal becomes a build error. This changes what the tool *is*, not just what features it has.\n- **Versioning as data instead of copies.** A single build where every fact carries `since` and `until` replaces N full site builds. This is a structural rethink of pagewright's existing versioning feature, not an add-on to it.\n- **Second-order effects.** A doc coverage badge could spread the way test coverage badges did and act as a growth engine. PR-mode comments surface doc impact at review time. Logging zero-result searches gives maintainers a list of missing docs.\n- **Whole new classes of option.** These include running the project's real CLI in the browser via WASI, tracking stale translations by hashing source paragraphs, and an LSP for editing docs.\n- **Strategic positioning.** A deterministic core that never uses an LLM sets pagewright against the wave of \"AI writes your docs\" tools. Its promise becomes proving the docs are right.\n\nA's best points are a subset of B's. B's best points, the Doc IR, version-ranged facts, coverage as a growth mechanism, and translation drift hashing, reach insights a competent reader would not arrive at alone.\n\nWINNER: B",
+  "cost_usd": 0.0824578,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

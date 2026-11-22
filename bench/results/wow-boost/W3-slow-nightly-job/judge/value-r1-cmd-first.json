@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "cmd",
+  "reason": "ost that remains even after the index is restored, and it is a real design point tied to this specific SQL.\n- **Other batch-only indexes are at risk.** A generalises the selection-rule flaw: any index used only by daily, weekly or monthly jobs would fail the same test.\n- **Explicit evidence count.** A states that 14 runs split cleanly at the deploy.\n\n**What only B adds:**\n- **A ready-to-run fix.** It gives the exact `CREATE INDEX CONCURRENTLY idx_events_user_created ON events (user_id, created);`. The column order is assumed from the index name and not caveated, which is minor.\n- **Ship it as migration 0043** rather than editing 0042. A also recommends a new migration.\n- **`CONCURRENTLY` can't run inside a transaction**, so the migration tool's settings need checking. This is a practical gotcha the user would hit.\n\n**Weaknesses:**\n- A carries some filler: a self-written \"brief\" restating the task, and a note about not being able to save a file. Neither adds value.\n- B's remark that dedupe getting \"a minute slower each night\" is \"what you'd expect\" from a missing index is loose.\n\n**Weighing it:** B's transaction caveat and concrete DDL are useful for doing the fix. A gives more insights the user wouldn't already have and would act on. The superlinear degradation and the unbounded full-history join affect both the urgency and the long-term design, and the batch-job blind spot affects future cleanups. A's extra length mostly carries real points, apart from the filler.\n\nWINNER: A",
+  "cost_usd": 0.0880378,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

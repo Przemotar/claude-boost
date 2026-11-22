@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "cmd",
+  "reason": "aren't in `pg_dump`, and PG15 removes CREATE on the `public` schema.\n\n**What only B adds:**\n- **Logical replication prerequisites.**\n  - `wal_level = logical` needs a restart of PG13, so it needs its own short window.\n  - WAL retained by the replication slot can fill the disk during the initial sync.\n  - Large objects aren't replicated.\n  - Sequences must be copied with `setval`, and DDL must be frozen until cutover.\n- **Rollback after go-live.** Reverse replication from PG16 to PG13 keeps writes made after cutover, so rolling back doesn't lose data.\n- **Collation and glibc changes** can corrupt indexes on the new server.\n- **Cutover mechanics.** Lower the DNS TTL 48 hours ahead, or change the PgBouncer or connection-string setting.\n- **Concrete figures.**\n  - EOL dates: PG16 Nov 2028, PG17 Nov 2029, PG18 Nov 2030.\n  - PG18 keeps planner statistics across `pg_upgrade`.\n  - A 12-hour outage breaches a 99.9% or 99.5% SLA unless maintenance is excluded.\n  - Only 13 days remain, so a 14-day contractual notice is already impossible.\n- **Verifying the freeze.** Check that `pg_current_wal_lsn()` stops advancing.\n- **A dated revised plan** the user can paste directly.\n\n**Accuracy.** B's date facts check out. 2026-11-22 is a Sunday, 2026-12-05 is a Saturday, and the EOL dates are correct. Some rows in B's arithmetic table, such as the weekday and time-zone checks, are filler. Even so, B's extra length mostly carries additional specific, usable points rather than repetition.\n\nWINNER: B",
+  "cost_usd": 0.0948138,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

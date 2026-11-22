@@ -1,0 +1,47 @@
+{
+  "command": "wow-boost",
+  "subject": "W1-release-readiness",
+  "arm": "cmd",
+  "rep": 1,
+  "result": "Measured. One limitation first: in this session I can only read and search files. I can't create files or run code, so I couldn't write `reports/2026-11-22-csvtidy-1.0.md`. The full report is below instead, and nothing in it comes from running the code.\n\n## Verdict: not ready for 1.0\n\nThe main reason is that the docs promise two features that don't exist. A 1.0 would lock in a stable interface, and right now the documented interface and the real one are different. The fixes are small; the problem isn't scale.\n\n## Facts (KNOW, from the files)\n\n**1. Advertised features are missing.**\n- The README shows `--json` (`README.md:8`) and `--encoding cp1252` (`README.md:9`).\n- The changelog says `--encoding` shipped in 0.9.0 (`CHANGELOG.md:5`).\n- The parser only defines `input`, `-o/--output` and `--dedupe` (`src/csvtidy/cli.py:23-25`). So two of the four README examples would fail with argparse's \"unrecognized arguments\" error.\n\n**2. The version numbers disagree.**\n- `pyproject.toml:3` says `0.9.0`.\n- `src/csvtidy/__init__.py:1` says `0.8.2`, a version the changelog doesn't mention.\n- There is no `--version` flag.\n\n**3. Windows output is probably broken, despite the README's \"Tested on Windows, macOS and Linux\" (`README.md:12`).**\n- The output file is opened without `newline=\"\"` (`cli.py:34`).\n- The Python `csv` docs require `newline=\"\"` for writing. Without it, Windows writes `\\r\\r\\n` and you get blank lines between rows. Output to stdout has the same risk.\n- The input is opened without `encoding=` (`cli.py:28`), so the result depends on the system locale and Python version. The same file can read differently on different machines.\n\n**4. Error handling is minimal.**\n- A bare `except:` (`cli.py:30`) catches everything, including Ctrl-C.\n- It prints just `error`, to stdout rather than stderr, with no reason given.\n- Errors on the output side aren't handled, and the output file is never explicitly closed (`cli.py:34`).\n\n**5. Tests are thin.**\n- There are 2 tests, both on `tidy()` (`tests/test_tidy.py`).\n- Nothing tests `--dedupe`, the CLI itself, quoting, encodings, line endings or empty input.\n\n**6. Packaging and project hygiene are incomplete.**\n- `pyproject.toml` has no `[build-system]` and no license, and there's no LICENSE file.\n- There's no CI config, and no git history here to show how settled things are.\n\n**7. The library API is undefined.**\n- `tidy()` lives in `cli.py`, and `__init__.py` exports nothing.\n- Before 1.0, someone has to decide whether `tidy` is a public, stable API or only the CLI is. Whatever is stable at 1.0 is what you have to keep stable afterwards.\n\n## What I would do before 1.0\n1. Either implement `--json` and `--encoding` (with an explicit default, such as UTF-8), or remove them from the README and changelog.\n2. Keep the version in one place and add `--version`.\n3. Add `newline=\"\"` on output, use `with` for the output file, and send real error messages to stderr.\n4. Add tests for each flag, plus quoting, CRLF input, empty files and a non-UTF-8 file. Ideally run them in CI on all three operating systems the README names.\n5. Add a license and `[build-system]`, and state what the stable API covers.\n\nThese can wait until after 1.0:\n- Streaming for very large files (right now the whole file goes into memory, `cli.py:29`).\n- A switch to turn trimming off.\n- `seen` is filled even without `--dedupe` (`cli.py:16`).\n\n## Your decisions\n- **The two missing flags:** build them, or cut them from the docs. This decides what 1.0 promises.\n- **Is `tidy()` public?** This decides whether you're promising only CLI stability, or library stability too.\n- **Trimming default:** if trimming should ever become optional or change, decide before 1.0, because changing a default afterwards breaks the promise.\n\n## Confidence\n- Findings 1, 2 and 4–7 are each a single direct reading of the code (KNOW).\n- Finding 3 is a HYPOTHESIS. It rests on documented Python behaviour, but I didn't run it on Windows.\n- **DON'T KNOW:** whether `--json` and `--encoding` exist on some unpublished branch. There's no git history here to check.\n- **Least sure:** the encoding behaviour. The default changes with the Python version and with UTF-8 mode, so how bad it is depends on what your users run.",
+  "cost_usd": 0.13521280000000002,
+  "duration_ms": 50435,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 5699,
+    "cache_read_input_tokens": 16884,
+    "output_tokens": 4311,
+    "output_tokens_details": {
+      "thinking_tokens": 1418
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 5699,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2893,
+        "cache_read_input_tokens": 7309,
+        "cache_creation_input_tokens": 1613,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1613
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "exit_code": 0
+}

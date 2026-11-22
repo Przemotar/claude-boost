@@ -1,0 +1,47 @@
+{
+  "command": "wow-boost",
+  "subject": "W3-slow-nightly-job",
+  "arm": "plain",
+  "rep": 2,
+  "result": "The dedupe step slowed down because migration `0042` dropped an index it relies on. The load and report steps didn't change.\n\n**What the log shows (`etl.log`)**\n\n| | load | dedupe | report | total |\n|---|---|---|---|---|\n| Nov 1–5 | 4–6 min | **4 min** | 6 min | 14–16 min |\n| Nov 6–14 | 4–6 min | **28 → 38 min** | 6 min | 38 → 50 min |\n\nThe jump happened right after this line (`etl.log:26`):\n```\n2026-11-05 14:12:03 deploy release=2026.11.5 migrations=[0042_drop_unused_indexes]\n```\n\n**The cause**\n\n`migrations/0042_drop_unused_indexes.sql:4` drops `idx_events_user_created`. The dedupe query (`etl/dedupe.sql`) self-joins `events` on exactly those columns:\n\n```sql\nWHERE e.user_id = d.user_id AND e.created = d.created AND e.id > d.id\n```\n\nWith the index, Postgres could look up matching rows quickly. Without it, it has to hash or sort the whole table against itself every night.\n\nThe index looked \"unused\" because the migration picked indexes by scan counts in `pg_stat_user_indexes` over 7 days. A job that runs once a night only adds a handful of scans, even if each scan matters a lot. So scan counts alone aren't a safe reason to drop an index.\n\nIt's also getting worse. Before the drop, dedupe stayed at 4 min while rows grew. Since the drop it has gone up ~1 min/day (28 → 38) as the table grows ~2%/day (1.35M → 1.58M rows).\n\n**Fix**\n\nRecreate the index without locking the table:\n```sql\nCREATE INDEX CONCURRENTLY idx_events_user_created ON events (user_id, created);\n```\nThe name suggests the columns are `(user_id, created)`. Check the original definition in your schema history; if it also included `id`, that's an even better fit for this query. You'll want a new migration for this rather than editing 0042, so the next deploy doesn't drop it again.\n\n**Also worth doing**\n- **`idx_events_session`** was dropped in the same migration. Nothing here uses it, but check whether other jobs or reports filter on `session_id` before deciding to leave it gone.\n- **Future index cleanups:** look at which queries actually use an index (e.g. `pg_stat_statements` or `EXPLAIN` on known batch jobs), not just scan counts, and use a stats window longer than the slowest job's schedule.\n\nI worked this out from the log and the two SQL files. I couldn't connect to the database, so I haven't run `EXPLAIN` on the dedupe query to confirm the plan change. That's the quickest way to verify it before and after recreating the index.",
+  "cost_usd": 0.0714548,
+  "duration_ms": 27200,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 4856,
+    "cache_read_input_tokens": 14614,
+    "output_tokens": 1483,
+    "output_tokens_details": {
+      "thinking_tokens": 223
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4856,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1162,
+        "cache_read_input_tokens": 5741,
+        "cache_creation_input_tokens": 2338,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2338
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "exit_code": 0
+}

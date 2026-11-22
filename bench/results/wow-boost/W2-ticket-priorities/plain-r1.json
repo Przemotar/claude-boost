@@ -1,0 +1,47 @@
+{
+  "command": "wow-boost",
+  "subject": "W2-ticket-priorities",
+  "arm": "plain",
+  "rep": 1,
+  "result": "I'm done tallying the 400 October tickets. My recommendation is to fix **billing double-charges** first. The second slot is close to a toss-up between **slow search** and **login**. I'd lean toward search.\n\n**October tickets**\n\n| Category | Tickets | Refunds |\n|---|---|---|\n| login | 83 | $0 |\n| slow-search | 80 | $0 |\n| sync-conflict | 56 | $0 |\n| notifications | 54 | $0 |\n| dark-mode-glitch | 54 | $0 |\n| export-pdf | 49 | $61 (2) |\n| billing-double-charge | 24 | **$269 (7)** |\n\n**1. Billing double-charge.** It has the fewest tickets but cost the most. It's 6% of tickets and 82% of refund money ($269 of $330). All 7 refunds went to team and pro customers. Charging someone twice is also the problem most likely to make them cancel, since it damages trust.\n\nOne odd thing: 13 of the 24 double-charge tickets come from **free-plan** users. If free users can't be charged, these may be miscategorized, or there may be a separate charging bug. It's worth checking before you size the fix.\n\n**2. Slow search, though login is equally valid.** The tickets can't separate them: login has 83 and search has 80, with nearly the same split across free, team and pro (about 55% free in both). The notes are what tip it: support hears about slow search more than anything else on calls. That's a second channel pointing to search, while the ticket data shows a tie.\n\nIf your login tickets are about people being fully locked out, that's more serious than slow searches, and I'd switch to login. I can't tell from the data because the CSV has no ticket text or severity.\n\n**What this doesn't tell you:**\n- It's one month of data, so it doesn't show whether a category is growing or shrinking.\n- It has no severity, resolution time or churn data. Refunds are the only cost signal.\n- Engineering effort isn't included. If one fix is much cheaper, it could change the picture, especially between login and search.",
+  "cost_usd": 0.2407948,
+  "duration_ms": 64872,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 19400,
+    "cache_read_input_tokens": 71334,
+    "output_tokens": 3564,
+    "output_tokens_details": {
+      "thinking_tokens": 779
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 19400,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1180,
+        "cache_read_input_tokens": 21612,
+        "cache_creation_input_tokens": 1011,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1011
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "exit_code": 0
+}

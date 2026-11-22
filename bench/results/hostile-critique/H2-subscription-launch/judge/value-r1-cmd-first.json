@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "plain",
+  "reason": "the plan already had right, so it adds almost nothing.\n- The observation that a \"before Friday\" send would have had to start today.\n- An expedited-review deadline (Wed 12:00).\n- A deliverability warning about volume spikes.\n- A flag-caching note.\n- A dated corrected timeline.\n\nThese are concrete, but mostly a sharper version of the shared points.\n\n**What only B adds:**\n- **Subscribers must not be locked out by the flag.** Entitlement for people who already subscribed must never be gated by `subs_v1`. Flipping the kill switch must not cut off paying users whose renewals keep charging. This is a real, non-obvious failure mode that A misses.\n- **Missing account prerequisites.** The Paid Apps agreement, tax and banking details, and per-territory pricing are unconfigured and can block the launch outright.\n- **An explicit go/no-go fallback.** If a Monday submission isn't realistic, run Black Friday on Pro unlock and launch subscriptions afterwards. This is a decision the user can act on directly.\n- **Flag fetch timing.** It flags the remote-config fetch failing or being slow, with a timeout and a cached value. This is similar to A's caching point.\n\nA is somewhat more operationally detailed, but much of its extra length is verification of things that were already correct. B contributes a couple of distinct, high-consequence insights that A lacks, especially the subscriber-entitlement point and the go/no-go fallback. On points the user would actually act on, B edges ahead.\n\nWINNER: B",
+  "cost_usd": 0.0924418,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

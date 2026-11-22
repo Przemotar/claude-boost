@@ -1,0 +1,47 @@
+{
+  "command": "moonshot",
+  "subject": "M2-budget-cli",
+  "arm": "plain",
+  "rep": 1,
+  "result": "# The most ambitious version: turn ledgerline from a *report generator* into a *ledger that learns*\n\nToday ledgerline is stateless: CSV in, report out, and the user maintains regex rules by hand. The ambitious move is to make it remember and improve, while keeping the three things that are probably why your 600 users chose it: **it's local, it's transparent, and rules.toml is theirs.**\n\nI'd make one big bet with four parts, in this order.\n\n## 1. A persistent local ledger (the foundation)\n\nReplace \"parse CSVs each run\" with a SQLite store that every import feeds into.\n\n- **Deduplication across overlapping exports.** People export \"last 90 days\" repeatedly. Hash on (date, amount, normalized description, account) with fuzzy matching for banks that rewrite pending→posted descriptions. This is probably a silent source of wrong reports right now.\n- **Multi-account, multi-bank in one ledger**, with transfers between your own accounts detected and excluded from spending.\n- **Edits survive.** A manual recategorization sticks forever instead of being lost on the next run.\n\nEverything else depends on this, and it's useful on its own.\n\n## 2. Rules that write themselves, with your approval\n\nThis is the headline feature. Hand-writing regex is the biggest friction, and it's why most people abandon budget tools.\n\n- `ledgerline review` is a fast TUI over uncategorized transactions. You press a key to assign a category.\n- After a few corrections, ledgerline **proposes a rule**: *\"7 transactions matching `^LIDL\\s` → Groceries. Add to rules.toml? [y/n/edit]\"*\n- It uses a simple local model (token frequency / nearest-neighbour on descriptions, no network, no LLM) to *suggest*, but **the output is always a human-readable rule in rules.toml**, never an opaque model decision.\n\nThat last point is the key design choice. Competitors that \"just use AI\" lose explainability. Ledgerline would learn like a smart tool but stay auditable like a plain-text tool. You can always answer \"why is this categorized as X?\" with a line number.\n\n## 3. Declarative bank profiles, crowd-sourced\n\nAs a single maintainer, you can't support every bank's CSV quirks. So stop trying:\n\n- Define banks as small TOML profiles (delimiter, encoding, date format, column mapping, sign convention, header-skip rules).\n- Add `ledgerline profile detect file.csv`, which sniffs the format and drafts a profile for the user to confirm.\n- Ship a `profiles/` directory in the repo where users contribute their bank via PR. Each contribution is a small file plus an anonymized fixture CSV used as a test.\n\nThis turns your biggest maintenance burden into your community's contribution surface. With 600 users, you likely already have more bank coverage in people's heads than you could ever write.\n\n## 4. Forward-looking budgets instead of backward-looking reports\n\nFlagging overspend after the month ends is a post-mortem. With a persistent ledger you can say:\n\n- *\"Day 18: Groceries €310 / €400, on pace for €516.\"*\n- Recurring-transaction detection (subscriptions, rent) to project committed spend and surface *\"new recurring charge: €12.99 from X since August.\"*\n- Optional rollover/envelope budgets.\n\nA `ledgerline status` that's pleasant to run daily changes the tool from a monthly chore into a habit.\n\n## What I'd deliberately *not* do\n\n- **No bank API sync (Plaid / PSD2 aggregators).** It breaks \"local only,\" adds credentials, compliance burden, and paid dependencies. That's a different product and a full-time job.\n- **No cloud/web dashboard.** If people want charts, export to CSV/Parquet or generate a static local HTML report.\n- **No LLM categorization by default.** It's tempting, but it's a network call with your users' financial data. At most it could be an opt-in plugin pointed at a local model.\n\n## Sequencing for one maintainer\n\n1. **v-next:** SQLite store, dedup, and migration from current usage. This is a quiet but large correctness win.\n2. **Then:** bank profiles + `detect`, and open the contribution floodgates early so the community scales while you build.\n3. **Then:** `review` TUI + rule suggestion. This is the flagship release and the thing to write a launch post about.\n4. **Then:** pacing, recurring detection, and `status`.\n\nEach step ships independently and is useful by itself, so you never have a half-finished rewrite sitting on a branch.\n\n---\n\nIf you point me at the code, I'd start by checking how imports and categorization are structured today. Whether parsing and categorizing are already separable largely determines how painful step 1 is. I could then sketch the SQLite schema and dedup logic against your real CSV parsing.",
+  "cost_usd": 0.0648618,
+  "duration_ms": 30570,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2478,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 2245,
+    "output_tokens_details": {
+      "thinking_tokens": 656
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2478,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2245,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 2478,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2478
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "exit_code": 0
+}

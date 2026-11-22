@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "cmd",
+  "reason": "has.**\n- **Data loss on rollback.** The last *finished* backup at 04:00 would be Friday 03:00, so the plan's rollback would lose about 23 hours of customer writes. This sharpens the rollback critique beyond \"slow and colliding.\"\n- **Roles and grants.** `pg_dump` doesn't carry them; you need `pg_dumpall --globals-only`. This is a concrete failure mode in the plan's own method that A misses.\n- **Config files.** `postgresql.conf` and `pg_hba.conf` have to be ported.\n- **Read replicas and DNS.** Replicas need rebuilding or repointing, and DNS TTL needs handling.\n- **Smoke tests.** It defines a list, including row-count comparisons on the largest tables, with an owner per test. It also says to capture PG13 `EXPLAIN` plans for comparison.\n- **Target version.** PG16 hits end of life in November 2028, so B asks the user to consider 17 or 18. It notes that PG18 keeps planner statistics through `pg_upgrade`, which is accurate and relevant.\n- **Notice periods.** Check customer contracts for required maintenance notice.\n- **A dated schedule.** It works backwards from today (2026-11-22) to the window, which turns the review into a runnable plan.\n\n**Weaknesses in B.** Some of B's arithmetic adds little: confirming the date is a Saturday and the CET offset. The revised cutover timings are optimistic and unrehearsed. These don't remove its extra substantive points.\n\nOverall, B covers everything A does except backing up the new server, and adds several material, plan-specific gaps.\n\nWINNER: B",
+  "cost_usd": 0.0954818,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

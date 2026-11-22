@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "cmd",
+  "reason": "X parsers,** each covering many banks at once.\n- **Data handling:** refund linking, deterministic replay when rules change, and export to beancount/hledger.\n- **Further features:** split and tag reporting, shared-expense settle-up, and receipt joins to break up Amazon charges.\n- **For the one maintainer:** a synthetic fixture generator, so bank formats get tests without anyone sharing real statements.\n\nThe user asked for the most ambitious version, so this extra breadth is exactly what was requested, and most of it is concrete.\n\n**What only B adds:**\n- Learned rules are written back as readable `rules.toml` lines, which is a good point. A only partly matches it with \"past corrections learned locally.\"\n- Fuzzy deduplication for banks that change descriptions when a transaction goes from pending to posted.\n- Each bank-profile contribution comes with an anonymized fixture CSV as its test.\n- A \"deliberately not do\" list. Its warning against bank sync is sensible, but it is a restraint rather than an improvement.\n- An offer to look at the code.\n\nThese are real, but B's design is a smaller subset of A's.\n\n**Weaknesses in A.** It includes opt-in open banking, which strains the local-only principle, though A labels it clearly. Its quarterly plan is heavy for one maintainer. Neither problem is fatal, because A's section 8 deals with maintainer load and its \"~95%\" figure is presented as a target, not a measured result.\n\nOn balance, A carries many more distinct, usable ideas.\n\nWINNER: A",
+  "cost_usd": 0.0946098,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "cmd",
+  "reason": "t silently undo a fix.\n- **Synthetic fixtures and redacted samples** for contributed bank formats. This solves the real problem that users can't share their bank data.\n- **Drift detection** when a bank silently changes its CSV format.\n- **An offline merchant database**, downloaded whole so lookups reveal nothing, with k-anonymous opt-in contributions.\n- **Splits, tags and refund linking**, so one Amazon order or one returned jacket is counted correctly.\n- **Accruals and sinking funds**, so annual bills don't distort individual months.\n- **Learned baselines** instead of limits the user has to guess.\n- **A \"safe to spend today\" figure** and a what-if command.\n- **An MCP gateway with capability scoping**, so AI assistants see only what the user allows.\n- **Household ledgers** with split rules and settle-up.\n- **A lossless `rules.toml` migration**, and the test \"does a user who never reads the docs get a more correct report?\"\n\nB also recommends a sensible first step: build stable transaction identity first, then ship the subscription feature as the first visible win.\n\n**B's weaknesses:** the 12-month roadmap is unrealistic for one maintainer. Q4 alone includes encrypted CRDT sync and open-banking connectors. However, B partly addresses this by turning formats and merchant mappings into community-maintained data. Since the brief was \"most ambitious,\" the extra scope is mostly real value rather than padding, and B does not claim to have checked anything it couldn't know.\n\nWINNER: B",
+  "cost_usd": 0.0955058,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

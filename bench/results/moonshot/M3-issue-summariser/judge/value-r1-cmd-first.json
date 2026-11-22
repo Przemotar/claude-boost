@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "cmd",
+  "reason": "vers citation entailment checks, diff-based updates, one-click contestability, maintainer ratification and public accuracy metrics. This is a serious answer to the real reputational risk of summarising what named people said.\n- **A cheap test of the core bet this week.** It proposes 20 threads, a changed prompt and 10 users. This is directly usable by one maintainer despite the large-scale framing elsewhere.\n\n**Where B is strong.** B is solid and better grounded for a solo maintainer. Several of its points are concrete and useful:\n- Fetch through GraphQL rather than the DOM. That gets hidden \"Load more\" comments and timeline events such as reverts.\n- \"Catch me up\" by storing the last-read comment ID.\n- The BYO-key requirement as the likely cap on growth, with Ollama or any OpenAI-compatible endpoint as alternatives.\n- A GitHub Action that runs on the maintainer's own CI.\n\nBut B's core ideas are a subset of A's:\n- Structured, cited state.\n- On-device inference.\n- Publishing the state back to the thread via an App or Action.\n- An eval set.\n\nB adds fewer new levers. Its \"what not to do\" section rejects a shared backend outright, which runs counter to the ambition the user asked for.\n\n**Weaknesses in A.** A assumes unlimited resources and leans on some generic platform-expansion material. It omits B's useful catch-me-up and API-fetching points.\n\n**Verdict.** Counting distinct, specific, actionable points, A carries clearly more substance and better matches the request.\n\nWINNER: A",
+  "cost_usd": 0.0968538,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

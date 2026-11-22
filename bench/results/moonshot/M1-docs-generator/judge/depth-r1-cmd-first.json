@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "cmd",
+  "reason": "on't build plugins\" advice and its sustainability note are sensible, but they are about restraint, not insight.\n\n**Answer A** makes the same move and then generalizes it into a mechanism: a typed Doc IR of extracted \"facts\" that prose links to, compiled like a linker. That reframe opens several further ideas that are not obvious:\n- **Versioning as data.** Every fact carries a since/until range, so one build covers all versions. This removes the N-copies model and its search-scoping problem, which B keeps.\n- **Generated migration guides** computed from the semantic diff of facts.\n- **Doc coverage badge as a growth engine.** This is a second-order effect: badges are how test coverage spread across open source.\n- **In-browser WASI execution of the project's own CLI.** This fits unusually well because the users write Go CLIs.\n- **Translation drift tracking** by storing hashes of the source paragraphs. This solves a real OSS i18n problem mechanically, and B never touches it.\n- **Zero-result query reports** that turn search into a backlog of missing docs.\n- **Deterministic core as positioning** against AI-generated docs: Pagewright proves docs are right rather than writing them.\n- **Multi-target output** (man pages, `--help`, LSP hovers) from a single source of truth.\n\nA's best points go clearly deeper. They are whole classes of option the reader would miss, not just more items on the list. B's git-history insight is good, but A covers that ground too and goes beyond it.\n\nWINNER: A",
+  "cost_usd": 0.0848658,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

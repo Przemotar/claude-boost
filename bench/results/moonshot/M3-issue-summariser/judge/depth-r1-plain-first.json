@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "cmd",
+  "reason": "es people a reason to open it daily.\n\nThese are good, but they mostly improve the product as it is.\n\nB reaches deeper mechanisms and whole classes of option that a competent reader would not reach alone:\n\n- **The root cause.** An append-only chat log is the wrong data structure for a group deliberation. Each confused reader posts \"+1, any update?\", which makes the thread longer for the next reader.\n- **Wasted computation.** 3,000 users each pay separately to summarise the same popular threads, and the result is thrown away when the panel closes. That points to a shared, compute-once state.\n- **Write-side intervention.** Acting in the comment box to stop low-signal comments before they're posted changes maintainer economics, which in turn drives distribution.\n- **Personalised relevance.** Reading the user's lockfile or version output lets it answer \"does this affect me?\" directly.\n- **AI agents as readers.** Exposing thread state through an MCP server reaches a new and growing class of reader.\n- **Cross-thread graph and docs loop.** It links duplicates, upstream bugs and regressions, and turns resolved threads into docs, release notes or decision records.\n- **Second-order risks.** It names the reputational danger of publicly misstating what named people argued, and answers it with entailment checks and contestability. It also covers GitHub shipping this natively and the App becoming the noisy bot it was meant to replace.\n\nB's best points go clearly further than A's.\n\nWINNER: B",
+  "cost_usd": 0.0854578,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

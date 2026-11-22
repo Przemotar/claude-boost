@@ -1,0 +1,47 @@
+{
+  "command": "hostile-critique",
+  "subject": "H3-llm-support-bot-cost",
+  "arm": "plain",
+  "rep": 2,
+  "result": "# Don't approve the plan as written: it underestimates cost by about 6x\n\n## 1. The arithmetic skips the turn multiplier (critical)\n\nYour per-turn token figures are multiplied by conversations, not by turns.\n\n- Turns per month: 120,000 × 6 = **720,000**\n- Input: 720,000 × 3,000 = 2,160 M tokens → **6,480 USD**\n- Output: 720,000 × 300 = 216 M tokens → **3,240 USD**\n- **Total: about 9,720 USD a month** before any optimisation, against a 2,000 USD budget.\n\n## 2. The caching plan won't work as described (critical)\n\nPrompt caching matches on an **exact prefix**. If the system prompt starts with the current timestamp and the user's ID, every request has a different prefix. Nothing after it will ever be a cache hit. Cache writes are usually billed at a premium (on Anthropic's API, 1.25x base for the 5-minute TTL). So this setup could make input cost *higher*, not 90% lower.\n\n**Fix:** order the prompt from most static to most dynamic:\n1. Static system prompt\n2. Retrieved articles and the conversation history, appended in order\n3. Anything per-request\n\nKeep the timestamp and user ID out of the prompt entirely. Log them in your own request logs or the API's metadata field. That also stops you sending a user identifier to the model vendor on every call, which your privacy review will likely prefer.\n\n## 3. Even fixed, \"90% off input\" is too optimistic\n\n- Cache *reads* cost about 10% of base, but only the cached portion gets that discount. New user messages, newly retrieved articles, and the first turn of each conversation are paid at full price or at the write premium.\n- Retrieved articles differ per query, so they can't be shared across conversations. They only become cacheable within a conversation, as part of the growing history.\n- Check your model's minimum cacheable length. A 2,000-token system prompt is below the threshold for some models.\n- **Output is never cached.** At 3,240 USD it becomes your largest line item once input is optimised.\n\nA rough estimate with caching correctly implemented: input falls to around 2,000–3,000 USD. That puts the total at **about 5,500–6,500 USD a month**.\n\n## 4. Check the 3,000 input tokens per turn\n\nA 2,000-token system prompt leaves only about 1,000 tokens per turn for articles *and* history. By turn 6, five prior exchanges of about 400 tokens each add about 2,000 tokens of history alone, before any articles. A realistic average is probably 4,000–5,000 tokens. Measure it rather than assume it.\n\n## 5. Missing from the budget\n\n- Retries and errors\n- Embedding and retrieval costs\n- Any classifier or guardrail calls\n- Staging, testing and evaluation traffic\n- Volume growth and seasonal peaks\n\nA 23% contingency is thin for a first-time estimate.\n\n## Recommendation\n\n1. Fix the prompt ordering and move the debug fields to logs.\n2. Run a 1–2 week pilot. Read actual usage from the API responses: input tokens, cache-read tokens, cache-write tokens and output tokens.\n3. For now, budget about **8,000 USD a month** if caching is fixed and verified in the pilot, or **11,000–12,000 USD** if it isn't. Set spend alerts and a `max_tokens` cap on output.\n4. Re-baseline the budget from the pilot data.\n\nIf you want to cut cost further, the biggest levers are:\n- Shorter responses, since output is the dominant cost\n- Trimming history, by summarising older turns\n- A cheaper model for simple queries",
+  "cost_usd": 0.0752018,
+  "duration_ms": 32044,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2678,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 2682,
+    "output_tokens_details": {
+      "thinking_tokens": 1459
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2678,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2682,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 2678,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2678
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "exit_code": 0
+}

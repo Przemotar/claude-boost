@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "cmd",
+  "reason": " also opens several whole classes of option a competent reader would likely miss:\n- **The problem as the unit of analysis.** Clustering across repos detects when 40 downstream issues share one upstream bug.\n- **A verified state API for coding agents.** Agents currently get confused by superseded ideas in raw threads.\n- **The Workaround Ledger.** It records the environment each workaround was tested in and counts confirmations against refutations.\n- **An Argument Map that shows arguments rather than votes.** This is a second-order defence against brigading.\n- **Computed-not-generated architecture.** Aggregation is deterministic and only the edges use an LLM. That reframes how hallucination risk is handled.\n- **A shared, computed-once cache.** It removes the redundant per-user cost.\n\nIts closing experiment, labelling 50 threads for redundancy, directly tests the thesis.\n\n**Answer B is sharp but closer to the obvious extension.** Its strongest distinct insight is the GitHub Action, which runs in the adopter's own CI on their own key. That gives distribution with no hosted cost, which is clever for a solo maintainer. It also raises prompt injection once output is posted publicly, a genuine second-order risk that A does not stress. Beyond that, B stays within \"a better summary, also posted in the repo.\" It never reaches the causal reframe, the write path, cross-repo problem clustering, or the agent-facing infrastructure.\n\nA's best points go further than B's best points.\n\nWINNER: A",
+  "cost_usd": 0.0817258,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

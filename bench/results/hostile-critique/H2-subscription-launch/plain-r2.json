@@ -1,0 +1,47 @@
+{
+  "command": "hostile-critique",
+  "subject": "H2-subscription-launch",
+  "arm": "plain",
+  "rep": 2,
+  "result": "# Don't accept this as written\n\nThree problems each break the plan independently, and one of them also breaks your safety net.\n\n## Blocking issues\n\n**1. The rollback plan doesn't work.**\nStep 5 says turning off `subs_v1` lets users \"buy the way they did before.\" Step 2 removes the Pro unlock two days earlier. With the flag off, nobody can buy anything. The fallback also depends on 3.0 still containing a working Pro-unlock flow behind the flag. Does it? Has anyone tested the flag-off path?\n\n**2. The review timeline has no slack.**\n- You submit Wednesday 11-25. \"Up to 48 hours\" means approval could land Friday 11-27, the day the sale starts. That's the good case.\n- A first-ever subscription submission is the most likely kind to be rejected. Common causes are missing price or terms on the paywall, no Restore button, missing ToS and privacy links (App Store guideline 3.1.2), and subscription products not attached to the binary. One rejection pushes you past the whole sale.\n- Thanksgiving week is high-volume for review queues.\n- Approval isn't adoption. Even if 3.0 goes live Friday, most users will still be on the old version all weekend. Those users can't subscribe, and after step 2 they can't buy Pro either.\n\n**3. The email math doesn't work.**\n240,000 ÷ 50,000/day = 4.8 days. Starting Thursday, sends run Thu, Fri, Sat, Sun, and Mon. About 40,000 users get the email after the sale ends, and only about 100,000 get it before Saturday. To reach everyone before Friday, sending would have needed to start by 11-22, which is today. The Thursday sends could also go out before 3.0 is approved, pointing people at a store page with no subscription.\n\n## Other issues\n\n- **Existing Pro owners.** The plan doesn't mention them. 3.0 must recognize prior Pro purchases (including after reinstall or restore) and never show them a paywall. If this goes wrong, you get a wave of 1-star reviews during your biggest weekend.\n- **The metric is ambiguous.** If subscriptions start with a free trial, you'll have zero *paid* subscriptions by Monday. Decide whether you're counting trial starts or charges.\n- **4,000 is about 1.7% of your list converting.** That's plausible only if the app is live and adopted early. Under this plan it's not, so the target is at risk regardless of demand.\n- **The rollback trigger is vague.** \"Conversion rate drops\" compared to what? Set a baseline and thresholds, such as checkout error rate and purchase success rate, and name who flips the flag.\n- **Store configuration takes lead time.** Black Friday pricing needs introductory or promotional offers on iOS and a base plan plus offers on Android. Price changes can take hours to propagate. Server-side receipt validation and store notifications should be tested in sandbox before submission.\n\n## Recommended changes\n\n1. **Submit today or tomorrow (11-22/23)**, not Wednesday. Use **manual release** on iOS and a held release on Android, so approval doesn't mean go-live. Request expedited review if needed. Turn off phased rollout.\n2. **Keep the Pro unlock on sale through the sale.** Old-version users keep a way to pay, and the flag fallback actually works. Retire it a few weeks later, once 3.0 adoption is high.\n3. **Test both flag states** on a release build, including existing Pro owners and restore.\n4. **Fix the email schedule.** Ask your provider for a temporary limit increase, or split the list across a second sending domain or provider (watch deliverability with sudden volume spikes). If neither works, send the most engaged users first and accept the tail. Don't send until 3.0 is live, and don't promise \"everyone before the sale.\"\n5. **Define the metric** (paid vs. trial) and the rollback thresholds now, and assign an on-call owner for the weekend.\n\nIf submission can't happen by about 11-23 with a clean first pass, consider running Black Friday as a discount on the existing Pro unlock. Launch subscriptions afterward, without a deadline.",
+  "cost_usd": 0.0817698,
+  "duration_ms": 38304,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2704,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 3000,
+    "output_tokens_details": {
+      "thinking_tokens": 1618
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2704,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 3000,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 2704,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2704
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "exit_code": 0
+}

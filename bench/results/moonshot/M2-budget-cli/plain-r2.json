@@ -1,0 +1,47 @@
+{
+  "command": "moonshot",
+  "subject": "M2-budget-cli",
+  "arm": "plain",
+  "rep": 2,
+  "result": "# The most ambitious version: stop making people write rules\n\nRight now the user does the hardest part. They write regexes, keep them current, and ledgerline applies them. The most ambitious improvement is to **make the tool learn your categorisation from your own corrections, while keeping it local, transparent and auditable.** Everything else builds on that.\n\n## The core bet: rules become an output, not an input\n\n1. **Persistent ledger.** Imports go into a local SQLite store instead of being processed once per run. Imports become idempotent: overlapping CSV exports get deduplicated, and history accumulates.\n2. **Review loop.** `ledgerline review` shows uncategorised or low-confidence transactions one at a time, and you label them with a keystroke. Most budget tools are abandoned at this step, so it has to be fast and pleasant. It's the product.\n3. **Rule synthesis.** From your labels, ledgerline proposes rules, for example: *\"You labelled 14 transactions matching `TESCO|SAINSBURY` as Groceries. Add rule? [y/n/edit]\"* Accepted rules go into `rules.toml`, which stays the single source of truth. You get learning without a black box, and power users keep full control.\n4. **Fallback classifier.** For anything no rule matches, a small on-device model (TF-IDF plus logistic regression is plenty) trained only on your history suggests a category with a confidence score. It only suggests; it never silently decides.\n\nThis keeps the \"local only\" promise. That promise is ledgerline's real differentiator against Mint-style apps, so I wouldn't trade it away.\n\n## What the persistent ledger unlocks\n\nOnce history exists, several features become cheap:\n\n- **Forecasting instead of after-the-fact flags.** Today's report says \"you went over.\" With history it can say \"at this pace you'll exceed Eating Out around the 19th.\" Predicting the overspend changes behaviour; a report after the fact doesn't.\n- **Recurring and subscription detection.** Same merchant, similar amount, regular interval. It can flag price increases and subscriptions you forgot about.\n- **Transfer matching.** Pair the outgoing and incoming sides of moves between your own accounts so they don't count as spending. Multi-account users hit this bug constantly.\n- **Trends.** Month-over-month and year-over-year by category.\n- **Export to plaintext accounting** (Beancount, hledger). This gives power users an exit to a bigger ecosystem and makes ledgerline the friendly on-ramp to it.\n\n## Make bank formats a community asset, not maintainer work\n\nWith one maintainer, every new bank's CSV quirks are a bottleneck. I'd move format handling into declarative **bank profiles**: small TOML files covering column mapping, date format, decimal separator, sign convention and encoding. I'd add auto-detection from header fingerprints and a `ledgerline profile new` wizard that builds one from a sample file. Users can then contribute profiles as data files, with no code review of parser logic. That's how 600 users can help a single maintainer scale.\n\n## What I would deliberately *not* do\n\n- **No bank API sync** (Plaid and similar). It breaks local-only, adds credentials and liability, and creates a support burden one person can't carry.\n- **No web UI or app yet.** A good TUI review screen (Textual, for example) gets most of the value at a fraction of the maintenance.\n- **No opaque ML deciding categories.** It must always explain itself (\"matched rule X\" or \"suggested, 72% confident, similar to these 3 past transactions\").\n\n## Order I'd build it in\n\n1. SQLite ledger, idempotent imports and dedup. This is the foundation and fixes real pain immediately.\n2. Bank profiles and auto-detection.\n3. `review` TUI plus rule suggestions. This is the headline feature.\n4. Fallback classifier.\n5. Forecasting, recurring detection, transfer matching.\n6. Beancount/hledger export.\n\nEach step ships on its own and is useful without the next, which matters with one maintainer. Existing `rules.toml` files keep working unchanged throughout, so nobody's setup breaks.\n\n**The main risk** is scope creep turning a sharp tool into a half-finished finance suite. The guardrail is that every feature must reduce the time from \"downloaded CSV\" to \"trustworthy monthly picture.\" Anything that doesn't serve that gets cut.\n\nIf the codebase is available, I can look at how import and categorisation are structured now and sketch the ledger schema and migration path for step 1.",
+  "cost_usd": 0.0629738,
+  "duration_ms": 25811,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2477,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 2151,
+    "output_tokens_details": {
+      "thinking_tokens": 654
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2477,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2151,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 2477,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2477
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "exit_code": 0
+}

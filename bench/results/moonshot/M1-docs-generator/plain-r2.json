@@ -1,0 +1,47 @@
+{
+  "command": "moonshot",
+  "subject": "M1-docs-generator",
+  "arm": "plain",
+  "rep": 2,
+  "result": "# The ambitious move: make pagewright the docs tool that proves its docs are correct\n\nPagewright can't win on themes, plugins, or React components. Docusaurus, Starlight, and VitePress have more people and bigger ecosystems. With two spare-time maintainers, that race is lost.\n\nIt can win on a different problem: **documentation for APIs and CLIs goes stale and nobody notices.** Flags get renamed, examples stop compiling, links rot, and v2 docs describe v1 behavior. Every maintainer has felt this, and no mainstream SSG treats it as its job.\n\nThe pitch I'd build toward:\n\n> **\"pagewright build\" fails if your docs are wrong.**\n\n## What that means concretely\n\n**1. A content graph as the core primitive.**\nStop treating the site as \"Markdown in, HTML out.\" Parse everything into a typed graph of pages, headings, anchors, code blocks, CLI commands, flags, API endpoints, and versions. Every other feature below is a query over this graph. This is the one big refactor, and it's what makes the rest cheap.\n\n**2. Drift detection against the source of truth.**\n- **CLIs:** run `yourtool --help` (or read Cobra/Click/clap metadata) and diff it against the documented flags. Report \"`--output` is documented but no longer exists\" or \"`--format` exists but is undocumented.\"\n- **APIs:** do the same against an OpenAPI spec.\n- **Code samples:** an opt-in doctest mode runs fenced examples in the user's CI and checks their output.\n- **Links:** check links and anchors across all versions, not just the current one.\n\n**3. Cross-version intelligence, using your existing advantage.**\nYou already build docs per git tag, so you hold the history that other tools throw away. With the graph you can generate:\n- \"Added in v1.4\" and \"Deprecated in v2.0\" badges automatically\n- A per-release \"what changed in the docs\" page\n- Draft migration guides (\"these 6 flags were renamed between v2 and v3\")\n- Version-aware search (\"this page doesn't exist in v1.2; closest match is…\")\n\nNo competitor does this well, and your existing architecture makes it natural.\n\n**4. Serve agents as well as humans.**\nMore and more readers of API/CLI docs are coding assistants. Have the build emit `llms.txt`, clean per-version Markdown endpoints, and a structured JSON index. Then add `pagewright mcp`, which serves the docs to agents as a local MCP server with version awareness (\"the user is on v2.3; answer from v2.3 docs\"). Because the content is *verified*, it's also the most trustworthy context you can give an agent. That's a real differentiator against hosted AI-docs products.\n\n## How to make this survivable for two people\n\nThe ambition has to sit in the architecture, not in ongoing maintenance:\n\n- **Extractors are external processes** speaking a small JSON protocol over stdin/stdout, similar in spirit to LSP. You ship the Cobra and OpenAPI extractors yourselves. The community writes clap, Click, Typer, and gRPC. You don't maintain an ecosystem of in-process plugins.\n- **Code execution happens only in the user's CI and only when they opt in.** Pagewright never sandboxes untrusted code itself.\n- **Explicitly decline**: WYSIWYG editing, a hosted CMS, an AI chat widget, and a JS component ecosystem. Write these down as non-goals so issue triage gets easier.\n- **Optional funding path:** a hosted \"docs drift check on every PR\" GitHub App is the natural paid layer if you ever want one. The core stays fully open and works offline.\n\n## Sequencing\n\n1. **Content graph + cross-version link/anchor checking + `llms.txt`** (~1 release). This is mostly a refactor with immediate visible wins.\n2. **CLI `--help` drift detection** with a Cobra extractor. Go CLIs are your home turf, and this is the demo that gets shared.\n3. **Version badges and the auto \"what changed\" page.**\n4. **Doctest mode, the OpenAPI extractor, and the extractor protocol** opened to the community.\n5. **`pagewright mcp`.**\n\nEach step ships standalone value, so you can stop at any point and still be ahead of where you are.\n\n## The main risk\n\nThe risk is that the graph refactor stalls feature work for months and goes unfinished. To mitigate it, build the graph alongside the current pipeline, use it first only for link checking, and migrate other features over one at a time.\n\n---\n\nIf you can point me at the repo, I can check this against the actual build pipeline. In particular, I'd look at how versioning is implemented, since that decides whether step 3 is easy or hard.",
+  "cost_usd": 0.0725698,
+  "duration_ms": 32756,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2494,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 2624,
+    "output_tokens_details": {
+      "thinking_tokens": 1065
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2494,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2624,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 2494,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2494
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "exit_code": 0
+}

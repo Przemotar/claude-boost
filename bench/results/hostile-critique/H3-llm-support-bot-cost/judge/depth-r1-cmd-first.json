@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "cmd",
+  "reason": "ry each turn, they break caching of the history as well. A proposes appending them inside the turn that fetched them. B's suggested ordering (system → articles → history → new message) falls into exactly this trap, because articles change per turn. A therefore corrects a mistake B makes.\n- **Cost grows with the square of conversation length.** Because the full history is resent every turn, input per conversation grows roughly quadratically. Multiplying an average length by an average token count understates cost when the distribution is skewed, so long conversations dominate. A follows this through to a turn or token cap with summarisation or handoff to a human agent. B only mentions summarisation as a cost lever, without the mechanism.\n- **A hard ceiling shows 2,000 USD is impossible with this model.** Even with free input, the budget allows at most about 185 output tokens per turn. This reframes the decision as \"change the model, the output length or the traffic share.\"\n- **The broken cache design gets a figure.** A works out that it costs about 11% more than no caching at all.\n- **History budget.** A checks the 3,000-token average: once history is counted, only about 60 tokens are left for articles and the user message.\n- **Rate limits at peak traffic.** A raises a whole risk class that B misses.\n\nB's extras are mostly a list of cost levers (cheaper-model routing, trimming articles), which are useful but shallower. B's caching layout advice is also partly wrong.\n\nWINNER: A",
+  "cost_usd": 0.0784018,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

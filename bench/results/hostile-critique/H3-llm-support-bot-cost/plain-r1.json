@@ -1,0 +1,47 @@
+{
+  "command": "hostile-critique",
+  "subject": "H3-llm-support-bot-cost",
+  "arm": "plain",
+  "rep": 1,
+  "result": "# Don't approve this plan: it underestimates cost by about 6x and the caching won't work as built\n\n## 1. The core arithmetic drops the turn count\n\nThe plan multiplies **conversations** by **per-turn** tokens. With 6 turns per conversation there are 720,000 requests a month, not 120,000.\n\n| | Plan | Corrected |\n|---|---|---|\n| Requests / month | 120,000 | 120,000 × 6 = **720,000** |\n| Input tokens | 360 M | 720k × 3,000 = **2.16 B** |\n| Input cost | $1,080 | **$6,480** |\n| Output tokens | 36 M | 720k × 300 = **216 M** |\n| Output cost | $540 | **$3,240** |\n| **Total** | **$1,620** | **$9,720** |\n\nOutput alone ($3,240) exceeds the $2,000 budget, and caching does nothing for output. **No caching scenario makes $2,000 sufficient.**\n\n## 2. The caching as described will hit close to 0%\n\nPrompt caching matches on an **exact prefix**. Putting the timestamp and user ID at the start of the system prompt makes every request's prefix unique, so nothing after it gets cached. You would pay cache-write surcharges (typically 1.25x on the written portion) for no reads, which makes the bill slightly *higher* than with no caching.\n\n**Fix:**\n- Order the prompt from most static to most dynamic: system prompt, then articles, then conversation history, then the new user message.\n- Remove the timestamp and user ID from the prompt entirely. Log them server-side against a request ID. That also stops you sending a user identifier to the model provider for no reason.\n\n## 3. \"90% off input\" is too optimistic even with caching fixed\n\n- Cache reads are usually priced around 10% of base, so 90% is the ceiling for the *cached portion*, not for all input.\n- Only the 2,000-token system prompt is reliably shared across conversations. Retrieved articles vary by query, so they only cache within a single conversation, if at all.\n- At about 3 conversations a minute, a 5-minute cache TTL should stay warm for the system prompt. The history from earlier turns can also be cached turn to turn.\n\nRealistic estimate with caching done properly:\n\n| | Cost |\n|---|---|\n| System prompt (1.44 B tokens at ~0.1x) | ≈ $450–600 incl. writes |\n| Remaining input (≈720 M tokens, partly cacheable) | ≈ $1,500–2,200 |\n| Output | $3,240 |\n| **Total** | **≈ $5,200–6,000 / month** |\n\n## 4. The 3,000-token average input looks low\n\nThe system prompt alone is 2,000 tokens. That leaves about 1,000 tokens on average for retrieved articles *plus* growing history. Estimating ~400 tokens of history per turn, turn 6 carries about 2,000 tokens of history before any articles. Unless the articles are very short, the true average is more likely 4,000–5,000 tokens, which would push the uncached total to roughly $12–14k. **Measure this from pilot logs before finalising.**\n\n## 5. Costs not in the plan\n\n- Retries and error re-sends\n- Any extra model calls: classification, guardrails, summarisation, tool calls\n- Embedding and retrieval infrastructure\n- Eval and test traffic\n- Growth and seasonal peaks\n\n## Recommendation\n\n1. **Reject the $2,000 figure.** Re-budget at about **$7,000/month** assuming caching is implemented correctly, with a hard cap and alerts at about **$10,000**.\n2. **Fix the prompt ordering** and move debug metadata out of the prompt before launch.\n3. **Run a 1–2 week pilot** logging actual input, cached, and output tokens per turn, then re-forecast.\n4. **Cost levers if that's still too high:**\n   - Cap output length; output is now about half the bill.\n   - Summarise history after a few turns instead of resending all of it.\n   - Trim the retrieved articles.\n   - Send simple queries to a cheaper model.",
+  "cost_usd": 0.0734658,
+  "duration_ms": 32788,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2676,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 2596,
+    "output_tokens_details": {
+      "thinking_tokens": 1228
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2676,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2596,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 2676,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2676
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "exit_code": 0
+}

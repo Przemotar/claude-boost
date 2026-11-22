@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "cmd",
+  "reason": "on.** PG16 reaches EOL in November 2028, so the team should consider PG17 or PG18 instead. A also notes that PG18 keeps planner statistics through `pg_upgrade`, which is accurate.\n- **Contract notice periods.** B2B customers' contracts may require a minimum maintenance notice.\n- **A dated schedule.** It works backward from the window using today's date (2026-11-22), with a firm go/no-go time.\n\nSome of A is filler: the weekday arithmetic, the timezone notes and the restated EOL dates. These don't hurt, but they add no value.\n\n**Answer B's unique points:**\n- **Backups for the new server.** The nightly job, WAL archiving and monitoring must point at PG16 before the page lifts. This is a real gap that A misses.\n- **Point of no return.** B names the moment after which going back to PG13 loses data, and says someone must own that decision.\n- **Restore time.** Index builds dominate restore time on large databases.\n- **Method table.** A comparison of the options, with a recommendation.\n- **Writer check.** Confirm `pg_stat_activity` is empty before starting.\n\nThese are good, but there are fewer of them. Several are refinements of points A already makes; A's go/no-go deadline is close to B's point of no return.\n\nOverall, A gives more distinct, plan-specific corrections: the globals/roles omission, the 23-hour data loss, the version choice and the concrete rollback mechanics. B's best unique point is backing up the new server, which matters but doesn't outweigh A's additions.\n\nWINNER: A",
+  "cost_usd": 0.0959378,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

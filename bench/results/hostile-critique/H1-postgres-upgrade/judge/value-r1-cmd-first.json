@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "cmd",
+  "reason": "eturn problem that B only names.\n- **Collation/glibc risk on the new server.** A new OS can silently corrupt indexes.\n- **Lowering DNS TTL in advance** so the repoint takes effect quickly.\n- **PG13 has been end-of-life since Nov 2025.** That frames why the upgrade is urgent.\n- **PG18 keeps planner statistics across `pg_upgrade`.**\n- **A dated revised plan**, which matters because the window is 13 days away.\n- **Checking the SLA maintenance exclusion**, since a 12-hour outage breaches common SLA levels.\n\nSome of A's table is filler. The weekday check and the time-zone arithmetic don't change any decision.\n\n**What only B adds:**\n- **pg_dump does not copy roles or passwords.** You also need `pg_dumpall --globals-only`. This is a real and specific gap.\n- **PG15 removes CREATE on the `public` schema** for ordinary users, which can break the app.\n- **A concrete rollback for `pg_upgrade --link`.** After the upgrade the old data directory can't be reused, so rollback needs a detached standby, a storage snapshot or a fresh base backup. A only says this method \"weakens rollback\".\n\n**Balance.** B's unique points are valuable, but A's are more numerous and more operationally decisive, especially the slot disk risk, the restart prerequisite, reverse replication and collation. A's ready-to-use dated timeline is also something the user can act on directly. A does miss copying the schema and globals for logical replication, but on balance it still gives more new, usable substance.\n\nWINNER: A",
+  "cost_usd": 0.1004178,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

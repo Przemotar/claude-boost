@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "cmd",
+  "reason": " be the default that `--encoding` overrides. This is a real hidden mechanism a competent reader might miss.\n- On Windows the locale default is typically cp1252, so UTF-8 files will garble or crash.\n- The blank-line bug shows up concretely in Excel.\n- A staged 0.9.1 → 0.10 → 1.0 release path. That is useful planning, but not new insight.\n- Its \"what 1.0 should mean\" section says only that CLI flags and output format are frozen.\n\n**Answer A's extras** go to the heart of what \"1.0\" means, which is the actual question:\n- `tidy()` lives in `cli.py` and nothing is exported. You must decide whether 1.0 freezes a library API or only the CLI, because whatever is stable at 1.0 must stay stable afterwards. This is a whole class of commitment risk the user is likely not thinking about.\n- Trimming is always on. If it might become optional or change, decide before 1.0, because changing a default later breaks the stability promise. This is a second-order consequence of semantic versioning applied to this specific tool.\n- Streaming and memory use are flagged as deferrable, which is reasonable triage.\n\nB's BOM point is the best single technical catch. A's points, though, reframe readiness as a contract question (what surface you are promising and which defaults you are locking in), which is the less obvious and more consequential insight for a 1.0 decision. A's opening about being unable to write a report file is irrelevant noise, but it doesn't reduce the depth of its best points.\n\nWINNER: A",
+  "cost_usd": 0.0702378,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

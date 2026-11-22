@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "cmd",
+  "reason": " idea is obvious.\n- **Personalised relevance.** Reading the user's lockfile or version output turns \"users report crashes\" into \"you're affected, here's your fix and your workaround.\" That is a different category of answer.\n- **AI agents as a reader class.** A treats coding agents as heavy readers of issue threads and proposes an MCP server and API for them. B misses this entirely.\n- **Trust as the core risk.** A sees that publicly summarising what named people argued is reputationally dangerous. It responds with a full design: citations required, a second verification pass, one-click contesting by participants, and public accuracy metrics.\n- **Other new options.** A also adds a cross-thread duplicate and upstream graph, turning resolved threads into docs PRs, and an open schema as a defence if GitHub ships its own summariser.\n\n**What B does well**\n\n- It makes a sharp diagnosis that the bring-your-own-key requirement, rather than demand, is probably what caps adoption.\n- It points out that timeline events (closed, reopened, reverted) are often the real answer to \"is this fixed?\"\n- Its \"catch me up\" mode, showing only what changed since the last visit, is a good idea.\n\nThese points are solid but more incremental. B also deliberately rules out a shared backend for feasibility reasons, which limits its ambition on a question that explicitly set feasibility aside.\n\nA's best points reach mechanisms, second-order effects and whole classes of option that B does not touch.\n\nWINNER: A",
+  "cost_usd": 0.0892058,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

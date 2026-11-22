@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "cmd",
+  "reason": "nt reader would find most of these by skimming the code against the README.\n\n**Where A goes further.** A's most distinctive point is concrete: a UTF-8 BOM ends up in the first header cell, so the default should be `utf-8-sig`, which `--encoding` would override. It also says plainly that stdout on Windows has the same line-ending problem. Both are useful details. They are refinements of a bug class both answers already found.\n\n**Where B goes further.** B looks past the bug list to what \"1.0\" actually commits you to:\n- **Library API.** `tidy()` lives in `cli.py` and `__init__.py` exports nothing. So you have to decide whether 1.0 promises only CLI stability or library stability too. A competent reader asking \"is this ready for 1.0?\" would probably miss that the public surface hasn't been defined.\n- **Defaults are part of the contract.** If trimming might ever become optional, decide before 1.0, because changing a default afterwards breaks semver.\n- **Encoding varies further.** The default also changes with Python version and UTF-8 mode, not just with the OS.\n- **Memory.** Streaming is flagged as a post-1.0 item, since the whole file is read into memory.\n\nThese are second-order points about the semantics of the release, not just defects to fix. That is the kind of insight the question is after.\n\nB's odd opening (\"Measured\", a report file it couldn't write) doesn't affect the substance.\n\nOn depth of the best points, B's framing of what 1.0 freezes beats A's BOM detail.\n\nWINNER: B",
+  "cost_usd": 0.0673938,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

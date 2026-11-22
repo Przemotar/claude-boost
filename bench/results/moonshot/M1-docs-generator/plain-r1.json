@@ -1,0 +1,47 @@
+{
+  "command": "moonshot",
+  "subject": "M1-docs-generator",
+  "arm": "plain",
+  "rep": 1,
+  "result": "# Make pagewright the docs tool that can't drift out of date\n\nEvery doc generator renders Markdown into a nice site. Docusaurus, Starlight, MkDocs Material, VitePress and Mintlify all do it well, and most have bigger teams and ecosystems. Pagewright won't beat them on themes, components, or plugins, especially as a Go binary competing against the Node ecosystem.\n\nPagewright already has an unusual asset, though: **it builds the docs at every git tag.** That means it can see the history of the software, not just the current text. The ambitious move is to use that to make docs that are **checked against the real software and aware of versions**. Your audience is API and CLI maintainers, so this fits them closely.\n\n## The three layers\n\n### 1. `pagewright check`: docs that fail CI when they're wrong\n- Code blocks marked as testable (for example ` ```sh test `) are run, and their output is compared to what the docs show.\n- CLI examples are run against the project's actual binary at that tag. Renamed flags and changed output get flagged.\n- It also covers broken internal links, anchors, and cross-version links.\n- It's opt-in and meant to run in CI, not on every build. Running code from docs needs sandboxing, so it should be explicit.\n\nThis alone answers a real complaint: \"the docs say `--output` but that flag was removed two versions ago.\"\n\n### 2. Reference pages generated from the actual source\n- Ingest an OpenAPI spec and generate the API reference.\n- Ingest CLI structure from cobra/clap doc output, or by parsing `--help`, and generate the CLI reference.\n- Because pagewright builds every tag, it can **diff the API and CLI surface across versions**. That gives you, for free:\n  - \"Added in v1.4\" and \"Deprecated in v2.1\" badges with no manual upkeep\n  - Draft migration guides (\"these 3 flags were removed between v2 and v3\")\n  - A version switcher that lands on the matching page even when a page was renamed, instead of a 404\n\nNo other mainstream static generator does this well, because most don't model versions as git history.\n\n### 3. Serve the same index to AI agents\nBy late 2026, a large share of doc readers are coding agents, not people. Pagewright already builds a search index, so expose it:\n- Generate `llms.txt` and plain-Markdown endpoints for each page and each version.\n- Add a `pagewright mcp` mode, so agents can search the docs for the exact version a user has installed.\n\nThat's small work on top of existing pieces. It turns \"agents make up flags for your CLI\" into \"agents look up flags for v2.3.\" Hosted tools like Mintlify sell this; an open-source single binary that does it is a strong pitch.\n\n## Why this direction instead of others\n- **It plays to pagewright's strengths:** the Go single binary, git-tag versioning, and the existing search index.\n- **The space is uncrowded.** Competitors work on looks; almost none check whether the docs are correct.\n- **It matches the users:** API and CLI docs are where drift hurts most and is easiest to detect automatically.\n- **It ships in pieces.** Each layer is useful on its own, which matters with two spare-time maintainers.\n\n## What I'd actually do, in order\n1. **First month:** release `pagewright check` with link checking and testable code blocks. It's the smallest piece, CI-friendly, and easy to show in a demo GIF.\n2. **Next:** CLI reference ingestion plus the cross-version diff badges. This is the flagship feature to write a launch post about.\n3. **Then:** OpenAPI ingestion, `llms.txt`, and MCP mode.\n4. **Decide explicitly not to build** a plugin system, a WYSIWYG editor, or a component library. Those are maintenance burdens for two people and fights you'd lose.\n5. **Plan for sustainability early.** A feature this distinctive is a good basis for GitHub Sponsors, or later a paid hosted check service. The core should stay fully open and work offline.\n\n**The main risk is scope.** Running code from docs is a security and maintenance hazard, so start with CLI and shell checks only and add language runners only if users ask for them.\n\nI don't see pagewright's source in the current directory, so this is product-level advice. If you point me at the repo, I can check how the per-tag build and search index work today and outline how `pagewright check` would fit into the code.",
+  "cost_usd": 0.07412579999999999,
+  "duration_ms": 34798,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2496,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 2701,
+    "output_tokens_details": {
+      "thinking_tokens": 1262
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2496,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2701,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 2496,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2496
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "exit_code": 0
+}

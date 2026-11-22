@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "cmd",
+  "reason": "ges a code change affects, so maintainers see doc impact at review time.\n- **Running the project's own CLI in the browser.** The CLI is compiled to WASI and run in a sandboxed terminal widget, plus API playgrounds backed by mocks generated from the OpenAPI spec.\n- **Single-build versioning with version ranges on each fact.** This replaces N full builds per tag.\n- **Translation drift tracking.** Each translated paragraph stores the hash of its source, so changed English text marks the translation as stale.\n- **Smaller extras:** a zero-result query report, an LSP for authoring, conditional content by OS or version, and a deterministic, LLM-free core as a positioning point.\n- **A realistic first step.** It ends with `--help` parsing plus drift and coverage checks, which a small team could build in a few weeks.\n\n**Where A is stronger:**\n- It is better calibrated to two spare-time maintainers.\n- It gives an explicit \"don't build\" list (plugins, WYSIWYG editor, component library).\n- It warns about the security risk of running code from docs.\n\n**Where B overreaches:**\n- It assumes unlimited resources and a team of about five, which ignores the real constraint.\n- \"Many Pagewright users write Go CLIs\" is a claim B has no evidence for.\n\nStill, B's final \"if you could only do one thing\" section and its risks section partly make up for this. A's realism mostly reflects scoping the user could do themselves. B's extra length is mostly new, specific substance rather than padding.\n\nWINNER: B",
+  "cost_usd": 0.0868578,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

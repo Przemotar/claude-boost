@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "cmd",
+  "reason": "-period budgeting**: a small change with high value.\n- **A community merchant database** with a privacy design: only descriptor→category pairs are shared, and a mapping is accepted only after k distinct users submit it. This removes personal strings automatically. Combined with layered precedence (user rules > corrections > community DB > classifier) and a `ledgerline why` command, it directly attacks \"600 people writing the same regex.\"\n- **Standard formats**: CAMT.053, MT940, OFX, QIF. One parser covers many banks, which is a concrete leverage point A misses.\n- **Refund linking, replayable history and beancount/hledger export**, positioning ledgerline as an on-ramp to plain-text accounting.\n- **A synthetic fixture generator**, so new bank formats can be tested without anyone sharing real statements. This fixes a real privacy gap in A's \"anonymized fixture CSV\" suggestion.\n- Splits and tags, P2P and settle-up, household sync, and a query language with an inspectable local-LLM translation layer.\n\n**B's weaknesses.** Its scope is enormous for one maintainer, and the 95% accuracy figure is an aspiration, not a measurement. B does include a maintainer-survivability section and frames 95% as a target, so neither is a false claim of completed work. Since the user explicitly asked for maximum ambition, B's breadth is aligned with the request. A's extra restraint is a smaller advantage, and B handles the same concerns through opt-in plugins and its \"must not change\" list.\n\nWINNER: B",
+  "cost_usd": 0.0893458,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

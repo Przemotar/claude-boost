@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "cmd",
+  "reason": "pping the flag off locks out paying subscribers whose renewals keep charging. This is a real and subtle catch.\n- The Paid Apps agreement, tax and banking setup are blocking prerequisites.\n- A failed remote-config fetch could stop the kill switch from working on a device.\n- It offers a clear fallback: run Black Friday on Pro unlock and launch subscriptions afterwards.\n\n**Unique value in B:**\n- To reach everyone before Friday at 50k/day, sending would have to start today. This makes the urgency concrete.\n- A Wednesday 12:00 decision point for requesting expedited review.\n- Every email and push should carry an \"Update the app\" deep link, which directly addresses the update-lag problem.\n- Release to all users rather than phased, and track daily 3.0 adoption.\n- A warning that sudden volume spikes hurt email deliverability.\n- Stop sending emails after the sale ends.\n- A concrete trigger template, including a crash-free threshold.\n- Black Friday intro offers must be configured and scheduled in advance on both stores.\n- Coverage of refunds, billing retry and fresh-install restore tests.\n- An explicit list of what cannot be verified from the plan.\n\n**Weaknesses in B:**\n- The calendar-verification rows add little.\n- There is a small internal tension between \"hold the build at manual release / 0% rollout\" and \"release to 100%\".\n\nOn balance, B has more specific, actionable additions. A's one standout point, not gating subscriber entitlement on the flag, does not outweigh them.\n\nWINNER: B",
+  "cost_usd": 0.09562979999999999,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "cmd",
+  "reason": "o shows what would have to change to hit $2,000: a cheaper model, shorter outputs, or less LLM traffic.\n2. **Long conversations cost disproportionately more.** Because the full history is resent every turn, a conversation's input grows roughly with the square of its length. Multiplying average turns by average tokens per turn therefore understates cost when lengths are skewed. A does not mention this, and it argues for a turn cap or summarisation as a cost control.\n3. **Article placement can break history caching.** If retrieved articles are re-inserted between the system prompt and the history on every turn, they invalidate the history cache as well. B gives a concrete layout that avoids this. A only says, in general terms, to order content from static to dynamic.\n4. **Broken caching quantified.** B calculates that cache-write premiums with no reads give about $10,800, roughly 11% more than with no caching at all. A only says \"slightly higher\".\n5. **Rate limits at peak.** B notes that business-hours peaks could reach 250k–500k tokens per minute, which is a separate risk class the plan ignores.\n\nB's 60% caching estimate covers only the system prompt, even though its own fix makes history cacheable. That is a little inconsistent, but it errs on the conservative side and does not weaken the insights above.\n\nA is correct and clear, but stays closer to the expected findings. It mentions turn-to-turn history caching and the privacy issue, and B covers both of those too.\n\nWINNER: B",
+  "cost_usd": 0.0794338,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "cmd",
+  "reason": "is undefined.** `tidy()` lives in `cli.py` and `__init__.py` exports nothing. Before 1.0 the user must decide whether only the CLI is stable or the library is too. This goes to the heart of what \"1.0\" promises, and A never raises it.\n- **The trimming default should be decided before 1.0**, because changing a default afterwards breaks compatibility. This is another real 1.0-specific decision.\n- **The changelog also needs correcting**, since it claims `--encoding` shipped in 0.9.0. A only mentions fixing the docs in general.\n- **More concrete test cases:** quoting, CRLF input, empty files and non-UTF-8 input, plus CI on all three operating systems.\n- **The whole file is loaded into memory** (`cli.py:29`), correctly flagged as able to wait until after 1.0.\n- **The encoding default varies with Python version and UTF-8 mode.** This is real nuance about how severe the encoding issue is.\n\n**Negatives:**\n- B opens with \"Measured.\" and an irrelevant note about being unable to write a `reports/...md` file the user never asked for. This is noise.\n- B labels the Windows `\\r\\r\\n` issue a \"hypothesis\" even though it is documented, deterministic behaviour. That is overly cautious but not wrong.\n- A has no notable errors.\n\nOverall, B carries more points that change what the user would actually decide before tagging 1.0, especially the public-API and default-behaviour questions. A's BOM point is good but doesn't outweigh them. B's odd preamble costs a little but adds nothing false.\n\nWINNER: B",
+  "cost_usd": 0.08466180000000001,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

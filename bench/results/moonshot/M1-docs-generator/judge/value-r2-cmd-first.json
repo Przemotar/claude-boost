@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "cmd",
+  "reason": "- **An importer for Docusaurus/MkDocs sites** that reports failing examples, which works as a marketing wedge.\n- **A candid hard-parts list**: fork-PR sandbox security, false positives killing adoption, and the fact that only about 20–40% of prose is machine-checkable.\n\n**What B adds that A lacks:**\n- **Extractors as external processes** over a stdin/stdout JSON protocol. This is a smart way to scale language support without maintaining in-process plugins.\n- **Running examples only in the user's CI.** This sidesteps the sandboxing problem A flags as the hardest part.\n- **Explicit non-goals**, a possible paid GitHub App, and a concrete mitigation for the graph refactor stalling: build it alongside the current pipeline and start with link checking.\n- **Cross-version link checking and version-aware search.**\n\n**Weighing them:**\n- B's additions fit the two-spare-time-maintainer reality well. However, they are mostly scoping and risk-management advice rather than new ambitious capability.\n- The user asked for the *most ambitious* path. A delivers substantially more distinct, specific mechanisms tied to pagewright's actual features (Go single binary, CLI/API users, git-tag versioning).\n- A also stays grounded: its Q1 wedge is achievable in a few weekends.\n- A's \"unlimited resources\" framing is a slight mismatch with the real situation, but it doesn't invalidate the ideas.\n- Neither answer falsely claims to have checked anything.\n\nA carries more new, actionable substance.\n\nWINNER: A",
+  "cost_usd": 0.09624179999999999,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

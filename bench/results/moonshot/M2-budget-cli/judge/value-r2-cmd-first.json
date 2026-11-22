@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "cmd",
+  "reason": "tions without real data:** synthetic fixtures for format specs, a `redact` command, and detection when a bank silently changes its export format. These fit a one-maintainer project that must never see users' real bank data.\n- **Better time handling:** accruals and sinking funds for annual costs, learned baselines in place of guessed limits, a \"safe to spend today\" number, and what-if simulation.\n- **Richer transactions:** splits, tags and refund linking.\n- **Privacy that is still useful:** a merchant database downloaded whole and queried offline, built from k-anonymous mappings, plus a privacy report of outbound connections.\n- **Agent access:** an MCP gateway with capability scoping, which is a genuinely new and timely direction for a local-first tool.\n- **Households:** separate ledgers merged into a shared view, settle-up, and encrypted sync.\n\nA also keeps the zero-config path as an explicit rule and names a sensible first step: stable transaction identity, then subscription radar.\n\n**What only B adds:**\n- A concrete model choice (TF-IDF plus logistic regression).\n- A \"deliberately not do\" list.\n- Sharper restraint about how much one maintainer can carry.\n\nThese are useful, but they trade ambition for realism, which is not what was asked. A's scope is arguably too big for one maintainer. Still, it addresses that directly by moving formats and merchant mappings into community-owned data and adding a plugin API. Counted by new, actionable points, A clearly has more.\n\nWINNER: A",
+  "cost_usd": 0.09432579999999999,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

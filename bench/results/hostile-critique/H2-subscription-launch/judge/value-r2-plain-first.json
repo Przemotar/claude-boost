@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "cmd",
+  "reason": " flag default.** It challenges `subs_v1` defaulting to ON. Its fix is to ship the flag OFF, make one real production purchase, then flip it remotely. This is a concrete, actionable improvement that A misses entirely.\n- **An email fix that fits the existing quota.** Extending the sale through Cyber Monday makes 5 send days × 50k cover the list. It also says to check whether the 50k/day limit is per calendar day or a rolling window, and in which time zone. These are practical details A lacks.\n- **A go/no-go gate.** Wed 25 EOD has an explicit fallback to the Pro unlock if either store hasn't approved, plus a trigger for requesting expedited review.\n- **Numbered rollback triggers.** It gives example thresholds, a named on-call owner for the US holiday weekend, and a time zone for the metric deadline.\n- **A funnel sanity check.** It shows that 4,000 from email alone would need an implausible conversion rate. The assumptions are flagged as illustrative, not presented as fact.\n- **A corrected day-by-day timeline.**\n\n**What A has that B doesn't:**\n- Splitting sends across a second domain or provider, with a deliverability caveat.\n- Disabling phased rollout.\n\nThese are minor. A's closing fallback (run Black Friday as a Pro-unlock discount) is roughly covered by B's go/no-go.\n\nB's calendar-verification row is mostly confirmation, not new value, but it does no harm. B claims no checks it couldn't have done. Overall, B carries several more distinct, situation-specific actions.\n\nWINNER: B",
+  "cost_usd": 0.08736580000000001,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

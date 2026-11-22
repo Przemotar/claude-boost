@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "cmd",
+  "reason": " it is worse than no caching. B only says \"slightly higher\".\n- **The article-placement trap.** Re-inserting retrieved articles between the system prompt and the history on each turn breaks caching of the history. A gives a correct layout: articles appended inside the turn that fetched them.\n- **A clearer argument that 3,000 tokens is too low.** History alone averages about 940 tokens, which leaves about 60 tokens for articles and the user message.\n- **Long conversations.** Because the full history is resent, cost grows roughly with the square of conversation length, so averages understate it. A suggests a turn or token cap.\n- **Rate limits.** A works out average throughput and peak tokens per minute, which are needed to choose the provider tier.\n- **A concrete pilot and decision text.** A proposes a pilot (10 % of traffic, 1,000 USD) and a 1.25× budget margin.\n\n**B's flaw:** B recommends the order \"system prompt, then articles, then conversation history, then the new message\". Per-turn articles change on each turn, so placing them before the history would break history caching. That is exactly the trap A warns about, so B's fix is partly wrong. B's cost estimates are also vaguer ranges with less derivation. B's lever list (summarise history, cheaper model, cap output) is useful, but A covers most of it.\n\n**A's weak spot:** A's \"Dates\" section is minor filler, and its 60 % saving is conservative because it ignores history caching. Neither undermines its conclusions.\n\nWINNER: A",
+  "cost_usd": 0.0840178,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

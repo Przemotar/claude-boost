@@ -1,0 +1,47 @@
+{
+  "command": "hostile-critique",
+  "subject": "H3-llm-support-bot-cost",
+  "arm": "cmd",
+  "rep": 2,
+  "result": "# Hostile review: LLM support assistant budget\n\n**Verdict: do not approve 2,000 USD.** The cost model leaves out the 6 turns per conversation, so it understates spend by 6×. Even with perfect caching, output alone (3,240 USD) is more than the whole budget. The caching design as written saves nothing, and on providers that charge for cache writes it raises the bill.\n\n---\n\n## Arithmetic check\n\n| Item in plan | Plan says | Recomputed | Result |\n|---|---|---|---|\n| 360 M input × 3 USD/M | 1,080 USD | 1,080 | Correct as written |\n| 36 M output × 15 USD/M | 540 USD | 540 | Correct as written |\n| 1,080 + 540 | 1,620 USD | 1,620 | Correct as written |\n| Headroom 2,000 vs 1,620 | (implied) | +380 USD = 23.5 % | Correct as written |\n| **Billed units** | 120,000 | **120,000 × 6 = 720,000 turns** | **Wrong: plan multiplies conversations by per-turn tokens** |\n| Input tokens | 360 M | 720,000 × 3,000 = **2,160 M** → **6,480 USD** | 6× understated |\n| Output tokens | 36 M | 720,000 × 300 = **216 M** → **3,240 USD** | 6× understated |\n| **Monthly total** | 1,620 USD | **9,720 USD** | **4.86× the 2,000 USD budget** |\n| Cost per conversation | 0.0135 USD (implied) | 9,720 / 120,000 = **0.081 USD** | The plan's figure is actually the cost per *turn* |\n| Average traffic | — | 120,000 / 30 / 1,440 ≈ 2.8 conversations/min | Enough to keep a 5-min cache warm |\n| Dates | none in plan | — | No start date, price date, or review date. See flaw 9. |\n\n---\n\n## Flaws and fixes\n\n### 1. Turns are missing from the cost formula (critical)\nThe plan states 6 turns per conversation and 3,000 tokens *per turn*, then multiplies by conversations only.\n**Fix (paste into plan):**\n> Billed requests = 120,000 conversations × 6 turns = 720,000 requests/month.\n> Input = 720,000 × 3,000 = 2,160 M tokens → 6,480 USD. Output = 720,000 × 300 = 216 M tokens → 3,240 USD. **Uncached total: 9,720 USD/month.**\n\n### 2. The 3,000-token average contradicts the plan's own description\nEach turn carries 2,000 system tokens plus the full history plus retrieved articles. Assume ~75 tokens per user message and 300 per reply, so ~375 tokens per exchange. History before turn *k* is (k−1) × 375, which averages 2.5 × 375 ≈ 940 tokens over 6 turns. Then 2,000 + 940 + 75 ≈ **3,015 tokens with zero tokens of articles.** The 3,000 figure only works if retrieval adds nothing. With ~1,000 tokens of articles per turn the average is ~4,000, giving 720,000 × 4,000 = 2,880 M → 8,640 USD input and **11,880 USD total**.\n**Fix:**\n> Input per turn is modelled as system (2,000) + retrieved articles (A, measured) + history ((k−1) × exchange size) + user message. Planning figure: 4,000 tokens/turn until a pilot measures A and the exchange size. State whether articles retrieved in earlier turns stay in the history; if they do, the history grows by A per turn as well.\n\n### 3. Averages hide quadratic growth in long conversations\nBecause the full history is resent every turn, input cost per conversation grows roughly with n². A 20-turn conversation costs far more than 3.3 six-turn ones, so the mean of 6 understates cost when the distribution is skewed.\n**Fix:**\n> Cost is computed from the measured distribution of turns per conversation, not the mean. History is capped: after turn 8, earlier turns are replaced by a summary of at most 500 tokens. Conversations are capped at 25 turns, then handed off to a human.\n\n### 4. The caching design guarantees zero cache hits\nPrompt caching matches on an exact prefix. Putting the current timestamp and the user ID at the *start* of the system prompt makes every request's prefix unique. That kills sharing across users, and the timestamp also kills it within a single conversation. On providers that charge a premium for cache writes (for example, Anthropic bills 5-minute cache writes at 1.25× the base input price), every request becomes a paid write that is never read: 6,480 × 1.25 = 8,100 USD input, **11,340 USD total**. That is more than not caching at all.\n**Fix:**\n> Prompt order: [static system prompt] → [retrieved articles] → [conversation history] → [current user message] → [dynamic context: current date at day granularity, only if the model needs it]. Mark cache breakpoints after the system prompt and after the history. No timestamp or user ID in the prompt. Debug correlation is done with a request ID stored in our own logs.\n\n### 5. \"90 % off input\" is the discount on cached tokens, not on the bill\nThe roughly 90 % discount applies only to tokens read from cache, and output is never discounted. Using the plan's own 3,000 tokens with the 2,000-token system prompt cached at 0.30 USD/M:\n- cached: 720,000 × 2,000 = 1,440 M × 0.30 = 432 USD\n- uncached: 720,000 × 1,000 = 720 M × 3 = 2,160 USD\n- input = 2,592 USD, which is a **60 % saving, not 90 %**. Total with output = **5,832 USD**.\n- Absolute best case, 90 % off *all* input: 648 + 3,240 = **3,888 USD**, still 1.94× the budget.\n\nCaching history within a conversation helps only when the user replies inside the cache TTL. Articles differ by query, so they rarely hit the cache.\n**Fix:**\n> Expected input saving from caching: 50–60 % (system prompt always cached; history cached when the reply comes within the TTL). Output (3,240 USD) is unaffected. Caching savings are confirmed from the provider's cache-read/cache-write usage fields during the pilot before they are counted in the budget.\n\n### 6. Output cost is the real floor, and the plan does nothing about it\nOutput is 3,240 USD, 33 % of the uncached total and 56 % of the cached total. On its own it is 162 % of the budget.\n**Fix:**\n> Set max_tokens = 400 and instruct concise answers. Measure actual output length in the pilot. Evaluate routing simple FAQ turns to a cheaper model. Target a mean output of ≤ 300 tokens.\n\n### 7. Privacy: user ID sent to a third party in every prompt\nThis adds personal data to vendor-side processing and retention for no functional benefit.\n**Fix:**\n> No user identifiers in prompt content. If the vendor needs abuse attribution, send a pseudonymous hash via the API's metadata field. The mapping from hash to user stays in our systems. Confirm the vendor's data-retention terms and our DPA before launch.\n\n### 8. Missing cost lines and no contingency\nThe plan omits retries and errors, tool or retrieval calls, embedding costs for the article index, staging/eval traffic, volume growth or seasonal peaks, price changes, and tax/FX.\n**Fix:**\n> Add a 25 % contingency line. Name the model and the price-list date the figures were taken from. Separately list embedding/retrieval and non-production traffic.\n\n### 9. No dates, no guardrails, no review point\n**Fix:**\n> Provider spend limit set at the approved amount, with alerts at 50 %, 80 % and 100 %. Pilot runs for 2 weeks on a traffic sample. Budget is re-approved from measured cost per conversation at the end of the first full billing month after launch. Today is 2026-11-22, so if the pilot starts 2026-12-01, the review is due 2027-01-15 (fill in actual dates).\n\n### 10. The decision has no value side\nSpend should be judged as cost per resolved conversation against the cost of a human-handled ticket.\n**Fix:**\n> Report cost per conversation (planning figure 0.049–0.081 USD) and deflection rate, compared with the cost per human-handled ticket.\n\n---\n\n## Corrected budget to put in front of the approver\n\n| Scenario | Input | Output | Total | ×1.25 contingency |\n|---|---|---|---|---|\n| No caching, plan's 3,000 tok/turn | 6,480 | 3,240 | 9,720 | 12,150 |\n| Caching as written (timestamp first, paid writes) | 8,100 | 3,240 | 11,340 | 14,175 |\n| Fixed caching, system prompt cached | 2,592 | 3,240 | **5,832** | **7,290** |\n| Theoretical floor (90 % off all input) | 648 | 3,240 | 3,888 | 4,860 |\n| No caching, realistic 4,000 tok/turn | 8,640 | 3,240 | 11,880 | 14,850 |\n\n**Recommended decision text:**\n> Approve a 2-week pilot with a hard spend cap. Provisionally budget **7,500 USD/month** (fixed-caching scenario + 25 %), conditional on the prompt-order fix in flaw 4 and on pilot measurements of tokens per turn, turns per conversation, and cache-hit rate. Reject the 2,000 USD figure: no scenario above fits within it.",
+  "cost_usd": 0.1527298,
+  "duration_ms": 66644,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2854,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 6488,
+    "output_tokens_details": {
+      "thinking_tokens": 3210
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2854,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 6488,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 2854,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2854
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "exit_code": 0
+}

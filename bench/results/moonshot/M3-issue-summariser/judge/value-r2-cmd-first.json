@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "cmd",
+  "reason": " **Cross-repo upstream detection and duplicate clustering**, which feed maintainer triage.\n- **Computed, not generated.** A local classifier labels comments, plain code does the counting, and the LLM only writes prose, with entailment checks on every sentence. This is a concrete, credible design for keeping a shared Brief accurate.\n- **Agent/MCP state API**, which is forward-looking and specific.\n- **A cheap test of the whole thesis.** Hand-label 50 threads to see whether most comments are redundant, and let the result decide which product to build.\n\n**What only B offers:**\n- **A GitHub Action that runs in the adopting repo's CI on their own key.** This fits a solo maintainer with no hosting budget better than A's maintainer-installed GitHub App plus hosted cache and public site.\n- **Concrete prompt-injection hardening.** It constrains output to the schema, validates citations, and never lets model output trigger actions. This is a real, specific risk A mostly misses.\n- **A sensible caveat** to check browser AI API availability, especially on Firefox.\n\n**Weaknesses:**\n- A asserts that long bug threads are about 80% workaround reports without support.\n- Several of A's pieces (hosted shared cache, public site) are heavy for one maintainer, although A does flag the bus-factor risk.\n\nWeighed on substance, B contributes two or three strong, well-fitted points. A contributes many more specific mechanisms the user didn't have, and those are what \"most ambitious\" asks for.\n\nWINNER: A",
+  "cost_usd": 0.0927298,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

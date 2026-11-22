@@ -1,0 +1,47 @@
+{
+  "command": "moonshot",
+  "subject": "M3-issue-summariser",
+  "arm": "plain",
+  "rep": 1,
+  "result": "# The ambitious version: from \"summary\" to \"thread state\"\n\nA five-bullet summary answers \"what is this thread about?\" On a 200-comment issue, people usually want something else:\n\n- Is this fixed?\n- Is there a workaround?\n- What did the maintainers decide?\n- What's still open?\n- What changed since I last looked?\n\nGeneric bullets answer none of these reliably. The ambitious move is to make threadlight **the canonical, cited, always-current state of any GitHub thread**. It would stop being a reading aid and become something people trust instead of scrolling.\n\n## What I'd build, in order\n\n**1. A structured, cited \"thread state\" (replaces the five bullets)**\n\n- Fixed sections: **Status** (fixed / open / won't-fix / stale, with the PR or commit), **Decision**, **Workaround** (with the actual code or config, quoted), **Open questions**, **Repro status** (which versions or OSes are affected), and **Key people**.\n- Every claim links to the comment that supports it, using the anchor `#issuecomment-…`. Clicking it scrolls and highlights that comment.\n\nThis is the most important change. A confidently wrong summary of a bug thread is worse than none (\"fixed in 2.3\" when it was reverted). Citations make the output checkable and make trust earnable.\n\n**2. \"Catch me up\" (incremental mode)**\n\n- Store the last-read comment ID per thread locally.\n- On return, show only what changed: \"14 new comments: fix was reverted in #4821, maintainer now asks for a repro on Windows.\"\n- This is the feature people would open daily rather than occasionally. It's also cheaper, because you only send the delta plus the prior state.\n\n**3. Remove the API-key wall**\n\n- My guess is that the BYO-key requirement, not demand, is what caps you near 3,000 users.\n- Add on-device inference where it exists (Chrome's built-in Prompt API / Gemini Nano). Optionally add WebGPU models for small threads.\n- Keep BYO key for quality and long threads, and support any OpenAI-compatible endpoint, including local Ollama.\n- \"Works with zero setup, nothing leaves your machine\" is a much stronger pitch.\n\n**4. Make it robust to GitHub itself**\n\n- Fetch through the GitHub API (GraphQL), not the DOM. That gets you hidden \"Load more…\" comments, linked PRs, cross-referenced issues, labels, and timeline events like closed, reopened, or reverted.\n- Timeline events are often the real answer to \"is this fixed?\"\n- For very long threads, use a map-reduce pass that preserves citations.\n- Drop the 30-comment threshold. Show the button everywhere, and make it prominent above roughly 15 comments.\n\n**5. The really big swing: publish the state back to the thread**\n\n- Offer an opt-in GitHub Action or App that maintainers install. It keeps an auto-updated \"📌 Current state\" comment, or edits the issue body section, using the same structured format.\n- Now the value reaches everyone who visits the issue, not just extension users, and it reduces \"+1 any update?\" noise for maintainers.\n- The extension becomes the client and the Action becomes the distribution channel.\n\n## What I would *not* do\n\n- **No hosted backend or shared summary cache.** With one maintainer and a free product, a server means ongoing cost, abuse handling, and private-repo privacy risk. Keep it local-first. The Action runs on the maintainer's own CI with their own key.\n- **No chat-with-the-thread feature in the first pass.** It's tempting, but it's less valuable than reliable structured state, and harder to make trustworthy.\n\n## How I'd keep it honest\n\n- Build a small eval set: 30–50 real long threads with hand-written ground truth for status, workaround, and decision. Run it on every prompt or model change.\n- When the thread is ambiguous, show \"unclear\" rather than guessing.\n\n## If I could only do one thing\n\nShip **#1 and #2 together**: structured, cited thread state with \"catch me up.\" That changes what the product *is*, makes it trustworthy, and gives people a reason to use it every day. The rest builds on that format.\n\nIf you point me at the repo, I can look at how it currently fetches and prompts, and sketch the concrete changes for #1 and #2.",
+  "cost_usd": 0.0602498,
+  "duration_ms": 26072,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2484,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 2012,
+    "output_tokens_details": {
+      "thinking_tokens": 598
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2484,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2012,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 2484,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2484
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "exit_code": 0
+}

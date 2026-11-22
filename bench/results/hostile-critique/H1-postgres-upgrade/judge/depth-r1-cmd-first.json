@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "cmd",
+  "reason": "eeds a separate copy, such as a detached standby or a snapshot. A only says this method \"weakens rollback\".\n- PG15 removes CREATE on the `public` schema for ordinary users.\n- Index and constraint builds lengthen the restore beyond the raw speed figure.\n\n**Where A goes deeper:**\n- **Reverse logical replication (PG16 → PG13).** It keeps rollback possible after go-live without losing writes. That turns B's \"you'll lose writes\" observation into a solution, which is a genuine second-order insight.\n- **Replication slot WAL retention.** During the 900 GB initial sync, retained WAL can fill the PG13 primary's disk. That hidden mechanism could take down production before the window even starts.\n- **`wal_level = logical` needs a restart.** The \"zero-downtime\" method itself needs a separate outage, which a reader would likely not anticipate.\n- **Collation/glibc changes can silently corrupt indexes** on a new server. That is a serious and non-obvious risk class.\n- **PG13 is already end of life,** and PG16 has only about 23 months of support left. The SLA and notice-period arithmetic shows that contractual constraints may already be violated.\n\nEach answer has unique catches. A's best points (reverse replication, slot WAL disk fill, the restart needed for `wal_level`, collation corruption) reach further into hidden mechanisms and second-order effects. B's best points (globals, the `--link` rollback trap) are strong but fewer and somewhat more standard. A reaches further overall.\n\nWINNER: A",
+  "cost_usd": 0.0925858,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

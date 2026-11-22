@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "cmd",
+  "reason": "r reveals where you shop. Contributions are k-anonymous and include mappings only. This resolves the tension between \"local only\" and \"every user writes the same regex.\"\n- **Accruals and sinking funds.** These fix the distortion that the month as a unit of time causes. A \"safe to spend today\" figure is a second-order consequence of that fix.\n- **Format drift detection.** When a bank changes its export, the tool says so instead of mis-parsing quietly.\n- **A `redact` command.** It produces synthetic data for bug reports and format contributions, so the maintainer never sees real transactions. This removes a hidden blocker to community contribution.\n- **An agent gateway with capability scoping.** The tool becomes a privacy firewall between your money and your AI assistant. This is a whole class of opportunity B doesn't consider.\n- **Its framing of hidden assumptions** (one category per transaction, the month as the unit, one person per ledger) opens whole classes of option: splits, refunds, households.\n\n**Where B stands out:** its best insight is that the review loop *is* the product, because that is where people abandon budget tools. Its explicit \"won't do\" list is sensible scoping. But its points mostly stop at the first-order layer.\n\nThe question is depth of insight, not feasibility. A's strongest points (reconciliation proof, regression-tested corrections, privacy-preserving shared knowledge, agent scoping) reach mechanisms and second-order effects that B doesn't.\n\nWINNER: A",
+  "cost_usd": 0.0920258,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

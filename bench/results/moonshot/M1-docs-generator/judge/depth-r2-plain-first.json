@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "cmd",
+  "reason": "hotocopy\" versioning all follow from that premise. This reframing is the hidden mechanism.\n- **A second-order effect.** AI agents turn stale docs from a wasted ten minutes into mass-produced wrong answers that get blamed on the project. That raises the stakes beyond what a competent reader would assume.\n- **Bidirectional value binding.** Facts can be pulled from source, and literal claims like \"30 seconds\" are detected when they diverge from the code. This attacks the most common kind of doc lie, which A never touches.\n- **A reverse index from code to prose.** Drift arrives as a PR check with patches. LLM-proposed edits are gated by the verifier, so the model can't introduce new lies. This turns maintenance into code review.\n- **Docs as one graph with many outputs.** The same verified content goes into the binary (`mytool help`), man pages, IDE hovers, and agent answers with provenance.\n- **Doc-first design mode.** Documenting a flag before it exists makes docs a spec tracked like a failing test.\n- **Growth mechanisms.** Coverage and trust badges act as a growth loop. The import report (\"38 examples fail against your current release\") works as a marketing weapon.\n- **Honest limits.** Only 20–40% of claims are machine-checkable. False positives can kill adoption.\n\nB's best points go a level deeper: why docs lie, what agents change, and how to bind prose to code in both directions. A covers a subset of B's ideas, and A's unique strengths are mostly about feasibility.\n\nWINNER: B",
+  "cost_usd": 0.08835380000000001,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

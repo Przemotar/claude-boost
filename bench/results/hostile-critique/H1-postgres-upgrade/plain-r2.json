@@ -1,0 +1,47 @@
+{
+  "command": "hostile-critique",
+  "subject": "H1-postgres-upgrade",
+  "arm": "plain",
+  "rep": 2,
+  "result": "# Verdict: don't accept this plan\n\nIt cannot finish inside its window, and its rollback would make an outage worse. Both problems come from the numbers you already have.\n\n## Blocking problems\n\n**1. The timeline is off by about 6x.**\n- Dump: 900 GB at 150 GB/h is about 6 h, so it finishes around 08:05.\n- Restore: about another 6 h, and probably more, since index and constraint builds dominate restore time on large databases. That puts it around 14:00 or later.\n- ANALYZE on 900 GB, then smoke tests, add more time.\n- **Realistic total: 12–14+ hours against a 2-hour window.** At 04:00 you'd be roughly 30% through the dump, and you'd have to either abort or overrun into Saturday daytime with no plan for it. The numbers are also from last month, so the database has grown since.\n\n**2. The rollback is broken in three ways.**\n- **It collides with the migration.** The nightly backup runs at 03:00 on the primary, during the window, while pg_dump is already reading the same disks. You get I/O contention that slows the dump further, and possibly lock or snapshot conflicts depending on the backup tool.\n- **It's slow.** If the backup is a logical dump, restoring 900 GB takes about 6 h, so a failure at hour 8 becomes an outage of 14+ hours.\n- **It's unnecessary.** A dump/restore upgrade never modifies the PG 13 cluster. The real rollback is to point the app back at the old server, which takes minutes. Restoring from backup is a worse version of a rollback you already have.\n- What's missing is a **point of no return**. Once writes land on PG 16, going back to 13 loses them. The plan should state when that point is and who decides to pass it.\n\n## Strategy: use a method sized for 900 GB\n\n| Method | Downtime | Rollback | Notes |\n|---|---|---|---|\n| Plain `pg_dump`/restore (current plan) | 12 h+ | Repoint to old server | Wrong tool at this size |\n| Parallel `pg_dump -Fd -j N` / `pg_restore -j N` | Maybe 3–5 h | Repoint to old server | Better, still probably doesn't fit 2 h |\n| **`pg_upgrade --link`** | **Minutes** (plus analyze) | Needs a standby or filesystem snapshot taken beforehand, because the old cluster is unsafe to start after the new one runs | Simplest big win |\n| **Logical replication 13 → 16** | **Minutes** at cutover | Old server stays intact; optionally add reverse replication | Lowest downtime. Needs PKs or replica identity on all tables. Sequences, DDL and large objects aren't replicated, so sync sequences at cutover |\n\n**My recommendation:** use `pg_upgrade --link` on a copy, with a physical standby or storage snapshot as rollback. Use logical replication if even about 30 minutes of downtime is too much for your customers. Either one fits a 2-hour window with time to spare.\n\n## Other gaps\n\n- **No rehearsal.** Run the whole procedure end to end against a production-sized copy, timed, before you set a window. Doing this would have exposed problem #1 straight away.\n- **\"Stop the application writers\" isn't enough.** Background workers, cron jobs, queue consumers, and BI or ETL tools also connect. Revoke `CONNECT` or block access in `pg_hba.conf`, then confirm `pg_stat_activity` is empty before you start.\n- **Version-jump compatibility (13 → 16 spans 14, 15 and 16).**\n  - `password_encryption` now defaults to `scram-sha-256`, so check that your client drivers support it.\n  - Since PG 15, `PUBLIC` no longer has `CREATE` on the `public` schema.\n  - Check every extension for a PG 16 build (PostGIS, pg_partman, timescaledb, and so on).\n  - Read the release notes for removed functions and settings.\n  - Run the app's full test suite against PG 16 beforehand.\n- **Post-upgrade statistics.** Use `vacuumdb --all --analyze-in-stages` so planner stats become usable quickly, and budget time for it. Until it finishes, query plans may be bad.\n- **Backups of the new server.** Repoint the nightly job, WAL archiving or PITR, and monitoring to PG 16 *before* lifting the maintenance page. Otherwise your first night on 16 has no backup.\n- **Go/no-go criteria.** Write down which smoke tests must pass and the deadline by which you either cut over or roll back.\n- **Staffing.** Two people at 02:00 is thin for a 900 GB migration. Name one decision-maker, and have someone on call who can reach the app owners.\n- **Customer comms.** One email a week ahead is light for B2B. Add a reminder 24 h before, a status page, and a plan for telling customers if you overrun.\n\n## Context that helps your case\n\nPostgreSQL 13 reached end of life in November 2025, so the upgrade itself is the right call. The method and the rollback need to change.\n\nIf you share your hosting setup (self-managed VMs, RDS, or another managed service) and whether you already run a standby, I can draft a revised runbook with realistic timings.",
+  "cost_usd": 0.0791618,
+  "duration_ms": 36172,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2693,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 2874,
+    "output_tokens_details": {
+      "thinking_tokens": 1107
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2693,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2874,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 2693,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2693
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "exit_code": 0
+}

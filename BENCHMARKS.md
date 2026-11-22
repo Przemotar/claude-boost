@@ -113,6 +113,33 @@ Three commands were rewritten or re-measured after this round, on 4 new subjects
 losses; unknown-unknowns is the weakest of them (the plain ask won on depth, at 2.4x the tokens). The labels say which
 are clear and which are not, so you can pick.
 
+## Re-measure: the shipped English texts, on public subjects
+
+The round above measured the commands in the author's language on private projects. To check the texts as they ship,
+the three commands that beat the plain ask were measured again in English, on 3 public subjects each written for this
+benchmark (plans with two planted flaws, short product descriptions, small projects with a fact hidden in their
+files). Same model, effort, judges and rule; the subjects, the runner and the rule were committed before the first
+answer. Everything is in [`bench/`](bench/): run `python bench/subjects.py` and `python bench/run.py run` to repeat it,
+and every raw answer and judge reading is in `bench/results/`.
+
+| Command | Value W-L-T | Depth W-L-T | Ground truth | Rule |
+|---|---|---|---|---|
+| hostile-critique | 5-0-1 | 5-1-0 | 24 vs 24 of 24 points (both found every planted flaw) | **beats** |
+| moonshot | 6-0-0 | 6-0-0 | | **beats** |
+| wow-boost | 4-0-2 | 6-0-0 | hidden facts: 5 of 5 found by both arms (checked after the run, by text search) | **beats** |
+
+All three beat the plain ask again, in the English texts that ship. Read the two caveats with it:
+
+- **The longer answer won almost every reading:** 21 of 24 decided readings for hostile-critique, 24 of 24 for
+  moonshot, 22 of 24 for wow-boost, with command answers 1.9x, 2.6x and 1.8x longer (median) and about twice as slow.
+  These results cannot separate a better answer from a longer one.
+- **On the checkable facts the two arms tied at the ceiling:** both found every planted flaw and every hidden fact.
+  The subjects were too easy for Claude Opus 5.5 to show a difference there; what the commands added was in what the
+  judges read as value and depth (more flaws per plan with fixes, bigger and more concrete moonshots, a brief and
+  measured facts before the answer), and you can read the raw answers to judge that yourself.
+
+Cost of this re-measure: 11.93 USD at API list price, 132 calls, none failed.
+
 ## Time and cost per answer
 
 Median per answer, command vs plain, same model and effort.
@@ -143,8 +170,11 @@ Median per answer, command vs plain, same model and effort.
   with your files and history.
 - **Language and wording.** The plain asks were in Polish, the author's language, and so were three command prompts
   (gap-analysis, hostile-critique, game-changer), which ship here in English translation; both moonshot commands ship
-  lightly reworded. So five of the nine shipped texts differ from what was measured. The other four changed only
-  pronouns ("the owner" became "the user"). The shipped texts are not separately measured.
-- **Private subjects.** The subjects are one person's real projects, so the raw answers are not published.
+  lightly reworded. Three of those five (hostile-critique, moonshot, wow-boost's unchanged text) were re-measured as
+  they ship (see the re-measure above); game-changer's translation and moonshot-grounded's rewording were not.
+  gap-analysis ships the plain sentence itself. The other commands changed only pronouns ("the owner" became "the
+  user").
+- **Private subjects.** The main round's subjects are one person's real projects, so its raw answers are not
+  published; the re-measure's subjects, answers and judge readings are all in `bench/`.
 
 Total spend for the main round: about 61 USD at API list price (run on a subscription), 144 answers, no retries.

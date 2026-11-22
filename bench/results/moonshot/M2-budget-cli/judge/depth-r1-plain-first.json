@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "cmd",
+  "reason": "budget as a prediction that can be falsified, so imports run against `model.toml` like a test suite. The second-order effect is that price rises, missing rent, duplicate charges and new subscriptions all fall out as failed assertions, with no separate anomaly feature. Pay-period budgeting and cash-flow forecasts follow from the same model. This changes what the tool *is*, not just what it adds.\n- **The shared problem across users.** It names the hidden waste: 600 people independently writing the same regex for the same merchants. Its answer is a community merchant knowledge base, matched locally. The contribution scheme only accepts a mapping once k distinct users have submitted it. That threshold automatically strips personal strings such as names in P2P transfers, because nobody else has them. This is a real mechanism insight, not just \"crowd-source it.\"\n- **Whole classes of correctness risk A misses or only partly covers:**\n  - Refunds showing up as income.\n  - Transfer double-counting, which A also mentions.\n  - Merchants that span categories, like Amazon, handled by joining receipts.\n  - Deterministic replay when a rule changes.\n- **Strategic positioning.** It frames export to beancount/hledger as making ledgerline an on-ramp to plain-text accounting rather than a competitor. It also uses an LLM only to write an inspectable query, never to touch the numbers, which keeps the explainability A cares about.\n\nB's best points go clearly further than A's best points.\n\nWINNER: B",
+  "cost_usd": 0.08358979999999999,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

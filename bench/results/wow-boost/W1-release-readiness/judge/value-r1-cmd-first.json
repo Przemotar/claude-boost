@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "plain",
+  "reason": "\"error\", to stdout.\n- The tests are thin, the output file is never closed, there are packaging gaps, and `seen` is filled even without `--dedupe`.\n\nBoth cite accurate line numbers, so the comparison comes down to what each adds beyond that shared core.\n\n**What only A adds:**\n- It asks whether `tidy()` is a public API. This is a real 1.0 question about what gets frozen.\n- It says to settle the trimming default before 1.0.\n- It mentions streaming for large files, which it rightly files as post-1.0.\n- It labels the Windows bug as a hypothesis, which is honest about what it actually checked.\n\n**What only B adds:**\n- It gives a concrete fix for the encoding problem: default to `utf-8-sig`. It also explains the BOM ending up in the first header cell, and that Windows' cp1252 default will garble UTF-8 files.\n- It suggests a single version source via `importlib.metadata` or dynamic versioning.\n- It lays out a staged path: 0.9.1, then 0.10, then 1.0.\n- It ties each failure to a test that would have caught it.\n\n**Where A loses ground:**\n- It opens with \"Measured.\" and an apology for not writing `reports/2026-11-22-csvtidy-1.0.md`. Nobody asked for that file, so this is noise from some other context.\n- Its KNOW/HYPOTHESIS framing repeats the findings without adding anything the user can act on.\n\n**Overall:** A's API-stability point is valuable. B's specific fixes are more directly actionable, and B wastes no space on things the user didn't ask for. That gives B a modest edge.\n\nWINNER: B",
+  "cost_usd": 0.0765578,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

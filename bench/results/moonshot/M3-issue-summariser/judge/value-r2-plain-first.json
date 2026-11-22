@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "cmd",
+  "reason": "ny distinct, concrete mechanisms A lacks:\n- **A Workaround Ledger** recording each workaround's environment and how many people confirmed or refuted it.\n- **An Argument Map** showing distinct arguments rather than vote counts, which also blunts brigading.\n- **Comment-box nudges** that prevent redundant comments before they are posted.\n- **Cross-repo clustering of upstream issues**, which doubles as a triage tool for maintainers.\n- **An agent API / MCP server** serving verified state to coding tools.\n- **A \"computed, not generated\" architecture**: classify each comment, aggregate with plain deterministic code, use the LLM only for readable prose, and drop any sentence that fails an entailment check against its source.\n- **A public benchmark (ThreadBench)**, plus outcome metrics such as the redundant-comment rate.\n- **A cheap weekend experiment** (hand-label 50 threads) that decides which product direction is worth building.\n\nThese directly answer the request for the *most ambitious* version, and most are specific to GitHub threads rather than generic.\n\nB has weaknesses:\n- It assumes hosted infrastructure (a shared cache, public brief pages, a webhook-driven GitHub App) that is hard for one maintainer. B partly acknowledges this.\n- It states an unsupported figure (\"80% workaround reports\").\n- It omits prompt injection.\n\nEven so, B adds substantially more new, usable substance. A's main edge is the zero-cost Action and the injection point, which do not offset the gap.\n\nWINNER: B",
+  "cost_usd": 0.09215380000000001,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

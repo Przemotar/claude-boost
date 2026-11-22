@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "plain",
+  "reason": "e.\n\n**Where A goes further:**\n- It points out that a sudden jump in email volume hurts inbox placement.\n- It covers backend gaps: server notifications, billing retry and refund handling.\n- It shows the \"start sending today\" arithmetic.\n\nMuch of A's extra length is calendar verification and formatting, not insight.\n\n**Where B goes further:**\n- **The kill switch can harm paying subscribers.** If entitlement is tied to `subs_v1`, turning the flag off would lock out people who already subscribed, while their renewals keep charging. A competent reader focused on the \"fallback product\" problem would likely miss this. It turns the rollback into a source of refunds and chargebacks.\n- **The flag can fail on the device.** B notes that a default-ON flag cannot be turned off on a device whose config fetch fails. A mentions caching, but less pointedly.\n- **The email date and approval date contradict each other.** B frames it concretely: the Thursday email batch may go out before approval.\n- **Store prerequisites can block the launch.** The Paid Apps agreement and tax/banking setup are easy to forget.\n- **There is a different option entirely.** B suggests running Black Friday on Pro unlock and launching subscriptions afterwards. This questions the plan's premise rather than patching it.\n\nB's best points (subscribers locked out by the rollback, and the \"don't launch subscriptions this weekend\" option) reach deeper than A's best additions (deliverability and backend completeness).\n\nWINNER: B",
+  "cost_usd": 0.08505779999999999,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

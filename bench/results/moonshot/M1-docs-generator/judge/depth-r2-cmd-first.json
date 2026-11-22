@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "cmd",
+  "reason": " against graph values. This catches prose lies, not just example failures.\n- **A reverse index from code symbols to doc paragraphs.** Every code PR gets a drift check with deterministic patches.\n- **LLM-proposed edits gated by the verifier.** The model can't introduce a new lie, which is a clever safety mechanism.\n- **Docs as one graph with many outputs.** These include docs embedded in the installed binary at the exact version, man pages, IDE hovers, and agent answers that carry provenance (\"verified at v2.4.1\").\n- **Doc-first design mode.** Pending bindings are tracked like failing tests, which quietly turns the docs tool into a spec tool.\n- **Retroactive verification** of archived versions, doc coverage metrics, and a migration importer whose failure report doubles as marketing.\n\n**Where B is strong:** its strategic framing is sharp. It says pagewright can't win the themes race, and that it already holds the git history others throw away. It also has good architectural ideas for survivability: external extractor processes, explicit non-goals, and CI-only execution. But these are mostly about feasibility and scope discipline, which the question sets aside. On ambition and non-obvious insight, B is close to a subset of A.\n\nA's best points (literal-claim drift detection, verifier-gated LLM repair, provenance-carrying agent outputs, doc-first specs) reach insights a competent reader wouldn't arrive at alone. B's best points mostly don't go beyond the shared premise.\n\nWINNER: A",
+  "cost_usd": 0.0849178,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

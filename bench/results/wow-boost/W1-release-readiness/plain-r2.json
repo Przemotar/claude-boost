@@ -1,0 +1,47 @@
+{
+  "command": "wow-boost",
+  "subject": "W1-release-readiness",
+  "arm": "plain",
+  "rep": 2,
+  "result": "**No, it's not ready for 1.0.** The README and CHANGELOG promise more than the code does, and there's a Windows bug in output writing. Most of it is quick to fix.\n\n## Blockers\n\n1. **Two documented features don't exist.** The README shows `--json` and `--encoding cp1252`, and the CHANGELOG says `--encoding` shipped in 0.9.0. But `src/csvtidy/cli.py:22-25` only defines `input`, `-o` and `--dedupe`. Both commands from the README fail with \"unrecognized arguments.\"\n\n2. **The version numbers disagree.** `pyproject.toml:3` says `0.9.0` but `src/csvtidy/__init__.py:1` says `0.8.2`. Pick one place to keep the version (or read it from package metadata), and add a `--version` flag.\n\n3. **Output files get extra blank lines on Windows.** `cli.py:34` opens the output with `open(args.output, \"w\")` but no `newline=\"\"`. On Windows, Python's `csv` module then writes `\\r\\r\\n`, so blank lines appear between rows. The file is also never closed. This matters because the README says \"Tested on Windows, macOS and Linux,\" and I found no CI config or test that backs that up.\n\n4. **Encoding depends on the machine.** `cli.py:28` opens the input without an `encoding=`, so it uses the system default: often cp1252 on Windows, UTF-8 elsewhere. The same file can parse differently on different machines. Default to `utf-8` (maybe `utf-8-sig` to handle a BOM), and let the missing `--encoding` flag override it.\n\n5. **Errors are swallowed.** `cli.py:30-32` uses a bare `except:` and prints just `error` to stdout. It also catches `KeyboardInterrupt`, hides the real cause (file not found, decode error, etc.), and sends the message to stdout, which pollutes piped output. Catch `OSError`, `UnicodeDecodeError` and `csv.Error`, and print a useful message to stderr.\n\n## Should fix before 1.0\n\n- **Tests are thin.** `tests/test_tidy.py` has two tests and covers neither `--dedupe` nor the CLI at all (arguments, file I/O, error paths).\n- **Packaging is incomplete.** `pyproject.toml` has no `[build-system]` table, no license, no `readme` and no authors. There's also no LICENSE file.\n- **The CHANGELOG needs a fix.** Remove the `--encoding` claim from 0.9.0, or actually implement it.\n\n## Suggested path\n\nImplement or remove `--json` and `--encoding`, fix the four `cli.py` problems above, line up the versions, add CLI and dedupe tests, and run them on Windows. Then release a 0.10 or 1.0.0rc1 before calling it 1.0, since 1.0 tells users the CLI won't change in breaking ways.\n\nOne caveat: I only had file-reading tools, so I didn't run the tests. Everything above comes from reading the code. The folder also isn't a git repository, so there's no history or release tags to check.",
+  "cost_usd": 0.07792980000000001,
+  "duration_ms": 28304,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 4172,
+    "cache_read_input_tokens": 14649,
+    "output_tokens": 2080,
+    "output_tokens_details": {
+      "thinking_tokens": 461
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4172,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1487,
+        "cache_read_input_tokens": 5776,
+        "cache_creation_input_tokens": 1619,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1619
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "exit_code": 0
+}

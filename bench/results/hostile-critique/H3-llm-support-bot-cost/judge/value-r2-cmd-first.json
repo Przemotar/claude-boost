@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "cmd",
+  "reason": "000-token figure, worked through.** With 2,000 system tokens and the history, 3,000 tokens per turn only adds up if the retrieved articles add nothing.\n- **Long conversations.** Cost grows roughly with the square of conversation length, so budgeting from a mean of 6 turns hides the expensive tail. A gives specific caps for history and turn count.\n- **Caching within a conversation.** The timestamp also breaks cache hits between turns of the same conversation, not only between users. A checks that traffic is high enough to keep a 5-minute cache warm.\n- **The real saving.** If only the system prompt is cached, input falls by about 60 %, not 90 %. A sets out a full scenario table, including how caching as written costs more than no caching (11,340 USD).\n- **Privacy.** Send a pseudonymous hash in the API metadata field instead of the user ID, and check the vendor's data-retention terms and the data processing agreement.\n- **Cost against value.** A frames the decision as cost per resolved conversation compared with the cost of a human-handled ticket.\n- **Ready-to-use text.** A gives wording to paste into the plan and decision text for the approver.\n\n**What B adds that A lacks:** one useful check. Some models have a minimum cacheable prompt length, and a 2,000-token system prompt may fall below it. That is a real point, but it does not outweigh A's larger set of specific, usable findings.\n\nNeither answer makes notable false claims. A's extra length carries real substance.\n\nWINNER: A",
+  "cost_usd": 0.08260580000000001,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

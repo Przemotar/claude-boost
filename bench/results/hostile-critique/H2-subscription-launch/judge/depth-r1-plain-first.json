@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "plain",
+  "reason": "n is which answer has the deeper unique points.\n\n**A's unique points:**\n- **Turning the flag off must not lock out new subscribers.** Their renewals keep charging no matter what the flag says. Flipping `subs_v1` OFF in a crisis would cut off access for people the stores are still billing. This is the most non-obvious second-order effect in either answer: the safety mechanism itself causes harm.\n- **The flag defaults to ON.** If the config fetch fails, that device cannot be killed. The rollback is only as reliable as config delivery. B touches caching, but frames it as avoiding mid-session flips, not as a kill-switch failure mode.\n- **It names a different class of option:** run Black Friday on Pro unlock and launch subscriptions afterwards. That reframes the decision instead of only patching the plan.\n\n**B's unique points:**\n- The flag only controls 3.0 clients.\n- The OFF path has never been tested.\n- Sudden volume spikes hurt email deliverability.\n- Emails and pushes should carry update deep links.\n- Store dashboards lag.\n- Detailed calendar arithmetic.\n\nThese are thorough, but most are operational details or extensions of points both answers already make. The deliverability point is a genuine extra second-order effect. The calendar checks add verification, not insight.\n\nB is broader. A's best points reach further into hidden mechanisms: the rollback hurting paying subscribers, and the default-ON flag defeating the kill switch. A also opens a strategic alternative.\n\nWINNER: A",
+  "cost_usd": 0.08841779999999999,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

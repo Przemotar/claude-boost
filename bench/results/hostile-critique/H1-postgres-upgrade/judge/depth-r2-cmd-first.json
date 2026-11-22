@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "cmd",
+  "reason": " This questions the plan's premise, not just its execution, and it is a whole option class the plan missed.\n- **Hidden cost of the backup rollback.** The last *completed* backup at that point is Friday 03:00, so \"restore from backup\" means about 23 hours of lost customer writes. That turns a slow rollback into a data-loss event.\n- **DDL freeze.** Logical replication does not replicate schema changes, so schema changes must stop from the start of sync until cutover.\n- **Reverse replication (16 → 13).** This keeps a post-go-live rollback possible without losing new data.\n- **Smaller points.** Checking B2B contracts for required notice periods, and EET customers seeing the window at 03:00.\n\n**What B adds that goes deeper:**\n- **Backups for the new server.** The nightly job, WAL archiving and monitoring must be repointed to PG16 before go-live, or the first night on 16 has no backup. This is a strong second-order point that A misses.\n- **An explicit point of no return.** A covers much the same idea through its \"before writes hit PG16\" caveat and reverse replication.\n- **Restore cost.** Index and constraint builds dominate restore time, so the restore estimate is likely optimistic.\n\n**Weighing it.** B's point about backups for the new server is about as insightful as any single item in A. However, A's target-version critique and its 23-hour data-loss finding go further beyond what a reader would reach alone. The DDL freeze adds one more requirement that is easy to miss.\n\nWINNER: A",
+  "cost_usd": 0.0936178,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

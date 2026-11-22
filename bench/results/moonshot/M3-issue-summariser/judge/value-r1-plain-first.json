@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "cmd",
+  "reason": "argets maintainer burnout, and it gives a distribution argument.\n- **Cross-thread graph.** It covers duplicates, upstream links and regressions.\n- **MCP server or API for AI agents.** It names concrete tool signatures.\n- **Docs, release-notes and decision-record PRs** generated from resolved threads.\n- **Detailed trust design.** It includes entailment verification, diff-based updates instead of full regeneration, contestability by named participants, and a privacy split between public and private repos. This goes well beyond A's eval set.\n- **\"What could kill it.\"** It names the noisy-bot risk, GitHub shipping natively, index cost, and the bus factor.\n- **A concrete experiment this week.** Compare 20 threads, structured versus bullets, with 10 users. This is directly usable by one maintainer right now.\n- **Better trigger rule.** \"Decision density, not length\" is a sharper replacement for the 30-comment threshold than A's lower cutoff.\n\n**Weaknesses of B.** The 12-month \"unlimited resources\" roadmap and the shared index are less realistic for one maintainer. B partly addresses this with lazy indexing, a paid self-hosted tier, and the small experiment. B also lacks A's \"since I last read\" mode and its GraphQL point.\n\n**Verdict.** The user asked for ambition. B contains many more distinct, specific and actionable ideas, and it ends with a cheap first step that fits their actual situation. A's two unique points are good but do not outweigh B's breadth of new substance.\n\nWINNER: B",
+  "cost_usd": 0.09846980000000001,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

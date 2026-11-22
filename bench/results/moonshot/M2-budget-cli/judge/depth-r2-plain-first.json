@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "cmd",
+  "reason": ":\n- **Hidden mechanisms of failure.** Balance assertions *prove* the ledger reconciles and pinpoint missing ranges. Fingerprint drift detection catches a bank silently changing its export format. Both target the quiet ways a budget tool lies.\n- **Corrections as regression tests,** plus a retroactive diff before applying a rule. Rule rot becomes a testable property of the system rather than a user chore.\n- **The monthly unit is itself the wrong model.** Accruals and sinking funds fix the \"January looks like a crisis\" distortion. This is a second-order effect A doesn't touch.\n- **Privacy-preserving shared knowledge.**\n  - The merchant database is downloaded whole, so a lookup never reveals where you shop.\n  - Contributions are k-anonymous: mappings only, never amounts or dates.\n  - Synthetic fixtures and `redact` mean the maintainer never sees real bank data.\n\n  Together these resolve the tension between \"local only\" and the community scaling the tool.\n- **\"Models propose, the deterministic engine disposes.\"** This is a clean principle for using AI without letting it put numbers in reports.\n- **Whole new classes of option:**\n  - Local-first becomes a capability-scoped privacy firewall for AI agents, via an MCP gateway.\n  - Households get CRDT-merged, end-to-end encrypted ledgers.\n  - Splits are matched from receipts.\n  - Refunds are linked to the original expense.\n\nB's best points reach well past A's. They expose risks and option classes the reader would likely miss.\n\nWINNER: B",
+  "cost_usd": 0.09148980000000001,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

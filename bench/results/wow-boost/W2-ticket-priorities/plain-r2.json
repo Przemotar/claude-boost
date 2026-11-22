@@ -1,0 +1,47 @@
+{
+  "command": "wow-boost",
+  "subject": "W2-ticket-priorities",
+  "arm": "plain",
+  "rep": 2,
+  "result": "My recommendation is **login and slow search**. Together they make up 41% of October's tickets, well ahead of everything else. Billing double-charge is the one worth arguing about, and I'd put it next.\n\n**October tickets (400 total):**\n\n| Category | Tickets | Free / Team / Pro | Refunds |\n|---|---|---|---|\n| login | 83 | 45 / 23 / 15 | $0 |\n| slow-search | 80 | 41 / 21 / 18 | $0 |\n| sync-conflict | 56 | – | $0 |\n| notifications | 54 | – | $0 |\n| dark-mode-glitch | 54 | – | $0 |\n| export-pdf | 49 | – | $61 (2) |\n| billing-double-charge | 24 | 13 / 7 / 4 | **$269 (7)** |\n\n**Why login and search:**\n- They're the two biggest categories by a wide margin, and they're nearly tied (83 vs 80). Each has about 23 more tickets than the next one, sync-conflict.\n- Both hit paying customers roughly equally: 38 paid-plan tickets for login and 39 for search.\n- The tickets back up what the support team says on calls: search really is a top problem. But login is just as big in the tickets, so it shouldn't lose out to search.\n\n**What would make me swap one out for billing double-charge:**\n- It's only 6% of tickets, but it causes 82% of refunds ($269 of $330). Charging someone twice also does more damage to trust than a slow page, and it can lead to chargebacks.\n- 5 of the 7 Team-plan double-charge tickets ended in a $49 refund.\n- If you're seeing chargebacks, Team customers leaving, or the fix is small, I'd fix billing instead of search. Login probably stops people from using the product at all, while slow search makes it worse but still usable.\n\n**Two things to check:**\n- **13 of the 24 double-charge tickets are from Free-plan users.** Free users normally shouldn't be charged at all. Either the tickets are mislabeled or something is charging accounts it shouldn't, and the second would be a bigger problem than these numbers show.\n- The data only covers October, and it has no severity or resolution time. I'm treating ticket count as a stand-in for pain. Double-charge tickets were spread evenly across the month, so that problem isn't getting worse.",
+  "cost_usd": 0.197498,
+  "duration_ms": 44981,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 15011,
+    "cache_read_input_tokens": 47850,
+    "output_tokens": 3390,
+    "output_tokens_details": {
+      "thinking_tokens": 1315
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15011,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1913,
+        "cache_read_input_tokens": 17333,
+        "cache_creation_input_tokens": 901,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 901
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "exit_code": 0
+}

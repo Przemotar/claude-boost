@@ -1,0 +1,9 @@
+{
+  "pick": "B",
+  "winner_arm": "cmd",
+  "reason": " the state the Action has already posted.\n- **Prompt injection:** once the summary is posted publicly, thread comments become hostile input. B does not address this explicitly.\n\nB goes further by naming the mechanism behind the problem. Issues have no visible state, so people re-ask questions, re-post workarounds and write \"+1\". That repetition is why threads get long. From that diagnosis B reaches options a competent reader would not reach alone:\n- **A write path at the comment box.** It nudges people away from redundant comments, so threads stay short. Success is measured by comments that never needed writing.\n- **A workaround ledger.** Each workaround is tied to the environment it was tested in, with counts of confirmations and failures.\n- **An argument map.** It shows distinct positions rather than vote counts, which makes brigading pointless.\n- **Problem-level clustering across repos.** When one upstream bug causes many downstream issues, each thread points to the upstream fix.\n- **\"Computed, not generated.\"** Comments are classified, then aggregated by deterministic code, so counts and decisions cannot be hallucinated.\n- **An agent/MCP state API**, which treats verified thread state as infrastructure for AI coding tools.\n- **A cheap experiment that tests the thesis.** Hand-labelling comments as new or redundant decides which version of the product is worth building.\n\nB's best ideas address second-order effects and whole classes of option that A never reaches.\n\nWINNER: B",
+  "cost_usd": 0.0810458,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

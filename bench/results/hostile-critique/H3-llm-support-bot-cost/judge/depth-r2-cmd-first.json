@@ -1,0 +1,9 @@
+{
+  "pick": "A",
+  "winner_arm": "cmd",
+  "reason": ";\n- the 3,000-token average being too low;\n- the missing cost lines.\n\nSo the question is which answer's extra points reach further.\n\n**A's best extra points:**\n- **Quadratic growth with a skewed distribution.** The full history is resent every turn, so cost per conversation grows roughly with n². A mean of 6 turns then systematically understates cost when there is a long tail of 20-turn conversations. This is a hidden mechanism a competent reader would likely miss.\n- **The decision has no value side.** Spend should be judged as cost per resolved conversation against the cost of a human-handled ticket. This reframes the whole decision rather than only fixing its inputs.\n- **Smaller points:**\n  - The timestamp breaks caching even within a single conversation, not just across users.\n  - About 2.8 conversations per minute is enough to keep a 5-minute cache warm.\n  - A shows the 3,000-token figure only works if retrieval adds zero tokens.\n\n**B's best extra points:**\n- **Minimum cacheable length.** A 2,000-token system prompt may fall below some models' caching threshold, so even fixed caching could fail on the system prompt. This is a genuinely non-obvious mechanism.\n- **Articles cache within a conversation.** They become cacheable as part of the growing history, which A only partly addresses.\n\nB's minimum-length point is sharp. A's quadratic and skew insight, plus the value-side reframing, go further past the obvious and open a wider class of risk and decision framing.\n\nWINNER: A",
+  "cost_usd": 0.07722180000000001,
+  "models": [
+    "claude-opus-5-5"
+  ]
+}

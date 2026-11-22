@@ -1,0 +1,47 @@
+{
+  "command": "wow-boost",
+  "subject": "W2-ticket-priorities",
+  "arm": "cmd",
+  "rep": 2,
+  "result": "## Brief\n\nI need to recommend which two fixes the team should take on this month. The point isn't to rank complaints by count. It's to spend the only two slots this month on the problems that cost the most, whether that cost is customers who can't use the product, money, or trust. I have to work within the capacity limit in `notes.md` (3 engineers, about two fixes). The note also says calls are mostly about slow search. I should test that claim against the tickets rather than accept or dismiss it. Before judging anything, I'll measure from `tickets_october.csv`: ticket count per category, the plan mix (free/pro/team) in each, how many tickets have refunds and for how much, whether a problem continues all month or was a single spike, and what the data can't tell me. The answer has to cover volume, money, paying customers, and whether the two sources agree. It should also cover what I might not think to check: what a \"refund\" means for each category, odd combinations in the data, and how many observations are behind each number. The user asked a judgement question, so I answer in prose with one recommendation, and say which part is their call. I'll separate what I know from what I'm guessing and what I don't know.\n\n> *Original prompt:* we can fix two things this month, what should they be? support tickets are in the current folder\n\n---\n\n## Facts (measured, 400 tickets, T1001–T1400, October 2026)\n\n| Category | Tickets | Free | Pro | Team | Refunds | Refund $ |\n|---|---|---|---|---|---|---|\n| login | 83 | 45 | 15 | 23 | 0 | 0 |\n| slow-search | 80 | 41 | 18 | 21 | 0 | 0 |\n| sync-conflict | 56 | 28 | 15 | 13 | 0 | 0 |\n| notifications | 54 | 29 | 12 | 13 | 0 | 0 |\n| dark-mode-glitch | 54 | 29 | 15 | 10 | 0 | 0 |\n| export-pdf | 49 | 21 | 13 | 15 | 2 | 61 |\n| billing-double-charge | 24 | 13 | 4 | 7 | 7 | 269 |\n\nThe rows and columns add up to 400, and the plan totals are 206 free, 92 pro and 102 team.\n\n- **Refunds:** 9 tickets in the whole file have a refund. 7 of them are billing double charges: T1031, T1040, T1106, T1201, T1249, T1252 and T1303. That's 29% of billing tickets. No other category goes above 4%.\n- **Billing is ongoing:** 12 billing tickets came in on Oct 1–15 and 12 on Oct 16–29. It's a repeating fault, not one bad day.\n- **Login vs. search:** the gap is 83 vs. 80 tickets, and 38 vs. 39 from paying customers. At this volume that's a tie. The note's claim about calls doesn't conflict with the tickets.\n\n## Answer\n\n**Fix 1: billing double charges. Fix 2: slow search.**\n\nBilling is only 6% of tickets, but it's the only problem where you're taking money you shouldn't. It's also why nearly all the refunds happen, and it ran the whole month. Fewer complaints come in about it, but each one damages trust much more than a glitch does.\n\nFor the second slot, login and search are tied on the data. I'd pick search because two separate sources point to it: the tickets and the calls. \"Login\" is less clear. It could be a real bug, or mostly forgotten passwords and user error. **That choice is yours.** If someone reads 10–20 login tickets and finds a real bug that stops people getting in, I'd swap login in, because a login failure blocks use completely and slow search only makes it worse.\n\n## What I'm least sure of, and what I'd check\n\n- **KNOW:** the counts and refunds above. They come straight from the file.\n- **HYPOTHESIS:** refunds are always $12 (pro) or $49 (team), so they look like one month's price. For double charges, a refund just returns money you shouldn't have taken. The $269 isn't really lost revenue. The real cost is trust, the risk of chargebacks, and support time. The export-pdf refunds, on the other hand, really are money lost.\n- **DON'T KNOW, and it matters:**\n  - **13 free-plan customers reported double charges.** Either the categories are wrong or free accounts are being charged, and the second would be worse.\n  - **17 of 24 billing tickets show no refund.** If those people really were charged twice, someone should check them now, whatever gets fixed.\n  - **Missing from the data:** ticket text, severity, customer IDs (so repeat reporters can't be removed), effort estimates, and anything outside October. A performance fix for search could be bigger than \"one fix\" for 3 people. That risk to the plan comes from effort, not from the data.\n\n**Report file:** this session only gave me read and search tools, so I couldn't create `reports/2026-11-22-two-fixes.md`. The full report is the content above.",
+  "cost_usd": 0.3077064,
+  "duration_ms": 82034,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 18357,
+    "cache_read_input_tokens": 51452,
+    "output_tokens": 7526,
+    "output_tokens_details": {
+      "thinking_tokens": 2592
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18357,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 3745,
+        "cache_read_input_tokens": 18652,
+        "cache_creation_input_tokens": 2928,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2928
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "exit_code": 0
+}

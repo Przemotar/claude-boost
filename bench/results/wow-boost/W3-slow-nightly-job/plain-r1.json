@@ -1,0 +1,47 @@
+{
+  "command": "wow-boost",
+  "subject": "W3-slow-nightly-job",
+  "arm": "plain",
+  "rep": 1,
+  "result": "The slowdown comes from migration `0042_drop_unused_indexes`. It dropped the index the dedupe step depends on.\n\n**What the log shows (`etl.log`)**\n\n| Period | load | dedupe | report | total |\n|---|---|---|---|---|\n| Nov 1–5 | 4–6 min | **4 min** | 6 min | 14–16 min |\n| Nov 6–14 | 4–6 min | **28 → 38 min** | 6 min | 38–50 min |\n\n- Only the dedupe step got slower. Load and report didn't change.\n- The jump happened in one night, right after `etl.log:26`: `2026-11-05 14:12:03 deploy release=2026.11.5 migrations=[0042_drop_unused_indexes]`.\n- Input rows grow about 2% a day the whole time. Before the deploy, dedupe stayed at 4 min despite that growth, so data volume isn't the cause. Since the deploy, dedupe gets about a minute slower each night, which is what you'd expect from a query that has lost its index.\n\n**Why**\n\n`etl/dedupe.sql` self-joins `events` on `(user_id, created)`:\n\n```sql\nDELETE FROM events e USING events d\nWHERE e.user_id = d.user_id AND e.created = d.created AND e.id > d.id;\n```\n\n`migrations/0042_drop_unused_indexes.sql:4` drops `idx_events_user_created`, which is the index on exactly those columns. Without it, Postgres has to scan or hash the whole table to do the join.\n\nThe index probably looked unused because the migration picked indexes by low usage in `pg_stat_user_indexes` over the last 7 days. A query that runs once a night only adds a handful of scans in that window, so a critical index looks idle.\n\n**Fix**\n\nRecreate the index. Using `CONCURRENTLY` avoids locking `events` during the build:\n\n```sql\nCREATE INDEX CONCURRENTLY idx_events_user_created ON events (user_id, created);\n```\n\nShip this as a new migration (e.g. `0043`) rather than editing 0042. Note that `CONCURRENTLY` can't run inside a transaction, so check your migration tool's settings for that.\n\n**Also worth checking**\n\n- **`idx_events_session`**: 0042 dropped this too. Nothing in these files uses it, but other jobs or reports might. Check before you assume it's safe to leave out.\n- **Confirming the cause**: running `EXPLAIN` on the dedupe query before and after recreating the index will show the plan change directly. I haven't run anything against the database; this diagnosis is based on the log and SQL files only.\n- **The selection rule**: future \"unused index\" cleanups should look at a longer window and cross-check against scheduled jobs, so this doesn't happen again.",
+  "cost_usd": 0.0723548,
+  "duration_ms": 24919,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 4856,
+    "cache_read_input_tokens": 14614,
+    "output_tokens": 1528,
+    "output_tokens_details": {
+      "thinking_tokens": 278
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4856,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1207,
+        "cache_read_input_tokens": 5741,
+        "cache_creation_input_tokens": 2338,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2338
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "exit_code": 0
+}

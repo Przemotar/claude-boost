@@ -10,11 +10,12 @@ nothing until you type them.
 Most prompt collections are judged by how they sound. These were tested blind against a plain one-sentence ask on real
 work, with the sides swapped and the decision rule fixed in advance. **Three beat it, four tie it while winning more
 value pairs than they lose, and one elaborate five-lens review lost 0-7-1 to the sentence "What is this missing?", so
-that sentence is what ships.** Everything is in [BENCHMARKS.md](BENCHMARKS.md), including the judge prompts and the
-plain asks, word for word.
+that sentence is what ships.** The three winners were then measured again as they ship, in English on public subjects, and
+beat the plain ask again; that run is in [`bench/`](bench/) with every raw answer, so you can repeat it. Everything is
+in [BENCHMARKS.md](BENCHMARKS.md), including the judge prompts and the plain asks, word for word.
 
-Caveats up front: 6 pairs per command (8 in the two re-measure rounds), Claude judged Claude, and five of the nine
-shipped texts are English translations or light rewordings of the measured ones.
+Caveats up front: 6 pairs per command, Claude judged Claude, the longer answer won almost every reading (command
+answers run about 2x longer), and on checkable facts the commands and the plain ask tied at the ceiling.
 
 **Best first try:** `/boost:hostile-critique` on any plan you are about to commit to.
 
@@ -100,9 +101,9 @@ can ask "which boost fits now?" and Claude will recommend one; the others run on
 
 | Command | Use it when | Measured against a plain ask |
 |---|---|---|
-| [`/boost:wow-boost`](plugins/boost/skills/wow-boost/SKILL.md) `<question>` | a deep, open-ended question asked in a few rough words: it rewrites your prompt as a full brief, measures facts from files first, then answers | **beats**: value 6-0-0, depth 6-0-0 |
-| [`/boost:moonshot`](plugins/boost/skills/moonshot/SKILL.md) | you want the biggest possible idea: unlimited resources, twelve months | **beats**: value 4-0-2, depth 6-0-0 |
-| [`/boost:hostile-critique`](plugins/boost/skills/hostile-critique/SKILL.md) | before committing to a plan, design or decision: every flaw with a ready fix, every number checked by arithmetic | **beats**: value 7-1-0, depth 5-3-0, known flaws about even (1 better, 1 worse; 31 vs 28 points) |
+| [`/boost:wow-boost`](plugins/boost/skills/wow-boost/SKILL.md) `<question>` | a deep, open-ended question asked in a few rough words: it rewrites your prompt as a full brief, measures facts from files first, then answers | **beats**: value 6-0-0, depth 6-0-0; English re-measure 4-0-2, 6-0-0 |
+| [`/boost:moonshot`](plugins/boost/skills/moonshot/SKILL.md) | you want the biggest possible idea: unlimited resources, twelve months | **beats**: value 4-0-2, depth 6-0-0; English re-measure 6-0-0, 6-0-0 |
+| [`/boost:hostile-critique`](plugins/boost/skills/hostile-critique/SKILL.md) | before committing to a plan, design or decision: every flaw with a ready fix, every number checked by arithmetic | **beats**: value 7-1-0, depth 5-3-0 (of 8); English re-measure 5-0-1, 5-1-0; known flaws even |
 | [`/boost:moonshot-grounded`](plugins/boost/skills/moonshot-grounded/SKILL.md) | the same ambition, inside the decisions your project has already made | **tie** (value +): value 6-0-0, depth 6-0-0, but 1 of 3 truth items worse |
 | [`/boost:game-changer`](plugins/boost/skills/game-changer/SKILL.md) | after building something significant, or before ratifying a design: is there a 10x better alternative | **tie** (value +): value 4-1-1, depth 5-0-1; lost one subject |
 | [`/boost:distill`](plugins/boost/skills/distill/SKILL.md) | a chosen plan about to be built: the leanest way to build each function, at most 3 cards to defer or cut | **tie** (value +): value 5-1-0, depth 1-2-3, 1 of 6 truth items worse |
