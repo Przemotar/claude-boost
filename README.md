@@ -148,7 +148,8 @@ these numbers as a direction, not a law.
 | [`/boost:which`](plugins/boost/skills/which/SKILL.md) | you are not sure which command fits the moment | as good as asking plainly (24 of 24 right picks) |
 
 The ties come from the earlier round on the author's private projects (6 pairs each, in Polish); they win more value
-pairs than they lose but miss the rule. A ninth command, gap-analysis, was removed in 1.1.0: its five-lens review lost
+pairs than they lose but miss the rule. wow-boost ships its original September text again since 1.2.0: a later rewording lost to it 0-7-3 in a blind test
+([BENCHMARKS.md](BENCHMARKS.md#wow-boost-the-original-text-restored-120)). A ninth command, gap-analysis, was removed in 1.1.0: its five-lens review lost
 7 of 8 pairs to the plain sentence "What is this missing?", and a command that is a plain sentence adds nothing over
 typing it. Just ask that. Two commands do more than answer: `wow-boost` shows you its brief, may hand
 wide measuring to one subagent, and writes its full report to a file (for example `reports/<date>-<slug>.md`);

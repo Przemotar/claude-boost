@@ -24,14 +24,13 @@ Add no amplifiers ("you are a world-class expert"), no emphasis, no time pressur
 
 ## 2. Show it, measure, answer
 Show the brief to the user (in their language), with their original prompt attached verbatim below it — the brief
-adds structure, it never replaces their words. Measure element 3 yourself; if it is wide, hand it to one subagent (ask the user before
-starting more). Facts with citations
-first; write no judgement before they are in; a purely conceptual prompt with nothing to measure says so in the
-brief. Then answer.
+adds structure, it never replaces their words. Measure element 3 yourself; hand it to one worker only when it is wide (ask
+first). Facts with citations first; write no judgement before they are in;
+a purely conceptual prompt with nothing to measure says so in the brief. Then answer.
 
 ## 3. Two layers
-The full report in a file (for example `reports/<date>-<slug>.md`), as long as the question needs: its depth comes
-from the measured facts, not from length. In the chat, a short navigation over it: the verdict first, the facts that
-changed the plan, the user's decisions, what you are least sure of, and the file's path.
+The full report in a file (for example `reports/<date>-<slug>.md`) — its length and depth are the value; do not cut it
+for reading comfort. In the chat, a short navigation over it: the verdict first, the facts that changed the plan,
+the user's decisions, what you are least sure of, and the file's path.
 
 Guards: rewrite the framing, never the intent or scope; the brief contains no answer; prose, not a form.

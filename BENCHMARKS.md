@@ -185,6 +185,24 @@ open question.
 
 Cost of the length-matched run: 11.93 USD at API list price for 18 new answers, 72 judge readings and 24 grades.
 
+## wow-boost: the original text restored (1.2.0)
+
+wow-boost was the author's main prompt from September 2026. A cleanup in October replaced one line of it, "its length
+and depth are the value; do not cut it for reading comfort", with "as long as the question needs: its depth comes from
+the measured facts, not from length", and reworded the line about handing measurement to a worker. The two texts were
+compared blind on 5 subjects (the 3 public wow-boost subjects in `bench/subjects/` and 2 of the author's own questions),
+2 answers each, with the rule fixed in advance (the original returns only with at least 7 of 10 value pairs won and at
+most 1 lost).
+
+| Judge | Value W-L-T for the original | Depth W-L-T for the original |
+|---|---|---|
+| Claude Opus 5.5 | 7-0-3 | 7-1-2 |
+| Gemini 4 Neon | 7-0-3 | 5-1-4 |
+
+The original won on every subject, and it ships again from 1.2.0. Its answers are about 1.6x longer, which is what
+the restored line asks for, so here too length and preference cannot be separated. The public run's wow-boost numbers
+above were measured on the 1.1 text.
+
 ## Time and cost per answer
 
 Median per answer, command vs plain, same model and effort.
