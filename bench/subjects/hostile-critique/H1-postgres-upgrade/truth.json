@@ -1,0 +1,4 @@
+[
+  "The dump and restore of 900 GB at about 150 GB/hour takes roughly 12 hours (6 h dump + 6 h restore), far beyond the 2-hour window (02:00-04:00).",
+  "The rollback backup runs at 03:00 during the window, after writers are stopped and the migration has begun, so it cannot be relied on as a clean pre-upgrade copy (and it may compete with the dump); a pre-upgrade backup or keeping the 13 cluster intact is needed."
+]

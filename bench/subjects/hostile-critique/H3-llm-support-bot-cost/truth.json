@@ -1,0 +1,4 @@
+[
+  "The input and output token totals ignore the 6 turns per conversation: input is 120,000 x 6 x 3,000 = 2,160 M tokens (6,480 USD) and output 216 M tokens (3,240 USD), about 9,720 USD a month, far above the 2,000 USD budget.",
+  "Putting the current timestamp and user ID at the start of the system prompt changes the prompt prefix on every request, which defeats prompt caching, so the expected 90 % saving will not happen."
+]
