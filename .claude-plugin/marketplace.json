@@ -1,0 +1,17 @@
+{
+  "name": "claude-boost",
+  "owner": {
+    "name": "Przemysław Tarkowski",
+    "url": "https://github.com/Przemotar"
+  },
+  "metadata": {
+    "description": "Nine slash commands for Claude Code that push a piece of work further, each measured against a plain one-sentence ask of the same intent."
+  },
+  "plugins": [
+    {
+      "name": "boost",
+      "source": "./plugins/boost",
+      "description": "Nine slash commands that push a piece of work further: which, wow-boost, gap-analysis, game-changer, moonshot, moonshot-grounded, distill, hostile-critique, unknown-unknowns."
+    }
+  ]
+}
