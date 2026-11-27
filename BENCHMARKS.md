@@ -184,6 +184,8 @@ directions (23 of 24 decided Claude readings for hostile-critique here), so a te
 open question.
 
 Cost of the length-matched run: 11.93 USD at API list price for 18 new answers, 72 judge readings and 24 grades.
+The per-command costs in `bench/results-length-matched/summary.md` add up to 14.87 because they also count the 18
+command answers reused from the public run (2.94).
 
 ## wow-boost: the original text restored (1.2.0)
 
@@ -226,7 +228,9 @@ Median per answer, command vs plain, same model and effort.
   the shorter answer.
 - **Small n.** 6 pairs per command (8 in the rewrite rounds). 6-0 gives p = 0.03; 4-1 or 5-1 could be chance. The
   pairs are clustered (2 answers on each of 3 subjects), so the p-values overstate independence.
-- **One model family.** Claude judged Claude. The judges were not calibrated against human readers.
+- **Mostly one model family.** Claude judged Claude in every round; a Gemini 4 Neon judge also read the public
+  re-run, the length-matched run and the wow-boost restore (its columns above), not the earlier rounds. Neither was
+  calibrated against human readers.
 - **Blind to labels, not to style.** Command answers have a recognisable structure (an arithmetic table, a shown
   brief), so a judge could infer which arm wrote one.
 - **Easy truths.** Several planted flaws were found by both arms, so those truths could show a loss but hardly a gain.

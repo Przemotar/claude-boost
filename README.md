@@ -103,8 +103,9 @@ answers are in [examples/hostile-critique.md](examples/hostile-critique.md).
 
 Each command was compared with the plain sentence a user would type for the same job, on the same material, by blind
 judges that read every pair twice with the sides swapped (Claude Opus 5.5 at high effort; W-L-T = pairs won, lost and
-tied by the command, out of 6). The public run uses the shipped English texts on subjects written for it; you can
-repeat it with `python bench/run.py run`.
+tied by the command, out of 6). The public run uses the shipped English texts on subjects written for it (wow-boost
+in its 1.1 wording; the restored 1.2 text was measured separately, see BENCHMARKS.md). The results are committed and
+the runner skips finished calls, so to repeat it, write to a new folder: `python bench/run.py run --out bench/rerun`.
 
 | Command | Claude judges: value, depth | Gemini judge: value, depth | Checkable facts |
 |---|---|---|---|
