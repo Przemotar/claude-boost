@@ -165,6 +165,12 @@ Small samples (6 pairs per command), judges that are language models and favour 
 difference on checkable facts, and the ties measured only in the earlier private round. The method, the judge prompts,
 the plain asks word for word, the cost and every limit are in [BENCHMARKS.md](BENCHMARKS.md).
 
+## Support
+
+claude-boost is free and open source. If one of its commands got you an answer you would not have asked for and you
+want to say thanks, you can leave a tip on [Ko-fi](https://ko-fi.com/przemotar) (card, Apple Pay or Google Pay). A star
+on GitHub or telling other Claude Code users about claude-boost helps just as much.
+
 ## Licence
 
-Copyright 2026 Przemysław Tarkowski. Licensed under Apache-2.0, see [LICENSE](LICENSE).
+Copyright 2026 Przemek Tarkowski. Licensed under Apache-2.0, see [LICENSE](LICENSE).

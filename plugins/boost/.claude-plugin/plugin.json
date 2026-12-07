@@ -3,7 +3,7 @@
   "version": "1.2.0",
   "description": "Eight slash commands that push a piece of work further: which (which of the others fits now), wow-boost (a rough prompt becomes a full brief, then gets done), game-changer (the 10x alternative), moonshot (the absolute moonshot: unlimited resources, 12 months), moonshot-grounded (the same inside the project's fixed assumptions), distill (the leanest build of a chosen plan), hostile-critique (a hostile review with a fix per flaw) and unknown-unknowns (whole classes of mechanism or approach you are missing). Only which is visible to the model; the user types the others.",
   "author": {
-    "name": "Przemysław Tarkowski",
+    "name": "Przemek Tarkowski",
     "url": "https://github.com/Przemotar"
   },
   "license": "Apache-2.0",
